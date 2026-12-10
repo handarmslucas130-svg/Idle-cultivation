@@ -162,6 +162,17 @@ func _ready() -> void:
 		bg_rect.z_index = -2
 		call_deferred("add_child", bg_rect)
 		call_deferred("move_child", bg_rect, 0)
+	var char_tex := GameManager.load_image_texture("res://assets/images/character_cultivating.png")
+	if char_tex:
+		var char_rect := TextureRect.new()
+		char_rect.texture = char_tex
+		char_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		char_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		char_rect.custom_minimum_size = Vector2(320, 480)
+		char_rect.size = Vector2(320, 480)
+		char_rect.position = Vector2(size.x * 0.5 - 160, size.y - 520)
+		char_rect.z_index = -1
+		call_deferred("add_child", char_rect)
 	_update_weather_size()
 
 	GameManager.qi_changed.connect(_update_qi)
