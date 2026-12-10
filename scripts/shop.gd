@@ -22,29 +22,18 @@ func _refresh() -> void:
 		c.queue_free()
 	for id in GameManager.SHOP_ITEMS:
 		var item = GameManager.SHOP_ITEMS[id]
-		var hb := HBoxContainer.new()
-		var icon := TextureRect.new()
-		icon.custom_minimum_size = Vector2(48, 48)
-		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		icon.texture = GameManager.load_image_texture(GameManager.icon_path(id))
-		hb.add_child(icon)
-		var name_lbl := Label.new()
-		name_lbl.text = item["name"]
-		name_lbl.custom_minimum_size.x = 200
-		hb.add_child(name_lbl)
-		var cost_lbl := Label.new()
-		cost_lbl.text = "Cost: " + str(item["cost"])
-		cost_lbl.custom_minimum_size.x = 120
-		hb.add_child(cost_lbl)
-		var btn := Button.new()
-		btn.text = "Buy"
-		btn.disabled = GameManager.qi < float(item["cost"])
-		btn.pressed.connect(func(): _buy(id))
-		_style_button(btn)
+		var row_data := UIHelper.build_row(
+			GameManager.load_image_texture(GameManager.icon_path(id)),
+			item["name"],
+			"Cost: " + str(item["cost"]),
+			"Buy",
+			func(): _buy(id),
+			GameManager.qi < float(item["cost"])
+		)
+		var btn: Button = row_data[1]
 		btn.pressed.connect(func(): AudioManager.play_click())
-		hb.add_child(btn)
-		list_container.add_child(hb)
+		_style_button(btn)
+		list_container.add_child(row_data[0])
 	if list_container.get_child_count() > 0:
 		var first := list_container.get_child(0)
 		if first is Control:

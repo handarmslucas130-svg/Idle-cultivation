@@ -1,11 +1,11 @@
 extends Control
 
 @onready var bg: TextureRect = $BG
-@onready var audio_box: VBoxContainer = $VBox/AudioBox
-@onready var rebind_box: VBoxContainer = $VBox/RebindBox
-@onready var options_box: VBoxContainer = $VBox/OptionsBox
-@onready var back_button: Button = $VBox/BackButton
-@onready var status_label: Label = $VBox/StatusLabel
+@onready var audio_box: VBoxContainer = $Scroll/VBox/AudioBox
+@onready var rebind_box: VBoxContainer = $Scroll/VBox/RebindBox
+@onready var options_box: VBoxContainer = $Scroll/VBox/OptionsBox
+@onready var back_button: Button = $Scroll/VBox/BackButton
+@onready var status_label: Label = $Scroll/VBox/StatusLabel
 
 var _waiting_for: StringName = &""
 var _rebind_rows: Dictionary = {}
@@ -13,13 +13,14 @@ var _rebind_rows: Dictionary = {}
 func _ready() -> void:
 	bg.texture = GameManager.load_image_texture("res://assets/images/settings_bg.jpg")
 	back_button.pressed.connect(func(): ScreenStack.pop())
-	UIHelper.apply_safe_area(self, $VBox)
+	UIHelper.apply_safe_area(self, $Scroll)
 	_setup_audio_buses()
 	_build_audio_sliders()
 	_build_rebind_list()
 	_build_slot_buttons()
 	_build_locale_buttons()
 	_build_option_toggles()
+	_build_rotate_button()
 	InputManager._define_actions()
 	back_button.grab_focus()
 	_style_button(back_button)
@@ -121,7 +122,7 @@ func _build_slot_buttons() -> void:
 		btn.pressed.connect(func(): _switch_slot(i))
 		_style_button(btn)
 		hb.add_child(btn)
-	$VBox.add_child(hb)
+	$Scroll/VBox.add_child(hb)
 
 func _switch_slot(slot: int) -> void:
 	SaveManager.save_atomic(SaveManager.slot_path(GameManager.current_slot), GameManager.capture_state())
@@ -144,7 +145,7 @@ func _build_locale_buttons() -> void:
 		btn.pressed.connect(func(): _switch_locale(loc))
 		_style_button(btn)
 		hb.add_child(btn)
-	$VBox.add_child(hb)
+	$Scroll/VBox.add_child(hb)
 
 func _switch_locale(loc: String) -> void:
 	GameManager.locale = loc
@@ -177,6 +178,27 @@ func _build_option_toggles() -> void:
 		cb.toggled.connect(func(v): _on_option_toggled(String(opt["key"]), v))
 		hb.add_child(cb)
 		options_box.add_child(hb)
+
+func _build_rotate_button() -> void:
+	var btn := Button.new()
+	btn.text = "Rotate Screen"
+	btn.custom_minimum_size = Vector2(0, 64)
+	btn.pressed.connect(_rotate_screen)
+	_style_button(btn)
+	$Scroll/VBox.add_child(btn)
+	$Scroll/VBox.move_child(btn, back_button.get_index())
+
+func _rotate_screen() -> void:
+	if DisplayServer.has_feature(DisplayServer.FEATURE_ORIENTATION):
+		var current := DisplayServer.screen_get_orientation()
+		if current == DisplayServer.SCREEN_LANDSCAPE or current == DisplayServer.SCREEN_REVERSE_LANDSCAPE:
+			DisplayServer.screen_set_orientation(DisplayServer.SCREEN_PORTRAIT)
+		else:
+			DisplayServer.screen_set_orientation(DisplayServer.SCREEN_LANDSCAPE)
+	else:
+		var size := DisplayServer.window_get_size()
+		DisplayServer.window_set_size(Vector2i(size.y, size.x))
+	status_label.text = "Screen rotated"
 
 func _on_option_toggled(key: String, value: bool) -> void:
 	GameManager.set(key, value)

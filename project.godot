@@ -16,7 +16,7 @@ window/size/viewport_width=1080
 window/size/viewport_height=1920
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
-window/handheld/orientation="portrait"
+window/handheld/orientation=6
 
 [autoload]
 
@@ -25,11 +25,12 @@ SaveManager="*res://scripts/save_manager.gd"
 InputManager="*res://scripts/input_manager.gd"
 AudioManager="*res://scripts/audio_manager.gd"
 ScreenStack="*res://scripts/screen_stack.gd"
+UIScale="*res://scripts/ui_autoscale.gd"
 
 [gui]
 
-theme/default_font_size=40
-theme/default_font_outline_size=3
+theme/default_font_size=60
+theme/default_font_outline_size=5
 theme/default_font_outline_color=Color(0, 0, 0, 1)
 
 [rendering]

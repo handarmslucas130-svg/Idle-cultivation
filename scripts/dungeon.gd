@@ -8,6 +8,8 @@ extends Control
 func _ready() -> void:
 	bg.texture = GameManager.load_image_texture("res://assets/images/dungeon_bg.jpg")
 	UIHelper.apply_safe_area(self, $VBox)
+	result_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	result_lbl.custom_minimum_size = Vector2(0, 120)
 	modulate.a = 0.0
 	var tw := create_tween()
 	tw.tween_property(self, "modulate:a", 1.0, 0.25)

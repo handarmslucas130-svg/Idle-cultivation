@@ -21,7 +21,7 @@ grow_vertical = 2
 expand_mode = 1
 stretch_mode = 6
 
-[node name="VBox" type="VBoxContainer" parent="."]
+[node name="Scroll" type="ScrollContainer" parent="."]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -34,39 +34,44 @@ offset_right = 360.0
 offset_bottom = 520.0
 grow_horizontal = 2
 grow_vertical = 2
+horizontal_scroll_mode = 0
 
-[node name="Title" type="Label" parent="VBox"]
+[node name="VBox" type="VBoxContainer" parent="Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Title" type="Label" parent="Scroll/VBox"]
 layout_mode = 2
 text = "Settings"
 horizontal_alignment = 1
 
-[node name="AudioTitle" type="Label" parent="VBox"]
+[node name="AudioTitle" type="Label" parent="Scroll/VBox"]
 layout_mode = 2
 text = "Audio"
 
-[node name="AudioBox" type="VBoxContainer" parent="VBox"]
+[node name="AudioBox" type="VBoxContainer" parent="Scroll/VBox"]
 layout_mode = 2
 
-	[node name="RebindTitle" type="Label" parent="VBox"]
+	[node name="RebindTitle" type="Label" parent="Scroll/VBox"]
 	layout_mode = 2
 	text = "Rebind"
 
-	[node name="RebindBox" type="VBoxContainer" parent="VBox"]
+	[node name="RebindBox" type="VBoxContainer" parent="Scroll/VBox"]
 	layout_mode = 2
 	size_flags_vertical = 3
 
-	[node name="OptionsTitle" type="Label" parent="VBox"]
+	[node name="OptionsTitle" type="Label" parent="Scroll/VBox"]
 	layout_mode = 2
 	text = "Options"
 
-	[node name="OptionsBox" type="VBoxContainer" parent="VBox"]
+	[node name="OptionsBox" type="VBoxContainer" parent="Scroll/VBox"]
 	layout_mode = 2
 
 
-	[node name="StatusLabel" type="Label" parent="VBox"]
+	[node name="StatusLabel" type="Label" parent="Scroll/VBox"]
 	layout_mode = 2
 	text = ""
 
-	[node name="BackButton" type="Button" parent="VBox"]
+	[node name="BackButton" type="Button" parent="Scroll/VBox"]
 	layout_mode = 2
 	text = "Back"

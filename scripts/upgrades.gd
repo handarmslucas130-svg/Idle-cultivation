@@ -24,28 +24,16 @@ func _refresh() -> void:
 		var u = GameManager.UPGRADES[id]
 		var lvl = GameManager.upgrades[id]
 		var cost = GameManager.upgrade_cost(id)
-		var hb := HBoxContainer.new()
-		var icon := TextureRect.new()
-		icon.custom_minimum_size = Vector2(48, 48)
-		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		icon.texture = GameManager.load_image_texture(GameManager.icon_path(id))
-		hb.add_child(icon)
-		var name_lbl := Label.new()
-		name_lbl.text = u["name"] + " Lv." + str(lvl) + "/" + str(u["max_level"])
-		name_lbl.custom_minimum_size.x = 260
-		hb.add_child(name_lbl)
-		var cost_lbl := Label.new()
-		cost_lbl.text = "Cost: " + str(snapped(cost, 0.01))
-		cost_lbl.custom_minimum_size.x = 160
-		hb.add_child(cost_lbl)
-		var btn := Button.new()
-		btn.text = "Buy"
-		btn.disabled = not GameManager.can_upgrade(id)
-		btn.pressed.connect(func(): _buy(id))
-		_style_button(btn)
-		hb.add_child(btn)
-		list_container.add_child(hb)
+		var row_data := UIHelper.build_row(
+			GameManager.load_image_texture(GameManager.icon_path(id)),
+			u["name"] + " Lv." + str(lvl) + "/" + str(u["max_level"]),
+			"Cost: " + str(snapped(cost, 0.01)),
+			"Buy",
+			func(): _buy(id),
+			not GameManager.can_upgrade(id)
+		)
+		_style_button(row_data[1])
+		list_container.add_child(row_data[0])
 
 func _buy(id: String) -> void:
 	if GameManager.purchase_upgrade(id):

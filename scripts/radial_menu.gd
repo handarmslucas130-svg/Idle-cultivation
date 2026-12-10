@@ -1,0 +1,275 @@
+extends Control
+class_name RadialMenu
+
+signal option_pressed(id: StringName)
+
+@export var character_scale := 0.36
+@export var button_size := Vector2(220, 120)
+@export var ring_gap := 28.0
+@export var start_angle := -PI * 0.5
+@export var label_font_size := 30
+
+var _entries: Array[Dictionary] = []
+var _buttons: Array[Button] = []
+var _rings: Array[Array] = []
+var _background: TextureRect
+var _character: TextureRect
+var _hud: PanelContainer
+var _qi_label: Label
+var _realm_label: Label
+var _level_label: Label
+var _achievements_label: Label
+var _chance_label: Label
+var _chance_bar: ProgressBar
+
+func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_PASS
+	resized.connect(_layout)
+	_ensure_nodes()
+	GameManager.qi_changed.connect(func(_q): _refresh_hud())
+	GameManager.realm_changed.connect(func(_ri, _lvl): _refresh_hud())
+	GameManager.achievement_unlocked.connect(func(_id): _refresh_hud())
+	_refresh_hud()
+	_layout()
+
+func setup(entries: Array, background: Texture2D = null, character: Texture2D = null) -> void:
+	_ensure_nodes()
+	if background != null:
+		_background.texture = background
+	if character != null:
+		_character.texture = character
+	_entries.clear()
+	for item in entries:
+		if typeof(item) != TYPE_DICTIONARY:
+			push_warning("RadialMenu: entry is not a Dictionary and was ignored.")
+			continue
+		var label := str(item.get("label", "")).strip_edges()
+		if label.is_empty():
+			push_warning("RadialMenu: entry has no label and was ignored.")
+			continue
+		var callback = item.get("callback", Callable())
+		if typeof(callback) == TYPE_CALLABLE and not callback.is_valid():
+			push_warning("RadialMenu: entry '%s' has an invalid callback." % label)
+			callback = Callable()
+		_entries.append({
+			"id": StringName(item.get("id", label.to_snake_case())),
+			"label": label,
+			"tooltip": str(item.get("tooltip", label)),
+			"icon": item.get("icon", null),
+			"callback": callback,
+		})
+	_rebuild()
+
+func setup_main_menu(background: Texture2D = null, character: Texture2D = null) -> void:
+	if background == null:
+		background = GameManager.load_image_texture("res://assets/images/bg_main.jpg")
+	if character == null:
+		character = GameManager.load_image_texture("res://assets/images/character_cultivating.png")
+	var entries := [
+		{"id": "cultivate", "label": "Cultivate", "icon": _icon("cultivate"), "callback": Callable(GameManager, "cultivate_click")},
+		{"id": "level_up", "label": "Level Up", "icon": _icon("level_up"), "callback": Callable(GameManager, "level_up")},
+		{"id": "breakthrough", "label": "Breakthrough", "icon": _icon("breakthrough"), "callback": Callable(GameManager, "breakthrough")},
+		{"id": "use_pill", "label": "Use Pill", "tooltip": "Use a breakthrough pill", "icon": _icon("pill"), "callback": func(): GameManager.use_pill("breakthrough_pill")},
+		{"id": "use_item", "label": "Use Item", "tooltip": "Use an item to increase breakthrough chance", "icon": _icon("essence"), "callback": _use_breakthrough_item},
+		{"id": "upgrades", "label": "Upgrades", "icon": _icon("click"), "callback": func(): ScreenStack.push("res://scenes/upgrades.tscn")},
+		{"id": "sect", "label": "Sect", "icon": _icon("sect"), "callback": func(): ScreenStack.push("res://scenes/sect.tscn")},
+		{"id": "mentor", "label": "Mentor", "icon": _icon("meditation"), "callback": func(): ScreenStack.push("res://scenes/mentor.tscn")},
+		{"id": "realm_path", "label": "Realm Path", "icon": _icon("realm_path"), "callback": func(): ScreenStack.push("res://scenes/realm_path.tscn")},
+		{"id": "tournament", "label": "Tournament", "icon": _icon("tournament"), "callback": Callable(GameManager, "tournament")},
+		{"id": "ruins", "label": "Ruins", "tooltip": "Explore ruins", "icon": _icon("ruins"), "callback": Callable(GameManager, "explore_ruins")},
+		{"id": "shop", "label": "Shop", "icon": _icon("shop"), "callback": func(): ScreenStack.push("res://scenes/shop.tscn")},
+		{"id": "pill_craft", "label": "Pill Craft", "icon": _icon("pill"), "callback": func(): ScreenStack.push("res://scenes/pill_craft.tscn")},
+		{"id": "library", "label": "Library", "icon": _icon("library"), "callback": func(): ScreenStack.push("res://scenes/library.tscn")},
+		{"id": "dungeon", "label": "Dungeon", "icon": _icon("dungeon"), "callback": func(): ScreenStack.push("res://scenes/dungeon.tscn")},
+		{"id": "monster", "label": "Monster", "tooltip": "Capture a monster", "icon": _icon("common"), "callback": func(): ScreenStack.push("res://scenes/monster_capture.tscn")},
+		{"id": "prestige", "label": "Ascend", "icon": _icon("prestige"), "callback": Callable(GameManager, "prestige")},
+		{"id": "settings", "label": "Settings", "icon": _icon("settings"), "callback": func(): ScreenStack.push("res://scenes/settings.tscn")},
+	]
+	setup(entries, background, character)
+
+func focus_first() -> void:
+	if not _buttons.is_empty():
+		_buttons[0].grab_focus()
+
+func save_snapshot(path: String) -> void:
+	if path.is_empty():
+		return
+	await RenderingServer.frame_post_draw
+	var image := get_viewport().get_texture().get_image()
+	var error := image.save_png(path)
+	if error != OK:
+		push_error("RadialMenu: could not save snapshot to %s." % path)
+
+func _ensure_nodes() -> void:
+	if _background == null:
+		_background = TextureRect.new()
+		_background.name = "Background"
+		_background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		_background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		_background.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		_background.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(_background)
+	if _character == null:
+		_character = TextureRect.new()
+		_character.name = "Character"
+		_character.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		_character.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		_character.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(_character)
+	if _hud == null:
+		_build_hud()
+
+func _build_hud() -> void:
+	_hud = PanelContainer.new()
+	_hud.name = "HUD"
+	_hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.03, 0.05, 0.12, 0.82)
+	style.border_color = Color(0.1, 0.7, 1.0)
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(16)
+	_hud.add_theme_stylebox_override("panel", style)
+	add_child(_hud)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 6)
+	_hud.add_child(box)
+	var stats := HBoxContainer.new()
+	stats.add_theme_constant_override("separation", 24)
+	_qi_label = _make_hud_label("Qi: 0")
+	_realm_label = _make_hud_label("Realm: Qi Condensation")
+	_level_label = _make_hud_label("Level: 1 / 10")
+	stats.add_child(_qi_label)
+	stats.add_child(_realm_label)
+	stats.add_child(_level_label)
+	box.add_child(stats)
+	var chance_row := HBoxContainer.new()
+	chance_row.add_theme_constant_override("separation", 16)
+	_achievements_label = _make_hud_label("Achievements: 0")
+	_chance_label = _make_hud_label("Chance: 0%")
+	_chance_bar = ProgressBar.new()
+	_chance_bar.min_value = 0.0
+	_chance_bar.max_value = 100.0
+	_chance_bar.value = 0.0
+	_chance_bar.show_percentage = false
+	_chance_bar.custom_minimum_size = Vector2(220, 20)
+	_chance_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	chance_row.add_child(_achievements_label)
+	chance_row.add_child(_chance_label)
+	chance_row.add_child(_chance_bar)
+	box.add_child(chance_row)
+
+func _make_hud_label(text: String) -> Label:
+	var label := Label.new()
+	label.text = text
+	label.add_theme_font_size_override("font_size", 30)
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.clip_text = true
+	label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	return label
+
+func _refresh_hud() -> void:
+	if _qi_label == null:
+		return
+	_qi_label.text = "Qi: " + str(snapped(GameManager.qi, 0.01))
+	var realm: Dictionary = GameManager.REALMS[GameManager.realm_index]
+	_realm_label.text = "Realm: " + str(realm["name"])
+	_level_label.text = "Level: %d / %d" % [GameManager.level, int(realm["max_level"])]
+	_achievements_label.text = "Achievements: " + str(GameManager.unlocked_achievements.size())
+	var chance := int(round(GameManager.breakthrough_chance * 100.0))
+	_chance_label.text = "Chance: " + str(chance) + "%"
+	_chance_bar.value = chance
+
+func _rebuild() -> void:
+	for button in _buttons:
+		button.queue_free()
+	_buttons.clear()
+	_rings.clear()
+	for item in _entries:
+		var button := Button.new()
+		button.name = "Option_" + String(item["id"])
+		button.text = String(item["label"])
+		button.tooltip_text = String(item["tooltip"])
+		button.icon = item["icon"]
+		button.expand_icon = true
+		button.clip_text = false
+		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		button.focus_mode = Control.FOCUS_ALL
+		button.add_theme_font_size_override("font_size", label_font_size)
+		button.add_theme_constant_override("icon_max_width", 52)
+		button.pressed.connect(_activate.bind(item))
+		add_child(button)
+		_buttons.append(button)
+	_split_rings()
+	for ring in _rings:
+		for i in ring.size():
+			var button: Button = ring[i]
+			var next: Button = ring[(i + 1) % ring.size()]
+			var prev: Button = ring[(i - 1 + ring.size()) % ring.size()]
+			button.focus_neighbor_right = next.get_path()
+			button.focus_neighbor_left = prev.get_path()
+	_layout()
+
+func _split_rings() -> void:
+	if _buttons.is_empty():
+		return
+	var count := _buttons.size()
+	var ring_count := 1 if count <= 10 else 2
+	var per_ring := int(ceil(float(count) / float(ring_count)))
+	for r in ring_count:
+		var start := r * per_ring
+		var end := mini(start + per_ring, count)
+		if start < end:
+			_rings.append(_buttons.slice(start, end))
+
+func _layout() -> void:
+	if _character == null:
+		return
+	var hud_width := minf(size.x - 32.0, 1040.0)
+	_hud.custom_minimum_size.x = hud_width
+	_hud.size = Vector2(hud_width, _hud.get_combined_minimum_size().y)
+	_hud.position = Vector2((size.x - hud_width) * 0.5, 12.0)
+	var clearance := _hud.size.y + 24.0
+	var play_height := maxf(1.0, size.y - clearance)
+	var center := Vector2(size.x * 0.5, clearance + play_height * 0.5)
+	var min_side := minf(size.x, play_height)
+	if min_side <= 0.0:
+		return
+	var character_side := clampf(min_side * character_scale, 180.0, 520.0)
+	_character.size = Vector2(character_side, character_side)
+	_character.position = center - _character.size * 0.5
+	var safe_width := minf(button_size.x, maxf(150.0, min_side * 0.22))
+	var safe_height := maxf(96.0, safe_width * 0.56)
+	var actual_size := Vector2(safe_width, safe_height)
+	var max_radius := min_side * 0.5 - safe_width * 0.5 - 8.0
+	var base_radius := character_side * 0.5 + safe_height * 0.62 + ring_gap
+	var radius_step := safe_height + ring_gap
+	for r in _rings.size():
+		var ring: Array = _rings[r]
+		var radius := base_radius + radius_step * r
+		radius = minf(radius, max_radius)
+		for i in ring.size():
+			var button: Button = ring[i]
+			var angle := start_angle + TAU * float(i) / float(ring.size())
+			button.size = actual_size
+			button.custom_minimum_size = actual_size
+			button.position = center + Vector2(cos(angle), sin(angle)) * radius - actual_size * 0.5
+			button.position.x = clampf(button.position.x, 0.0, maxf(0.0, size.x - actual_size.x))
+			button.position.y = clampf(button.position.y, 0.0, maxf(0.0, size.y - actual_size.y))
+	if not _buttons.is_empty() and get_viewport().gui_get_focus_owner() == null:
+		_buttons[0].grab_focus()
+
+func _activate(item: Dictionary) -> void:
+	var callback = item.get("callback", Callable())
+	if typeof(callback) == TYPE_CALLABLE and callback.is_valid():
+		callback.call()
+	option_pressed.emit(StringName(item["id"]))
+
+func _use_breakthrough_item() -> void:
+	if GameManager.use_item_for_breakthrough("essence"):
+		return
+	if GameManager.use_item_for_breakthrough("stone"):
+		return
+	GameManager.use_item_for_breakthrough("herb")
+
+func _icon(key: String) -> Texture2D:
+	return GameManager.load_image_texture(GameManager.icon_path(key))

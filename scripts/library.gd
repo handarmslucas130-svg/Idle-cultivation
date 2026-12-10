@@ -19,28 +19,16 @@ func _refresh() -> void:
 	for id in GameManager.TECHNIQUES:
 		var tech = GameManager.TECHNIQUES[id]
 		var learned = GameManager.learned_techniques.has(id)
-		var hb := HBoxContainer.new()
-		var icon := TextureRect.new()
-		icon.custom_minimum_size = Vector2(48, 48)
-		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		icon.texture = GameManager.load_image_texture(GameManager.icon_path(id))
-		hb.add_child(icon)
-		var name_lbl := Label.new()
-		name_lbl.text = tech["name"] + (" (Learned)" if learned else "")
-		name_lbl.custom_minimum_size.x = 200
-		hb.add_child(name_lbl)
-		var cost_lbl := Label.new()
-		cost_lbl.text = "Cost: " + str(tech["cost"])
-		cost_lbl.custom_minimum_size.x = 120
-		hb.add_child(cost_lbl)
-		var btn := Button.new()
-		btn.text = "Learn" if not learned else "Learned"
-		btn.disabled = learned or GameManager.qi < float(tech["cost"])
-		btn.pressed.connect(func(): _learn(id))
-		_style_button(btn)
-		hb.add_child(btn)
-		list_container.add_child(hb)
+		var row_data := UIHelper.build_row(
+			GameManager.load_image_texture(GameManager.icon_path(id)),
+			tech["name"] + (" (Learned)" if learned else ""),
+			"Cost: " + str(tech["cost"]),
+			"Learned" if learned else "Learn",
+			func(): _learn(id),
+			learned or GameManager.qi < float(tech["cost"])
+		)
+		_style_button(row_data[1])
+		list_container.add_child(row_data[0])
 	if list_container.get_child_count() > 0:
 		var first := list_container.get_child(0)
 		if first is Control:

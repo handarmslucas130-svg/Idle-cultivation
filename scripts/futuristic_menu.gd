@@ -8,6 +8,7 @@ const PANEL_BG := Color(0.05, 0.08, 0.18, 0.85)
 var grid: GridContainer
 
 func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if grid == null:
 		grid = GridContainer.new()
 		grid.columns = 2
@@ -51,4 +52,4 @@ func style_button(b: Button) -> void:
 	b.add_theme_stylebox_override("hover", hover)
 	b.add_theme_stylebox_override("pressed", pressed)
 	b.add_theme_color_override("font_color", Color(0.85, 0.95, 1.0))
-	b.add_theme_constant_override("icon_max_width", 40)
+	b.add_theme_constant_override("icon_max_width", 60)
