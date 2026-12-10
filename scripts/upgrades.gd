@@ -26,7 +26,7 @@ func _refresh() -> void:
 		var cost = GameManager.upgrade_cost(id)
 		var hb := HBoxContainer.new()
 		var icon := TextureRect.new()
-		icon.custom_minimum_size = Vector2(32, 32)
+		icon.custom_minimum_size = Vector2(24, 24)
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		var icon_name := ""
@@ -80,3 +80,4 @@ func _style_button(b: Button) -> void:
 	b.add_theme_stylebox_override("normal", normal)
 	b.add_theme_stylebox_override("hover", hover)
 	b.add_theme_stylebox_override("pressed", pressed)
+	b.add_theme_constant_override("icon_max_width", 24)

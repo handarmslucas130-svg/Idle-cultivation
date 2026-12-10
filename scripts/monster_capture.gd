@@ -14,14 +14,14 @@ func _ready() -> void:
 	monster_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	for r in ["common","uncommon","rare","epic","legendary"]:
 		var ic := TextureRect.new()
-		ic.custom_minimum_size = Vector2(32, 32)
+		ic.custom_minimum_size = Vector2(24, 24)
 		ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		ic.texture = GameManager.load_image_texture("res://assets/images/monster_" + r + ".png")
 		monster_row.add_child(ic)
 	$VBox.add_child(monster_row)
 	_monster_icon = TextureRect.new()
-	_monster_icon.custom_minimum_size = Vector2(64, 64)
+	_monster_icon.custom_minimum_size = Vector2(24, 24)
 	_monster_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_monster_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	$VBox.add_child(_monster_icon)
@@ -61,3 +61,4 @@ func _style_button(b: Button) -> void:
 	b.add_theme_stylebox_override("normal", normal)
 	b.add_theme_stylebox_override("hover", hover)
 	b.add_theme_stylebox_override("pressed", pressed)
+	b.add_theme_constant_override("icon_max_width", 24)
