@@ -18,6 +18,7 @@ var pill_button: Button
 var library_button: Button
 var dungeon_button: Button
 var monster_button: Button
+@onready var futuristic_menu: Control = $FuturisticMenu
 
 var _cultivate_handled: bool = false
 var _floating_pool: Array[Label] = []
@@ -258,7 +259,7 @@ func _ready() -> void:
 	cultivate_button.focus_mode = Control.FOCUS_ALL
 	cultivate_button.grab_focus()
 	for b in [cultivate_button, level_up_button, breakthrough_button, use_pill_button, use_item_button, upgrades_button, sect_button, settings_button, tournament_button, ruins_button, prestige_button, mentor_button, realm_path_button, shop_button, pill_button, library_button, dungeon_button, monster_button]:
-		_style_button(b)
+		futuristic_menu.style_button(b)
 		b.pressed.connect(func(): _bounce_button(b))
 	_apply_safe_area()
 	_update_qi(GameManager.qi)
