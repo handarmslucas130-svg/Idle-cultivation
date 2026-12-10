@@ -79,6 +79,7 @@ const ICON_PATHS := {
 	"offline_cap": "res://assets/images/up_offline.png",
 	"tech_fireball": "res://assets/images/tech_fireball.jpg",
 	"tech_sword_art": "res://assets/images/tech_sword_art.png",
+	"beast_icon": "res://assets/images/beast_icon.jpg",
 	"common": "res://assets/images/monster_common.png",
 	"uncommon": "res://assets/images/monster_uncommon.png",
 	"rare": "res://assets/images/monster_rare.png",

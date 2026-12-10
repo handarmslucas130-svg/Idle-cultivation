@@ -21,6 +21,12 @@ func _ready() -> void:
 		ic.texture = GameManager.load_image_texture(GameManager.icon_path(r))
 		monster_row.add_child(ic)
 	$VBox.add_child(monster_row)
+	var beast_icon := TextureRect.new()
+	beast_icon.custom_minimum_size = Vector2(48, 48)
+	beast_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	beast_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	beast_icon.texture = GameManager.load_image_texture(GameManager.icon_path("beast_icon"))
+	$VBox.add_child(beast_icon)
 	_monster_icon = TextureRect.new()
 	_monster_icon.custom_minimum_size = Vector2(24, 24)
 	_monster_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
