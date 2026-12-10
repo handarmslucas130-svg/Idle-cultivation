@@ -148,6 +148,7 @@ var auto_upgrade_enabled: bool = true
 var auto_breakthrough_enabled: bool = true
 var auto_prestige_enabled: bool = true
 var auto_dungeon_enabled: bool = true
+var breakthrough_chance: float = 0.25
 
 var _auto_timer: float = 0.0
 var _auto_click_timer: float = 0.0
@@ -301,20 +302,21 @@ func can_breakthrough() -> bool:
 func breakthrough() -> bool:
 	if not can_breakthrough():
 		return false
-	if realm_index < REALMS.size() - 1:
-		qi -= REALMS[realm_index]["breakthrough_cost"]
-		realm_index += 1
-		level = 1
-		prestige_multiplier *= REALMS[realm_index - 1]["multiplier"]
-		_check_achievements()
-		realm_changed.emit(realm_index, level)
-		qi_changed.emit(qi)
-		return true
-	var cost: float = REALMS[realm_index]["breakthrough_cost"] * pow(10.0, cycle)
+	var cost: float = REALMS[realm_index]["breakthrough_cost"] if realm_index < REALMS.size() - 1 else REALMS[realm_index]["breakthrough_cost"] * pow(10.0, cycle)
 	qi -= cost
-	cycle += 1
+	if randf() > breakthrough_chance:
+		# Fail: increase chance for next attempt
+		breakthrough_chance = min(1.0, breakthrough_chance + 0.1)
+		qi_changed.emit(qi)
+		return false
+	if realm_index < REALMS.size() - 1:
+		realm_index += 1
+		prestige_multiplier *= REALMS[realm_index - 1]["multiplier"]
+	else:
+		cycle += 1
+		prestige_multiplier *= 1.5
 	level = 1
-	prestige_multiplier *= 1.5
+	breakthrough_chance = 0.25
 	_check_achievements()
 	realm_changed.emit(realm_index, level)
 	qi_changed.emit(qi)
@@ -533,6 +535,7 @@ func capture_state() -> Dictionary:
 		"auto_breakthrough_enabled": auto_breakthrough_enabled,
 		"auto_prestige_enabled": auto_prestige_enabled,
 		"auto_dungeon_enabled": auto_dungeon_enabled,
+		"breakthrough_chance": breakthrough_chance,
 		"materials": materials.duplicate(),
 		"pills": pills.duplicate(),
 		"learned_techniques": learned_techniques.duplicate(),
@@ -581,6 +584,7 @@ func apply_state(data: Dictionary) -> void:
 	auto_breakthrough_enabled = bool(data.get("auto_breakthrough_enabled", true))
 	auto_prestige_enabled = bool(data.get("auto_prestige_enabled", true))
 	auto_dungeon_enabled = bool(data.get("auto_dungeon_enabled", true))
+	breakthrough_chance = float(data.get("breakthrough_chance", 0.25))
 	materials = data.get("materials", {"herb": 0, "stone": 0, "essence": 0}).duplicate()
 	pills = data.get("pills", {"qi_pill": 0, "breakthrough_pill": 0}).duplicate()
 	learned_techniques = data.get("learned_techniques", []).duplicate()
@@ -602,6 +606,8 @@ func buy_shop_item(id: String) -> bool:
 			passive_rate += float(item["value"])
 		"multiplier":
 			sect_multiplier *= float(item["value"])
+		"breakthrough_chance":
+			breakthrough_chance = min(1.0, breakthrough_chance + float(item["value"]))
 	qi_changed.emit(qi)
 	return true
 
@@ -627,8 +633,29 @@ func use_pill(id: String) -> bool:
 		"qi":
 			add_qi(float(recipe["value"]))
 		"breakthrough":
-			# small breakthrough progress
-			qi += float(recipe["value"]) * 10.0
+			breakthrough_chance = min(1.0, breakthrough_chance + 0.15)
+	qi_changed.emit(qi)
+	return true
+
+func use_item_for_breakthrough(item: String) -> bool:
+	match item:
+		"stone":
+			if materials.get("stone", 0) <= 0:
+				return false
+			materials["stone"] -= 1
+			breakthrough_chance = min(1.0, breakthrough_chance + 0.05)
+		"essence":
+			if materials.get("essence", 0) <= 0:
+				return false
+			materials["essence"] -= 1
+			breakthrough_chance = min(1.0, breakthrough_chance + 0.1)
+		"herb":
+			if materials.get("herb", 0) <= 0:
+				return false
+			materials["herb"] -= 1
+			breakthrough_chance = min(1.0, breakthrough_chance + 0.03)
+		_:
+			return false
 	qi_changed.emit(qi)
 	return true
 

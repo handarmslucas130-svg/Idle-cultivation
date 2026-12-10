@@ -24,6 +24,10 @@ var _floating_pool: Array[Label] = []
 var trauma := 0.0
 var _hit_stop_id := 0
 var prestige_button: Button
+var use_pill_button: Button
+var use_item_button: Button
+var breakthrough_chance_label: Label
+var breakthrough_chance_bar: ProgressBar
 var achievements_label: Label
 var leaderboard_label: Label
 var offline_label: Label
@@ -46,6 +50,29 @@ func _ready() -> void:
 	cultivate_button.pressed.connect(_on_cultivate)
 	level_up_button.pressed.connect(_on_level_up)
 	breakthrough_button.pressed.connect(_on_breakthrough)
+
+	use_pill_button = Button.new()
+	use_pill_button.text = "Use Breakthrough Pill"
+	use_pill_button.custom_minimum_size = Vector2(0, 72)
+	use_pill_button.pressed.connect(_on_use_breakthrough_pill)
+	$VBox.call_deferred("add_child", use_pill_button)
+
+	use_item_button = Button.new()
+	use_item_button.text = "Use Item for Chance"
+	use_item_button.custom_minimum_size = Vector2(0, 72)
+	use_item_button.pressed.connect(_on_use_breakthrough_item)
+	$VBox.call_deferred("add_child", use_item_button)
+
+	breakthrough_chance_label = Label.new()
+	breakthrough_chance_label.text = "Breakthrough chance: 25%"
+	$VBox.call_deferred("add_child", breakthrough_chance_label)
+
+	breakthrough_chance_bar = ProgressBar.new()
+	breakthrough_chance_bar.min_value = 0
+	breakthrough_chance_bar.max_value = 100
+	breakthrough_chance_bar.value = 25
+	breakthrough_chance_bar.custom_minimum_size = Vector2(280, 24)
+	$VBox.call_deferred("add_child", breakthrough_chance_bar)
 	upgrades_button.pressed.connect(func(): ScreenStack.push("res://scenes/upgrades.tscn"))
 	sect_button.pressed.connect(func(): ScreenStack.push("res://scenes/sect.tscn"))
 
@@ -208,6 +235,8 @@ func _ready() -> void:
 		cultivate_button: "cultivate",
 		level_up_button: "level_up",
 		breakthrough_button: "breakthrough",
+		use_pill_button: "pill",
+		use_item_button: "essence",
 		upgrades_button: "click",
 		sect_button: "sect",
 		settings_button: "settings",
@@ -228,13 +257,14 @@ func _ready() -> void:
 			b.icon = tex
 	cultivate_button.focus_mode = Control.FOCUS_ALL
 	cultivate_button.grab_focus()
-	for b in [cultivate_button, level_up_button, breakthrough_button, upgrades_button, sect_button, settings_button, tournament_button, ruins_button, prestige_button, mentor_button, realm_path_button, shop_button, pill_button, library_button, dungeon_button, monster_button]:
+	for b in [cultivate_button, level_up_button, breakthrough_button, use_pill_button, use_item_button, upgrades_button, sect_button, settings_button, tournament_button, ruins_button, prestige_button, mentor_button, realm_path_button, shop_button, pill_button, library_button, dungeon_button, monster_button]:
 		_style_button(b)
 		b.pressed.connect(func(): _bounce_button(b))
 	_apply_safe_area()
 	_update_qi(GameManager.qi)
 	_update_realm(GameManager.realm_index, GameManager.level)
 	_refresh_buttons()
+	_update_breakthrough_chance_ui()
 	if music_player:
 		music_player.pitch_scale = 1.0 + GameManager.realm_index * 0.05 + GameManager.cycle * 0.05
 	_update_leaderboard()
@@ -309,6 +339,15 @@ func _on_breakthrough() -> void:
 		breakthrough_player.play()
 		_haptic(80)
 		add_trauma(0.6)
+	_update_breakthrough_chance_ui()
+
+func _on_use_breakthrough_pill() -> void:
+	if GameManager.use_pill("breakthrough_pill"):
+		_update_breakthrough_chance_ui()
+
+func _on_use_breakthrough_item() -> void:
+	if GameManager.use_item_for_breakthrough("essence") or GameManager.use_item_for_breakthrough("stone") or GameManager.use_item_for_breakthrough("herb"):
+		_update_breakthrough_chance_ui()
 
 func _on_ruins() -> void:
 	if GameManager.explore_ruins():
@@ -326,9 +365,16 @@ func _update_qi(qi: float) -> void:
 	var loc = I18N.get(GameManager.locale, I18N["en"])
 	qi_label.text = loc["qi"] + ": " + str(snapped(qi, 0.01))
 	_refresh_buttons()
+	_update_breakthrough_chance_ui()
 	if music_player:
 		music_player.pitch_scale = 1.0 + GameManager.realm_index * 0.05 + GameManager.cycle * 0.05
 	_update_leaderboard()
+
+func _update_breakthrough_chance_ui() -> void:
+	if breakthrough_chance_label:
+		breakthrough_chance_label.text = "Breakthrough chance: " + str(int(GameManager.breakthrough_chance * 100)) + "%"
+	if breakthrough_chance_bar:
+		breakthrough_chance_bar.value = GameManager.breakthrough_chance * 100.0
 
 func _update_realm(_ri: int, lvl: int) -> void:
 	var r = GameManager.REALMS[GameManager.realm_index]
@@ -339,6 +385,7 @@ func _update_realm(_ri: int, lvl: int) -> void:
 	realm_label.text = loc2["realm"] + ": " + realm_name
 	level_label.text = loc2["level"] + ": " + str(lvl) + " / " + str(r["max_level"])
 	_refresh_buttons()
+	_update_breakthrough_chance_ui()
 	if music_player:
 		music_player.pitch_scale = 1.0 + GameManager.realm_index * 0.05 + GameManager.cycle * 0.05
 
