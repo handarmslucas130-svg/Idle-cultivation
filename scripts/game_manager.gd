@@ -146,7 +146,7 @@ var auto_mode_enabled: bool = true
 var auto_click_enabled: bool = true
 var auto_upgrade_enabled: bool = true
 var auto_breakthrough_enabled: bool = true
-var auto_prestige_enabled: bool = true
+var auto_prestige_enabled: bool = false
 var auto_dungeon_enabled: bool = true
 var breakthrough_chance: float = 0.25
 
@@ -582,7 +582,7 @@ func apply_state(data: Dictionary) -> void:
 	auto_click_enabled = bool(data.get("auto_click_enabled", true))
 	auto_upgrade_enabled = bool(data.get("auto_upgrade_enabled", true))
 	auto_breakthrough_enabled = bool(data.get("auto_breakthrough_enabled", true))
-	auto_prestige_enabled = bool(data.get("auto_prestige_enabled", true))
+	auto_prestige_enabled = bool(data.get("auto_prestige_enabled", false))
 	auto_dungeon_enabled = bool(data.get("auto_dungeon_enabled", true))
 	breakthrough_chance = float(data.get("breakthrough_chance", 0.25))
 	materials = data.get("materials", {"herb": 0, "stone": 0, "essence": 0}).duplicate()
