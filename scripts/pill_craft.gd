@@ -19,6 +19,7 @@ func _ready() -> void:
 	back_button.grab_focus()
 	var mats_row := HBoxContainer.new()
 	mats_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	mats_row.add_theme_constant_override("separation", 8)
 	for pair in [{"key":"herb","icon":"mat_herb.png"},{"key":"stone","icon":"mat_stone.png"},{"key":"essence","icon":"mat_essence.png"}]:
 		var box := HBoxContainer.new()
 		var ic := TextureRect.new()

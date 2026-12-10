@@ -123,6 +123,7 @@ func _ready() -> void:
 
 	var achievement_row := HBoxContainer.new()
 	achievement_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	achievement_row.add_theme_constant_override("separation", 8)
 	for ach in ["first_click", "qi_100", "qi_1000", "first_disciple", "first_upgrade", "ach_breakthrough"]:
 		var ic := TextureRect.new()
 		ic.custom_minimum_size = Vector2(24, 24)

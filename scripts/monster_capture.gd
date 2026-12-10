@@ -12,6 +12,7 @@ func _ready() -> void:
 	UIHelper.apply_safe_area(self, $VBox)
 	var monster_row := HBoxContainer.new()
 	monster_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	monster_row.add_theme_constant_override("separation", 8)
 	for r in ["common","uncommon","rare","epic","legendary"]:
 		var ic := TextureRect.new()
 		ic.custom_minimum_size = Vector2(24, 24)
