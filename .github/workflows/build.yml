@@ -7,28 +7,27 @@ on:
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
-  GODOT_VERSION: 4.7.2
 
 jobs:
   export:
     runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.7.2
     steps:
-      - uses: actions/checkout@v5
-      - name: Setup Godot
-        uses: chickensoft-games/setup-godot@v2
-        with:
-          version: ${{ env.GODOT_VERSION }}
-          use-dotnet: false
-          include-templates: true
+      - uses: actions/checkout@v4
       - name: Prepare build dirs
-        run: mkdir -p build/linux build/windows build/web
+        run: mkdir -p build/linux build/windows build/web build/android
+      - name: Import assets
+        run: godot --headless --import
       - name: Export Linux
         run: godot --headless --export-release "Linux" build/linux/IdleCultivation.x86_64
       - name: Export Windows
         run: godot --headless --export-release "Windows" build/windows/IdleCultivation.exe
       - name: Export Web
         run: godot --headless --export-release "Web" build/web/index.html
-      - uses: actions/upload-artifact@v5
+      - name: Export Android (debug)
+        run: godot --headless --export-debug "Android" build/android/IdleCultivation.apk
+      - uses: actions/upload-artifact@v4
         with:
           name: builds
           path: build/
