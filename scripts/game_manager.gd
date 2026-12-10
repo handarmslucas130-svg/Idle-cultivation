@@ -93,10 +93,15 @@ var dungeon_loot: Array = []
 
 var _passive_timer: float = 0.0
 
+var _texture_cache: Dictionary = {}
 func load_image_texture(path: String) -> ImageTexture:
+	if _texture_cache.has(path):
+		return _texture_cache[path]
 	var img := Image.new()
 	if img.load(path) == OK:
-		return ImageTexture.create_from_image(img)
+		var tex := ImageTexture.create_from_image(img)
+		_texture_cache[path] = tex
+		return tex
 	return null
 
 func _process(delta: float) -> void:
