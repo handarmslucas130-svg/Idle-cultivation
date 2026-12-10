@@ -5,6 +5,8 @@ extends Control
 @onready var list_container: VBoxContainer = $VBox/List
 @onready var back_button: Button = $VBox/BackButton
 
+var _mat_labels: Dictionary = {}
+
 func _ready() -> void:
 	bg.texture = GameManager.load_image_texture("res://assets/images/pill_craft_bg.jpg")
 	UIHelper.apply_safe_area(self, $VBox)
@@ -15,12 +17,35 @@ func _ready() -> void:
 	back_button.pressed.connect(func(): AudioManager.play_click())
 	_style_button(back_button)
 	back_button.grab_focus()
+	var mats_row := HBoxContainer.new()
+	mats_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	for pair in [{"key":"herb","icon":"mat_herb.png"},{"key":"stone","icon":"mat_stone.png"},{"key":"essence","icon":"mat_essence.png"}]:
+		var box := HBoxContainer.new()
+		var ic := TextureRect.new()
+		ic.custom_minimum_size = Vector2(24, 24)
+		ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		ic.texture = GameManager.load_image_texture("res://assets/images/" + pair["icon"])
+		box.add_child(ic)
+		var lbl := Label.new()
+		lbl.text = "0"
+		box.add_child(lbl)
+		_mat_labels[pair["key"]] = lbl
+		mats_row.add_child(box)
+	$VBox.add_child(mats_row)
+	$VBox.move_child(mats_row, 2)
 	GameManager.qi_changed.connect(func(_q): _refresh())
 	_refresh()
 	back_button.grab_focus()
 
 func _refresh() -> void:
 	mats_lbl.text = "Herb: %d  Stone: %d  Essence: %d" % [GameManager.materials.get("herb",0), GameManager.materials.get("stone",0), GameManager.materials.get("essence",0)]
+	if _mat_labels.has("herb"):
+		_mat_labels["herb"].text = str(GameManager.materials.get("herb",0))
+	if _mat_labels.has("stone"):
+		_mat_labels["stone"].text = str(GameManager.materials.get("stone",0))
+	if _mat_labels.has("essence"):
+		_mat_labels["essence"].text = str(GameManager.materials.get("essence",0))
 	for c in list_container.get_children():
 		c.queue_free()
 	for id in GameManager.PILL_RECIPES:

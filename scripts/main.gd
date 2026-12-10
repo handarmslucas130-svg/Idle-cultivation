@@ -121,6 +121,31 @@ func _ready() -> void:
 	offline_label.text = ""
 	$VBox.call_deferred("add_child", offline_label)
 
+	var achievement_row := HBoxContainer.new()
+	achievement_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	for ach in ["ach_first_click", "ach_qi_100", "ach_qi_1000", "ach_disciple", "ach_upgrade", "ach_breakthrough"]:
+		var ic := TextureRect.new()
+		ic.custom_minimum_size = Vector2(24, 24)
+		ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		ic.texture = GameManager.load_image_texture("res://assets/images/" + ach + ".png")
+		achievement_row.add_child(ic)
+	$VBox.call_deferred("add_child", achievement_row)
+
+	var progress_rect := TextureRect.new()
+	progress_rect.custom_minimum_size = Vector2(200, 24)
+	progress_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	progress_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	progress_rect.texture = GameManager.load_image_texture("res://assets/images/progress_bar_fill.png")
+	$VBox.call_deferred("add_child", progress_rect)
+
+	var panel_rect := TextureRect.new()
+	panel_rect.custom_minimum_size = Vector2(200, 48)
+	panel_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	panel_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	panel_rect.texture = GameManager.load_image_texture("res://assets/images/panel_frame.png")
+	$VBox.call_deferred("add_child", panel_rect)
+
 	weather_bg = ColorRect.new()
 	weather_bg.color = _weather_color()
 	weather_bg.z_index = -1
