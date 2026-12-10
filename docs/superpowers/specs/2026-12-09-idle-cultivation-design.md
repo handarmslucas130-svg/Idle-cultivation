@@ -42,7 +42,7 @@ Qi Condensation -> Foundation Establishment -> Core Formation -> Nascent Soul ->
 
 ## UI rules
 - Anchors and containers; no hard-coded positions.
-- Stretch: canvas_items, aspect expand, 1920x1080 reference.
+- Stretch: canvas_items, aspect expand, 1080x1920 portrait reference.
 - Event-driven HUD via signals.
 - Gamepad focus on every screen.
 - Safe area inset on mobile.
