@@ -136,6 +136,12 @@ var tournament_cooldown: float = 0.0
 var last_offline_gain: float = 0.0
 var locale: String = "en"
 var current_slot: int = 0
+var screen_shake_enabled: bool = true
+var haptics_enabled: bool = true
+var floating_text_enabled: bool = true
+var reduce_motion: bool = false
+var show_offline_gain: bool = true
+var auto_save_enabled: bool = true
 
 # New systems
 var materials: Dictionary = {"herb": 0, "stone": 0, "essence": 0}
@@ -425,6 +431,12 @@ func capture_state() -> Dictionary:
 		"tournament_cooldown": tournament_cooldown,
 		"locale": locale,
 		"current_slot": current_slot,
+		"screen_shake_enabled": screen_shake_enabled,
+		"haptics_enabled": haptics_enabled,
+		"floating_text_enabled": floating_text_enabled,
+		"reduce_motion": reduce_motion,
+		"show_offline_gain": show_offline_gain,
+		"auto_save_enabled": auto_save_enabled,
 		"materials": materials.duplicate(),
 		"pills": pills.duplicate(),
 		"learned_techniques": learned_techniques.duplicate(),
@@ -461,6 +473,12 @@ func apply_state(data: Dictionary) -> void:
 	tournament_cooldown = float(data.get("tournament_cooldown", 0.0))
 	locale = str(data.get("locale", "en"))
 	current_slot = int(data.get("current_slot", 0))
+	screen_shake_enabled = bool(data.get("screen_shake_enabled", true))
+	haptics_enabled = bool(data.get("haptics_enabled", true))
+	floating_text_enabled = bool(data.get("floating_text_enabled", true))
+	reduce_motion = bool(data.get("reduce_motion", false))
+	show_offline_gain = bool(data.get("show_offline_gain", true))
+	auto_save_enabled = bool(data.get("auto_save_enabled", true))
 	materials = data.get("materials", {"herb": 0, "stone": 0, "essence": 0}).duplicate()
 	pills = data.get("pills", {"qi_pill": 0, "breakthrough_pill": 0}).duplicate()
 	learned_techniques = data.get("learned_techniques", []).duplicate()

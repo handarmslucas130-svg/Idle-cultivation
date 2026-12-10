@@ -28,10 +28,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -220.0
-offset_top = -220.0
-offset_right = 220.0
-offset_bottom = 220.0
+offset_left = -360.0
+offset_top = -520.0
+offset_right = 360.0
+offset_bottom = 520.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -47,13 +47,21 @@ text = "Audio"
 [node name="AudioBox" type="VBoxContainer" parent="VBox"]
 layout_mode = 2
 
-[node name="RebindTitle" type="Label" parent="VBox"]
-layout_mode = 2
-text = "Rebind"
+	[node name="RebindTitle" type="Label" parent="VBox"]
+	layout_mode = 2
+	text = "Rebind"
 
-[node name="RebindBox" type="VBoxContainer" parent="VBox"]
-layout_mode = 2
-size_flags_vertical = 3
+	[node name="RebindBox" type="VBoxContainer" parent="VBox"]
+	layout_mode = 2
+	size_flags_vertical = 3
+
+	[node name="OptionsTitle" type="Label" parent="VBox"]
+	layout_mode = 2
+	text = "Options"
+
+	[node name="OptionsBox" type="VBoxContainer" parent="VBox"]
+	layout_mode = 2
+
 
 	[node name="StatusLabel" type="Label" parent="VBox"]
 	layout_mode = 2

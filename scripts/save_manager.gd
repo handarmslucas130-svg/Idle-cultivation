@@ -29,6 +29,8 @@ func _ready() -> void:
 				GameManager.add_qi(gain)
 
 func _process(delta: float) -> void:
+	if not GameManager.auto_save_enabled:
+		return
 	_autosave_cooldown -= delta
 	if _autosave_cooldown <= 0.0:
 		_autosave_cooldown = 60.0
@@ -101,6 +103,14 @@ func capture_settings() -> Dictionary:
 		if idx != -1:
 			audio[bus_name] = AudioServer.get_bus_volume_db(idx)
 	var bindings := {}
+	var app := {
+		"screen_shake_enabled": GameManager.screen_shake_enabled,
+		"haptics_enabled": GameManager.haptics_enabled,
+		"floating_text_enabled": GameManager.floating_text_enabled,
+		"reduce_motion": GameManager.reduce_motion,
+		"show_offline_gain": GameManager.show_offline_gain,
+		"auto_save_enabled": GameManager.auto_save_enabled,
+	}
 	for action in InputMap.get_actions():
 		if String(action).begins_with("ui_"):
 			continue
@@ -111,7 +121,7 @@ func capture_settings() -> Dictionary:
 			elif e is InputEventJoypadButton:
 				evs.append({"type": "pad", "code": e.button_index})
 		bindings[String(action)] = evs
-	return {"audio": audio, "bindings": bindings}
+	return {"audio": audio, "bindings": bindings, "app": app}
 
 func apply_settings(s: Dictionary) -> void:
 	var audio: Dictionary = s.get("audio", {})
@@ -120,6 +130,13 @@ func apply_settings(s: Dictionary) -> void:
 		if idx != -1:
 			AudioServer.set_bus_volume_db(idx, float(audio[bus_name]))
 	var bindings: Dictionary = s.get("bindings", {})
+	var app: Dictionary = s.get("app", {})
+	GameManager.screen_shake_enabled = bool(app.get("screen_shake_enabled", GameManager.screen_shake_enabled))
+	GameManager.haptics_enabled = bool(app.get("haptics_enabled", GameManager.haptics_enabled))
+	GameManager.floating_text_enabled = bool(app.get("floating_text_enabled", GameManager.floating_text_enabled))
+	GameManager.reduce_motion = bool(app.get("reduce_motion", GameManager.reduce_motion))
+	GameManager.show_offline_gain = bool(app.get("show_offline_gain", GameManager.show_offline_gain))
+	GameManager.auto_save_enabled = bool(app.get("auto_save_enabled", GameManager.auto_save_enabled))
 	for action in bindings:
 		if not InputMap.has_action(action):
 			InputMap.add_action(action)

@@ -3,6 +3,7 @@ extends Control
 @onready var bg: TextureRect = $BG
 @onready var audio_box: VBoxContainer = $VBox/AudioBox
 @onready var rebind_box: VBoxContainer = $VBox/RebindBox
+@onready var options_box: VBoxContainer = $VBox/OptionsBox
 @onready var back_button: Button = $VBox/BackButton
 @onready var status_label: Label = $VBox/StatusLabel
 
@@ -18,6 +19,7 @@ func _ready() -> void:
 	_build_rebind_list()
 	_build_slot_buttons()
 	_build_locale_buttons()
+	_build_option_toggles()
 	InputManager._define_actions()
 	back_button.grab_focus()
 	_style_button(back_button)
@@ -33,7 +35,7 @@ func _build_audio_sliders() -> void:
 		var hb := HBoxContainer.new()
 		var lbl := Label.new()
 		lbl.text = bus_name
-		lbl.custom_minimum_size.x = 80
+		lbl.custom_minimum_size.x = 160
 		hb.add_child(lbl)
 		var slider := HSlider.new()
 		slider.min_value = 0.0
@@ -43,7 +45,7 @@ func _build_audio_sliders() -> void:
 		var db := AudioServer.get_bus_volume_db(idx)
 		slider.value = sqrt(db_to_linear(db))
 		slider.value_changed.connect(func(v): _on_volume_changed(bus_name, v))
-		slider.custom_minimum_size.x = 200
+		slider.custom_minimum_size.x = 280
 		hb.add_child(slider)
 		audio_box.add_child(hb)
 
@@ -52,6 +54,7 @@ func _on_volume_changed(bus_name: String, value: float) -> void:
 	var gain := clampf(value, 0.0, 1.0)
 	AudioServer.set_bus_mute(idx, gain <= 0.0)
 	AudioServer.set_bus_volume_linear(idx, gain * gain)
+	SaveManager.save_now()
 
 func _build_rebind_list() -> void:
 	for c in rebind_box.get_children():
@@ -61,11 +64,11 @@ func _build_rebind_list() -> void:
 		var hb := HBoxContainer.new()
 		var lbl := Label.new()
 		lbl.text = String(action)
-		lbl.custom_minimum_size.x = 140
+		lbl.custom_minimum_size.x = 220
 		hb.add_child(lbl)
 		var binding_lbl := Label.new()
 		binding_lbl.text = _current_binding_text(action)
-		binding_lbl.custom_minimum_size.x = 160
+		binding_lbl.custom_minimum_size.x = 220
 		hb.add_child(binding_lbl)
 		var btn := Button.new()
 		btn.text = "Rebind"
@@ -99,6 +102,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		status_label.text = "Conflict: key already used by another action."
 	else:
 		status_label.text = "Rebound " + String(action) + " successfully."
+	SaveManager.save_now()
 	var row = _rebind_rows.get(action)
 	if row:
 		row["label"].text = _current_binding_text(action)
@@ -108,7 +112,7 @@ func _build_slot_buttons() -> void:
 	var hb := HBoxContainer.new()
 	var lbl := Label.new()
 	lbl.text = "Slot"
-	lbl.custom_minimum_size.x = 80
+	lbl.custom_minimum_size.x = 160
 	hb.add_child(lbl)
 	for i in 3:
 		var btn := Button.new()
@@ -132,7 +136,7 @@ func _build_locale_buttons() -> void:
 	var hb := HBoxContainer.new()
 	var lbl := Label.new()
 	lbl.text = "Locale"
-	lbl.custom_minimum_size.x = 80
+	lbl.custom_minimum_size.x = 160
 	hb.add_child(lbl)
 	for loc in ["en", "pt"]:
 		var btn := Button.new()
@@ -144,7 +148,34 @@ func _build_locale_buttons() -> void:
 
 func _switch_locale(loc: String) -> void:
 	GameManager.locale = loc
+	SaveManager.save_now()
 	status_label.text = "Locale set to " + loc
+
+func _build_option_toggles() -> void:
+	var options := [
+		{"key": "screen_shake_enabled", "label": "Screen Shake"},
+		{"key": "haptics_enabled", "label": "Haptic Feedback"},
+		{"key": "floating_text_enabled", "label": "Floating Numbers"},
+		{"key": "reduce_motion", "label": "Reduce Motion"},
+		{"key": "auto_save_enabled", "label": "Auto Save"},
+		{"key": "show_offline_gain", "label": "Show Offline Gain"},
+	]
+	for opt in options:
+		var hb := HBoxContainer.new()
+		var lbl := Label.new()
+		lbl.text = String(opt["label"])
+		lbl.custom_minimum_size.x = 220
+		hb.add_child(lbl)
+		var cb := CheckBox.new()
+		cb.button_pressed = bool(GameManager.get(String(opt["key"])))
+		cb.toggled.connect(func(v): _on_option_toggled(String(opt["key"]), v))
+		hb.add_child(cb)
+		options_box.add_child(hb)
+
+func _on_option_toggled(key: String, value: bool) -> void:
+	GameManager.set(key, value)
+	SaveManager.save_now()
+	status_label.text = "Option updated"
 
 func _style_button(b: Button) -> void:
 	var tex := GameManager.load_image_texture("res://assets/images/button_base.jpg")
@@ -161,4 +192,4 @@ func _style_button(b: Button) -> void:
 	b.add_theme_stylebox_override("normal", normal)
 	b.add_theme_stylebox_override("hover", hover)
 	b.add_theme_stylebox_override("pressed", pressed)
-	b.add_theme_constant_override("icon_max_width", 24)
+	b.add_theme_constant_override("icon_max_width", 32)
