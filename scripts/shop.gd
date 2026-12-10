@@ -8,6 +8,7 @@ func _ready() -> void:
 	bg.texture = GameManager.load_image_texture("res://assets/images/shop_bg.jpg")
 	back_button.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/main.tscn"))
 	_style_button(back_button)
+	back_button.pressed.connect(func(): AudioManager.play_click())
 	back_button.grab_focus()
 	GameManager.qi_changed.connect(func(_q): _refresh())
 	_refresh()
@@ -31,6 +32,7 @@ func _refresh() -> void:
 		btn.disabled = GameManager.qi < float(item["cost"])
 		btn.pressed.connect(func(): _buy(id))
 		_style_button(btn)
+		btn.pressed.connect(func(): AudioManager.play_click())
 		hb.add_child(btn)
 		list_container.add_child(hb)
 	if list_container.get_child_count() > 0:
@@ -39,7 +41,12 @@ func _refresh() -> void:
 			(first as Control).grab_focus()
 
 func _buy(id: String) -> void:
-	GameManager.buy_shop_item(id)
+	if GameManager.buy_shop_item(id):
+		AudioManager.play_success()
+		if OS.has_feature("mobile"):
+			Input.vibrate_handheld(40)
+	else:
+		AudioManager.play_error()
 	_refresh()
 
 func _style_button(b: Button) -> void:

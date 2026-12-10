@@ -9,6 +9,8 @@ func _ready() -> void:
 	bg.texture = GameManager.load_image_texture("res://assets/images/monster_capture_bg.jpg")
 	capture_button.pressed.connect(_capture)
 	back_button.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/main.tscn"))
+	capture_button.pressed.connect(func(): AudioManager.play_click())
+	back_button.pressed.connect(func(): AudioManager.play_click())
 	_style_button(capture_button)
 	_style_button(back_button)
 	capture_button.grab_focus()
@@ -16,6 +18,9 @@ func _ready() -> void:
 func _capture() -> void:
 	var rarity := GameManager.capture_monster()
 	result_lbl.text = "Captured: " + rarity
+	AudioManager.play_success()
+	if OS.has_feature("mobile"):
+		Input.vibrate_handheld(60)
 
 func _style_button(b: Button) -> void:
 	var tex := GameManager.load_image_texture("res://assets/images/button_base.jpg")

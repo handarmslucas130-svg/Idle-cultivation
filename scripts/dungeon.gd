@@ -9,6 +9,8 @@ func _ready() -> void:
 	bg.texture = GameManager.load_image_texture("res://assets/images/dungeon_bg.jpg")
 	run_button.pressed.connect(_run)
 	back_button.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/main.tscn"))
+	run_button.pressed.connect(func(): AudioManager.play_click())
+	back_button.pressed.connect(func(): AudioManager.play_click())
 	_style_button(run_button)
 	_style_button(back_button)
 	run_button.grab_focus()
@@ -16,6 +18,9 @@ func _ready() -> void:
 func _run() -> void:
 	var loot := GameManager.run_dungeon()
 	result_lbl.text = "Loot: herb %d, stone %d, essence %d, qi %.0f" % [loot["herb"], loot["stone"], loot["essence"], loot["qi"]]
+	AudioManager.play_success()
+	if OS.has_feature("mobile"):
+		Input.vibrate_handheld(50)
 	_style_button(run_button)
 
 func _style_button(b: Button) -> void:

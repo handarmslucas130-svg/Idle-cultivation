@@ -8,6 +8,7 @@ extends Control
 func _ready() -> void:
 	bg.texture = GameManager.load_image_texture("res://assets/images/pill_craft_bg.jpg")
 	back_button.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/main.tscn"))
+	back_button.pressed.connect(func(): AudioManager.play_click())
 	_style_button(back_button)
 	back_button.grab_focus()
 	GameManager.qi_changed.connect(func(_q): _refresh())
@@ -51,11 +52,21 @@ func _refresh() -> void:
 			(first as Control).grab_focus()
 
 func _craft(id: String) -> void:
-	GameManager.craft_pill(id)
+	if GameManager.craft_pill(id):
+		AudioManager.play_success()
+		if OS.has_feature("mobile"):
+			Input.vibrate_handheld(40)
+	else:
+		AudioManager.play_error()
 	_refresh()
 
 func _use(id: String) -> void:
-	GameManager.use_pill(id)
+	if GameManager.use_pill(id):
+		AudioManager.play_success()
+		if OS.has_feature("mobile"):
+			Input.vibrate_handheld(40)
+	else:
+		AudioManager.play_error()
 	_refresh()
 
 func _style_button(b: Button) -> void:
