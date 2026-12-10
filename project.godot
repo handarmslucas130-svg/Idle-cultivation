@@ -26,6 +26,12 @@ InputManager="*res://scripts/input_manager.gd"
 AudioManager="*res://scripts/audio_manager.gd"
 ScreenStack="*res://scripts/screen_stack.gd"
 
+[gui]
+
+theme/default_font_size=20
+theme/default_font_outline_size=2
+theme/default_font_outline_color=Color(0, 0, 0, 1)
+
 [rendering]
 
 renderer/rendering_method="gl_compatibility"

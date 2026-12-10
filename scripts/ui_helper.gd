@@ -2,6 +2,7 @@ class_name UIHelper
 extends RefCounted
 
 static func apply_safe_area(root: Control, container: Control) -> void:
+	container.add_theme_constant_override("separation", 8)
 	if not OS.has_feature("mobile"):
 		return
 	var safe := Rect2(DisplayServer.get_display_safe_area())
