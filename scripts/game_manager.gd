@@ -94,9 +94,13 @@ var dungeon_loot: Array = []
 var _passive_timer: float = 0.0
 
 var _texture_cache: Dictionary = {}
-func load_image_texture(path: String) -> ImageTexture:
+func load_image_texture(path: String) -> Texture2D:
 	if _texture_cache.has(path):
 		return _texture_cache[path]
+	var res := load(path)
+	if res is Texture2D:
+		_texture_cache[path] = res
+		return res
 	var img := Image.new()
 	if img.load(path) == OK:
 		var tex := ImageTexture.create_from_image(img)

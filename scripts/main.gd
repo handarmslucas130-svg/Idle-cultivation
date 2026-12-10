@@ -127,10 +127,7 @@ func _ready() -> void:
 	call_deferred("add_child", weather_bg)
 	call_deferred("move_child", weather_bg, 0)
 
-	var bg_img := Image.new()
-	var bg_tex: ImageTexture = null
-	if bg_img.load("res://assets/images/bg_main.jpg") == OK:
-		bg_tex = ImageTexture.create_from_image(bg_img)
+	var bg_tex := GameManager.load_image_texture("res://assets/images/bg_main.jpg")
 	if bg_tex:
 		var bg_rect := TextureRect.new()
 		bg_rect.texture = bg_tex
