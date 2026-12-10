@@ -148,7 +148,7 @@ var auto_upgrade_enabled: bool = true
 var auto_breakthrough_enabled: bool = true
 var auto_prestige_enabled: bool = false
 var auto_dungeon_enabled: bool = true
-var breakthrough_chance: float = 0.25
+var breakthrough_chance: float = 0.3
 
 var _auto_timer: float = 0.0
 var _auto_click_timer: float = 0.0
@@ -306,7 +306,7 @@ func breakthrough() -> bool:
 	qi -= cost
 	if randf() > breakthrough_chance:
 		# Fail: increase chance for next attempt
-		breakthrough_chance = min(1.0, breakthrough_chance + 0.1)
+		breakthrough_chance = min(1.0, breakthrough_chance + 0.15)
 		qi_changed.emit(qi)
 		return false
 	if realm_index < REALMS.size() - 1:
@@ -316,7 +316,7 @@ func breakthrough() -> bool:
 		cycle += 1
 		prestige_multiplier *= 1.5
 	level = 1
-	breakthrough_chance = 0.25
+	breakthrough_chance = 0.3
 	_check_achievements()
 	realm_changed.emit(realm_index, level)
 	qi_changed.emit(qi)
@@ -584,7 +584,7 @@ func apply_state(data: Dictionary) -> void:
 	auto_breakthrough_enabled = bool(data.get("auto_breakthrough_enabled", true))
 	auto_prestige_enabled = bool(data.get("auto_prestige_enabled", false))
 	auto_dungeon_enabled = bool(data.get("auto_dungeon_enabled", true))
-	breakthrough_chance = float(data.get("breakthrough_chance", 0.25))
+	breakthrough_chance = float(data.get("breakthrough_chance", 0.3))
 	materials = data.get("materials", {"herb": 0, "stone": 0, "essence": 0}).duplicate()
 	pills = data.get("pills", {"qi_pill": 0, "breakthrough_pill": 0}).duplicate()
 	learned_techniques = data.get("learned_techniques", []).duplicate()
@@ -633,7 +633,7 @@ func use_pill(id: String) -> bool:
 		"qi":
 			add_qi(float(recipe["value"]))
 		"breakthrough":
-			breakthrough_chance = min(1.0, breakthrough_chance + 0.15)
+			breakthrough_chance = min(1.0, breakthrough_chance + 0.2)
 	qi_changed.emit(qi)
 	return true
 
@@ -643,17 +643,17 @@ func use_item_for_breakthrough(item: String) -> bool:
 			if materials.get("stone", 0) <= 0:
 				return false
 			materials["stone"] -= 1
-			breakthrough_chance = min(1.0, breakthrough_chance + 0.05)
+			breakthrough_chance = min(1.0, breakthrough_chance + 0.08)
 		"essence":
 			if materials.get("essence", 0) <= 0:
 				return false
 			materials["essence"] -= 1
-			breakthrough_chance = min(1.0, breakthrough_chance + 0.1)
+			breakthrough_chance = min(1.0, breakthrough_chance + 0.12)
 		"herb":
 			if materials.get("herb", 0) <= 0:
 				return false
 			materials["herb"] -= 1
-			breakthrough_chance = min(1.0, breakthrough_chance + 0.03)
+			breakthrough_chance = min(1.0, breakthrough_chance + 0.04)
 		_:
 			return false
 	qi_changed.emit(qi)

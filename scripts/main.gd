@@ -265,6 +265,7 @@ func _ready() -> void:
 	_update_realm(GameManager.realm_index, GameManager.level)
 	_refresh_buttons()
 	_update_breakthrough_chance_ui()
+	call_deferred("_setup_breakthrough_focus")
 	if music_player:
 		music_player.pitch_scale = 1.0 + GameManager.realm_index * 0.05 + GameManager.cycle * 0.05
 	_update_leaderboard()
@@ -366,9 +367,18 @@ func _update_qi(qi: float) -> void:
 	qi_label.text = loc["qi"] + ": " + str(snapped(qi, 0.01))
 	_refresh_buttons()
 	_update_breakthrough_chance_ui()
+	call_deferred("_setup_breakthrough_focus")
 	if music_player:
 		music_player.pitch_scale = 1.0 + GameManager.realm_index * 0.05 + GameManager.cycle * 0.05
 	_update_leaderboard()
+
+func _setup_breakthrough_focus() -> void:
+	if breakthrough_button and use_pill_button:
+		breakthrough_button.focus_neighbor_bottom = use_pill_button.get_path()
+		use_pill_button.focus_neighbor_top = breakthrough_button.get_path()
+	if use_pill_button and use_item_button:
+		use_pill_button.focus_neighbor_bottom = use_item_button.get_path()
+		use_item_button.focus_neighbor_top = use_pill_button.get_path()
 
 func _update_breakthrough_chance_ui() -> void:
 	if breakthrough_chance_label:
@@ -386,6 +396,7 @@ func _update_realm(_ri: int, lvl: int) -> void:
 	level_label.text = loc2["level"] + ": " + str(lvl) + " / " + str(r["max_level"])
 	_refresh_buttons()
 	_update_breakthrough_chance_ui()
+	call_deferred("_setup_breakthrough_focus")
 	if music_player:
 		music_player.pitch_scale = 1.0 + GameManager.realm_index * 0.05 + GameManager.cycle * 0.05
 
