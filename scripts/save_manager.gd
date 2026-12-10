@@ -1,0 +1,136 @@
+extends Node
+
+const SAVE_VERSION := 2
+const SAVE_PATH := "user://save.json"
+const AUTOSAVE_PATH := "user://autosave.json"
+
+var _autosave_cooldown: float = 60.0
+
+func _ready() -> void:
+	_ensure_audio_buses()
+	# Load on startup
+	var data := load_save(SAVE_PATH)
+	if data.is_empty():
+		data = load_save(AUTOSAVE_PATH)
+	if not data.is_empty():
+		GameManager.apply_state(data)
+		apply_settings(data.get("settings", {}))
+		var last_save := float(data.get("last_save_time", 0.0))
+		if last_save > 0.0:
+			var now := Time.get_unix_time_from_system()
+			var elapsed := now - last_save
+			if elapsed > 0.0:
+				var cap := GameManager.max_offline_hours * 3600.0
+				if elapsed > cap:
+					elapsed = cap
+				var rate := (GameManager.passive_rate * GameManager.disciples + GameManager.auto_click_rate) * GameManager.prestige_multiplier * GameManager.sect_multiplier * GameManager.achievement_multiplier
+				var gain := rate * elapsed
+				GameManager.last_offline_gain = gain
+				GameManager.add_qi(gain)
+
+func _process(delta: float) -> void:
+	_autosave_cooldown -= delta
+	if _autosave_cooldown <= 0.0:
+		_autosave_cooldown = 60.0
+		save_atomic(AUTOSAVE_PATH, GameManager.capture_state())
+
+func save_atomic(path: String, data: Dictionary) -> int:
+	_ensure_audio_buses()
+	data["settings"] = capture_settings()
+	var tmp := path + ".tmp"
+	var f := FileAccess.open(tmp, FileAccess.WRITE)
+	if f == null:
+		return FileAccess.get_open_error()
+	if not f.store_string(JSON.stringify(data)):
+		f.close()
+		return ERR_FILE_CANT_WRITE
+	f.close()
+	if FileAccess.file_exists(path):
+		DirAccess.rename_absolute(path, path + ".bak")
+	return DirAccess.rename_absolute(tmp, path)
+
+func load_save(path: String) -> Dictionary:
+	for p in [path, path + ".bak"]:
+		if FileAccess.file_exists(p):
+			var txt := FileAccess.get_file_as_string(p)
+			var data = JSON.parse_string(txt)
+			if data is Dictionary and data.has("version"):
+				data["version"] = int(data["version"])
+				if data["version"] > SAVE_VERSION:
+					return {}
+				# migrate
+				var v := int(data["version"])
+				while v < SAVE_VERSION:
+					if v == 1:
+						data["materials"] = {"herb": 0, "stone": 0, "essence": 0}
+						data["pills"] = {"qi_pill": 0, "breakthrough_pill": 0}
+						data["learned_techniques"] = []
+						data["captured_monsters"] = []
+						data["dungeon_loot"] = []
+					v += 1
+					data["version"] = v
+				return data
+	return {}
+
+func slot_path(slot: int) -> String:
+	return "user://save_slot_%d.json" % slot
+
+func save_now() -> void:
+	save_atomic(SAVE_PATH, GameManager.capture_state())
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		save_now()
+		get_tree().quit()
+func _ensure_audio_buses() -> void:
+	for bus_name in ["Music", "MusicDuck", "SFX", "Ambience", "UI", "Voice"]:
+		if AudioServer.get_bus_index(bus_name) == -1:
+			AudioServer.add_bus()
+			AudioServer.set_bus_name(AudioServer.bus_count - 1, bus_name)
+	# Routing: Music -> MusicDuck -> Master
+	var music_idx := AudioServer.get_bus_index("Music")
+	var duck_idx := AudioServer.get_bus_index("MusicDuck")
+	if music_idx != -1 and duck_idx != -1:
+		AudioServer.set_bus_send(music_idx, "MusicDuck")
+		AudioServer.set_bus_send(duck_idx, "Master")
+
+func capture_settings() -> Dictionary:
+	var audio := {}
+	for bus_name in ["Master", "Music", "MusicDuck", "SFX", "Ambience", "UI", "Voice"]:
+		var idx := AudioServer.get_bus_index(bus_name)
+		if idx != -1:
+			audio[bus_name] = AudioServer.get_bus_volume_db(idx)
+	var bindings := {}
+	for action in InputMap.get_actions():
+		if String(action).begins_with("ui_"):
+			continue
+		var evs := []
+		for e in InputMap.action_get_events(action):
+			if e is InputEventKey:
+				evs.append({"type": "key", "code": e.physical_keycode})
+			elif e is InputEventJoypadButton:
+				evs.append({"type": "pad", "code": e.button_index})
+		bindings[String(action)] = evs
+	return {"audio": audio, "bindings": bindings}
+
+func apply_settings(s: Dictionary) -> void:
+	var audio: Dictionary = s.get("audio", {})
+	for bus_name in audio:
+		var idx := AudioServer.get_bus_index(bus_name)
+		if idx != -1:
+			AudioServer.set_bus_volume_db(idx, float(audio[bus_name]))
+	var bindings: Dictionary = s.get("bindings", {})
+	for action in bindings:
+		if not InputMap.has_action(action):
+			InputMap.add_action(action)
+		for e in InputMap.action_get_events(action):
+			InputMap.action_erase_event(action, e)
+		for ev in bindings[action]:
+			if ev.get("type") == "key":
+				var k := InputEventKey.new()
+				k.physical_keycode = int(ev.get("code", 0))
+				InputMap.action_add_event(action, k)
+			elif ev.get("type") == "pad":
+				var p := InputEventJoypadButton.new()
+				p.button_index = int(ev.get("code", 0))
+				InputMap.action_add_event(action, p)

@@ -1,0 +1,75 @@
+extends Control
+
+@onready var bg: TextureRect = $BG
+@onready var mats_lbl: Label = $VBox/Mats
+@onready var list_container: VBoxContainer = $VBox/List
+@onready var back_button: Button = $VBox/BackButton
+
+func _ready() -> void:
+	bg.texture = GameManager.load_image_texture("res://assets/images/pill_craft_bg.jpg")
+	back_button.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/main.tscn"))
+	_style_button(back_button)
+	back_button.grab_focus()
+	GameManager.qi_changed.connect(func(_q): _refresh())
+	_refresh()
+	back_button.grab_focus()
+
+func _refresh() -> void:
+	mats_lbl.text = "Herb: %d  Stone: %d  Essence: %d" % [GameManager.materials.get("herb",0), GameManager.materials.get("stone",0), GameManager.materials.get("essence",0)]
+	for c in list_container.get_children():
+		c.queue_free()
+	for id in GameManager.PILL_RECIPES:
+		var recipe = GameManager.PILL_RECIPES[id]
+		var hb := HBoxContainer.new()
+		var name_lbl := Label.new()
+		name_lbl.text = recipe["name"] + " (x%d)" % GameManager.pills.get(id,0)
+		name_lbl.custom_minimum_size.x = 200
+		hb.add_child(name_lbl)
+		var mats: Dictionary = recipe["materials"]
+		var mat_lbl := Label.new()
+		var parts := []
+		for m in mats:
+			parts.append("%s:%d" % [m, mats[m]])
+		mat_lbl.text = "Needs: " + ", ".join(parts)
+		mat_lbl.custom_minimum_size.x = 200
+		hb.add_child(mat_lbl)
+		var btn := Button.new()
+		btn.text = "Craft"
+		btn.pressed.connect(func(): _craft(id))
+		_style_button(btn)
+		hb.add_child(btn)
+		var use_btn := Button.new()
+		use_btn.text = "Use"
+		use_btn.disabled = GameManager.pills.get(id,0) <= 0
+		use_btn.pressed.connect(func(): _use(id))
+		_style_button(use_btn)
+		hb.add_child(use_btn)
+		list_container.add_child(hb)
+	if list_container.get_child_count() > 0:
+		var first := list_container.get_child(0)
+		if first is Control:
+			(first as Control).grab_focus()
+
+func _craft(id: String) -> void:
+	GameManager.craft_pill(id)
+	_refresh()
+
+func _use(id: String) -> void:
+	GameManager.use_pill(id)
+	_refresh()
+
+func _style_button(b: Button) -> void:
+	var tex := GameManager.load_image_texture("res://assets/images/button_base.jpg")
+	if tex == null:
+		return
+	var normal := StyleBoxTexture.new()
+	normal.texture = tex
+	var hover := StyleBoxTexture.new()
+	hover.texture = tex
+	hover.modulate_color = Color(1.1, 1.1, 1.1)
+	var pressed := StyleBoxTexture.new()
+	pressed.texture = tex
+	pressed.modulate_color = Color(0.8, 0.8, 0.8)
+	b.add_theme_stylebox_override("normal", normal)
+	b.add_theme_stylebox_override("hover", hover)
+	b.add_theme_stylebox_override("pressed", pressed)

@@ -1,0 +1,58 @@
+extends Control
+
+@onready var list_container: VBoxContainer = $VBox/List
+@onready var back_button: Button = $VBox/BackButton
+
+func _ready() -> void:
+	back_button.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/main.tscn"))
+	_style_button(back_button)
+	back_button.grab_focus()
+	GameManager.qi_changed.connect(func(_q): _refresh())
+	_refresh()
+	if list_container.get_child_count() > 0:
+		var first := list_container.get_child(0)
+		if first is Control:
+			(first as Control).grab_focus()
+
+func _refresh() -> void:
+	for c in list_container.get_children():
+		c.queue_free()
+	for id in GameManager.UPGRADES:
+		var u = GameManager.UPGRADES[id]
+		var lvl = GameManager.upgrades[id]
+		var cost = GameManager.upgrade_cost(id)
+		var hb := HBoxContainer.new()
+		var name_lbl := Label.new()
+		name_lbl.text = u["name"] + " Lv." + str(lvl) + "/" + str(u["max_level"])
+		name_lbl.custom_minimum_size.x = 260
+		hb.add_child(name_lbl)
+		var cost_lbl := Label.new()
+		cost_lbl.text = "Cost: " + str(snapped(cost, 0.01))
+		cost_lbl.custom_minimum_size.x = 160
+		hb.add_child(cost_lbl)
+		var btn := Button.new()
+		btn.text = "Buy"
+		btn.disabled = not GameManager.can_upgrade(id)
+		btn.pressed.connect(func(): _buy(id))
+		_style_button(btn)
+		hb.add_child(btn)
+		list_container.add_child(hb)
+
+func _buy(id: String) -> void:
+	GameManager.purchase_upgrade(id)
+	_refresh()
+func _style_button(b: Button) -> void:
+	var tex := GameManager.load_image_texture("res://assets/images/button_base.jpg")
+	if tex == null:
+		return
+	var normal := StyleBoxTexture.new()
+	normal.texture = tex
+	var hover := StyleBoxTexture.new()
+	hover.texture = tex
+	hover.modulate_color = Color(1.1, 1.1, 1.1)
+	var pressed := StyleBoxTexture.new()
+	pressed.texture = tex
+	pressed.modulate_color = Color(0.8, 0.8, 0.8)
+	b.add_theme_stylebox_override("normal", normal)
+	b.add_theme_stylebox_override("hover", hover)
+	b.add_theme_stylebox_override("pressed", pressed)

@@ -1,0 +1,509 @@
+extends Node
+
+signal qi_changed(qi: float)
+signal realm_changed(realm_index: int, level: int)
+signal upgrade_purchased(upgrade_id: String)
+signal disciple_hired(disciple_id: String)
+signal achievement_unlocked(achievement_id: String)
+signal prestiged
+
+const REALMS := [
+	{"name": "Qi Condensation", "max_level": 10, "breakthrough_cost": 100.0, "multiplier": 2.0},
+	{"name": "Foundation Establishment", "max_level": 10, "breakthrough_cost": 1000.0, "multiplier": 3.0},
+	{"name": "Core Formation", "max_level": 10, "breakthrough_cost": 10000.0, "multiplier": 5.0},
+	{"name": "Nascent Soul", "max_level": 10, "breakthrough_cost": 100000.0, "multiplier": 8.0},
+	{"name": "Spirit Severing", "max_level": 10, "breakthrough_cost": 1000000.0, "multiplier": 12.0},
+	{"name": "Dao Seeking", "max_level": 10, "breakthrough_cost": 10000000.0, "multiplier": 20.0},
+	{"name": "Immortal Ascension", "max_level": 10, "breakthrough_cost": 100000000.0, "multiplier": 50.0},
+]
+
+const UPGRADES := {
+	"click_power": {"name": "Click Power", "base_cost": 10.0, "cost_scale": 1.5, "max_level": 50},
+	"passive_rate": {"name": "Passive Rate", "base_cost": 25.0, "cost_scale": 1.6, "max_level": 50},
+	"sect_bonus": {"name": "Sect Bonus", "base_cost": 100.0, "cost_scale": 1.8, "max_level": 20},
+	"auto_clicker": {"name": "Auto Clicker", "base_cost": 50.0, "cost_scale": 1.5, "max_level": 50},
+	"offline_cap": {"name": "Offline Cap", "base_cost": 200.0, "cost_scale": 2.0, "max_level": 10},
+	"tech_fireball": {"name": "Fireball Art", "base_cost": 150.0, "cost_scale": 1.7, "max_level": 20},
+	"tech_sword_art": {"name": "Sword Art", "base_cost": 300.0, "cost_scale": 1.9, "max_level": 20},
+}
+
+const SHOP_ITEMS := {
+	"sword": {"name": "Iron Sword", "cost": 50.0, "effect": "click", "value": 2.0},
+	"armor": {"name": "Spirit Armor", "cost": 100.0, "effect": "passive", "value": 1.5},
+	"ring": {"name": "Qi Ring", "cost": 200.0, "effect": "multiplier", "value": 1.2},
+}
+
+const TECHNIQUES := {
+	"fireball": {"name": "Fireball", "cost": 100.0, "click_bonus": 1.0, "passive_bonus": 0.0},
+	"sword_art": {"name": "Sword Art", "cost": 200.0, "click_bonus": 0.0, "passive_bonus": 1.0},
+	"meditation": {"name": "Meditation", "cost": 300.0, "click_bonus": 0.5, "passive_bonus": 0.5},
+}
+
+const PILL_RECIPES := {
+	"qi_pill": {"name": "Qi Pill", "materials": {"herb": 2, "essence": 1}, "effect": "qi", "value": 50.0},
+	"breakthrough_pill": {"name": "Breakthrough Pill", "materials": {"stone": 3, "essence": 2}, "effect": "breakthrough", "value": 1.0},
+}
+
+const MONSTER_RARITIES := ["common", "uncommon", "rare", "epic", "legendary"]
+
+const ACHIEVEMENTS := {
+	"first_click": {"name": "First Click", "qi": 1.0},
+	"qi_100": {"name": "100 Qi", "qi": 100.0},
+	"qi_1000": {"name": "1000 Qi", "qi": 1000.0},
+	"first_disciple": {"name": "First Disciple", "disciples": 1},
+	"first_upgrade": {"name": "First Upgrade", "upgrades": 1},
+	"breakthrough": {"name": "Breakthrough", "realm": 1},
+}
+
+var qi: float = 0.0
+var realm_index: int = 0
+var level: int = 1
+var click_power: float = 1.0
+var passive_rate: float = 0.0
+var upgrades: Dictionary = {"click_power": 0, "passive_rate": 0, "sect_bonus": 0, "auto_clicker": 0, "offline_cap": 0, "tech_fireball": 0, "tech_sword_art": 0}
+var disciples: int = 0
+var prestige_multiplier: float = 1.0
+var sect_multiplier: float = 1.0
+var auto_click_rate: float = 0.0
+var max_offline_hours: float = 8.0
+var prestige_count: int = 0
+var achievement_multiplier: float = 1.0
+var unlocked_achievements: Array = []
+var best_qi: float = 0.0
+var best_realm: int = 0
+var beasts: Array = []
+var beast_bonus: float = 1.0
+var guild_level: int = 0
+var guild_bonus: float = 1.0
+var memory_multiplier: float = 1.0
+var cycle: int = 0
+var technique_click_bonus: float = 0.0
+var technique_passive_bonus: float = 0.0
+var tournament_cooldown: float = 0.0
+var last_offline_gain: float = 0.0
+var locale: String = "en"
+var current_slot: int = 0
+
+# New systems
+var materials: Dictionary = {"herb": 0, "stone": 0, "essence": 0}
+var pills: Dictionary = {"qi_pill": 0, "breakthrough_pill": 0}
+var learned_techniques: Array = []
+var captured_monsters: Array = []
+var dungeon_loot: Array = []
+
+var _passive_timer: float = 0.0
+
+func load_image_texture(path: String) -> ImageTexture:
+	var img := Image.new()
+	if img.load(path) == OK:
+		return ImageTexture.create_from_image(img)
+	return null
+
+func _process(delta: float) -> void:
+	tournament_cooldown = max(0.0, tournament_cooldown - delta)
+	_passive_timer += delta
+	var ticks := int(_passive_timer)
+	if ticks > 0:
+		_passive_timer -= ticks
+		add_qi(((passive_rate * disciples + auto_click_rate + technique_passive_bonus) * prestige_multiplier * sect_multiplier * achievement_multiplier * beast_bonus * guild_bonus * memory_multiplier) * ticks)
+
+func add_qi(amount: float) -> void:
+	qi += amount
+	if qi > best_qi:
+		best_qi = qi
+		best_realm = realm_index
+	_check_achievements()
+	qi_changed.emit(qi)
+
+func cultivate_click() -> void:
+	add_qi(click_power * prestige_multiplier * sect_multiplier * achievement_multiplier * (1.0 + technique_click_bonus) * beast_bonus * guild_bonus * memory_multiplier)
+
+func level_up_cost() -> float:
+	return 10.0 * pow(1.3, level - 1)
+
+func can_level_up() -> bool:
+	return level < REALMS[realm_index]["max_level"] and qi >= level_up_cost()
+
+func level_up() -> bool:
+	if not can_level_up():
+		return false
+	qi -= level_up_cost()
+	level += 1
+	_check_achievements()
+	realm_changed.emit(realm_index, level)
+	qi_changed.emit(qi)
+	return true
+
+func can_breakthrough() -> bool:
+	if realm_index < REALMS.size() - 1:
+		return level >= REALMS[realm_index]["max_level"] and qi >= REALMS[realm_index]["breakthrough_cost"]
+	var cost: float = REALMS[realm_index]["breakthrough_cost"] * pow(10.0, cycle)
+	return level >= REALMS[realm_index]["max_level"] and qi >= cost
+
+func breakthrough() -> bool:
+	if not can_breakthrough():
+		return false
+	if realm_index < REALMS.size() - 1:
+		qi -= REALMS[realm_index]["breakthrough_cost"]
+		realm_index += 1
+		level = 1
+		prestige_multiplier *= REALMS[realm_index - 1]["multiplier"]
+		_check_achievements()
+		realm_changed.emit(realm_index, level)
+		qi_changed.emit(qi)
+		return true
+	var cost: float = REALMS[realm_index]["breakthrough_cost"] * pow(10.0, cycle)
+	qi -= cost
+	cycle += 1
+	level = 1
+	prestige_multiplier *= 1.5
+	_check_achievements()
+	realm_changed.emit(realm_index, level)
+	qi_changed.emit(qi)
+	return true
+
+func upgrade_cost(upgrade_id: String) -> float:
+	var u = UPGRADES[upgrade_id]
+	var lvl = upgrades[upgrade_id]
+	return u["base_cost"] * pow(u["cost_scale"], lvl)
+
+func can_upgrade(upgrade_id: String) -> bool:
+	var u = UPGRADES[upgrade_id]
+	if upgrades[upgrade_id] >= u["max_level"]:
+		return false
+	return qi >= upgrade_cost(upgrade_id)
+
+func purchase_upgrade(upgrade_id: String) -> bool:
+	if not can_upgrade(upgrade_id):
+		return false
+	qi -= upgrade_cost(upgrade_id)
+	upgrades[upgrade_id] += 1
+	_apply_upgrade(upgrade_id)
+	_check_achievements()
+	upgrade_purchased.emit(upgrade_id)
+	qi_changed.emit(qi)
+	return true
+
+func _apply_upgrade(upgrade_id: String) -> void:
+	match upgrade_id:
+		"click_power":
+			click_power = 1.0 + upgrades["click_power"] * 0.5
+		"passive_rate":
+			passive_rate = upgrades["passive_rate"] * 0.5
+		"sect_bonus":
+			sect_multiplier = 1.0 + upgrades["sect_bonus"] * 0.2
+		"auto_clicker":
+			auto_click_rate = upgrades["auto_clicker"] * 1.0
+		"offline_cap":
+			max_offline_hours = 8.0 + upgrades["offline_cap"] * 2.0
+		"tech_fireball":
+			technique_click_bonus = upgrades["tech_fireball"] * 0.3
+		"tech_sword_art":
+			technique_passive_bonus = upgrades["tech_sword_art"] * 0.2
+
+func capture_beast() -> bool:
+	var cost := 200.0 * pow(1.5, beasts.size())
+	if qi < cost:
+		return false
+	qi -= cost
+	beasts.append("beast")
+	beast_bonus *= 1.1
+	qi_changed.emit(qi)
+	return true
+
+func can_capture_beast() -> bool:
+	var cost := 200.0 * pow(1.5, beasts.size())
+	return qi >= cost
+
+func tournament() -> bool:
+	if tournament_cooldown > 0.0:
+		return false
+	if qi < 1000.0:
+		return false
+	qi += 500.0
+	tournament_cooldown = 60.0
+	qi_changed.emit(qi)
+	return true
+
+func join_guild() -> bool:
+	if guild_level > 0:
+		return false
+	if qi < 500.0:
+		return false
+	qi -= 500.0
+	guild_level = 1
+	guild_bonus = 1.1
+	qi_changed.emit(qi)
+	return true
+
+func can_join_guild() -> bool:
+	return guild_level == 0 and qi >= 500.0
+
+func upgrade_guild() -> bool:
+	if guild_level <= 0:
+		return false
+	var cost: float = 1000.0 * pow(1.5, guild_level)
+	if qi < cost:
+		return false
+	qi -= cost
+	guild_level += 1
+	guild_bonus += 0.1
+	qi_changed.emit(qi)
+	return true
+
+func can_upgrade_guild() -> bool:
+	if guild_level <= 0:
+		return false
+	var cost: float = 1000.0 * pow(1.5, guild_level)
+	return qi >= cost
+
+func explore_ruins() -> bool:
+	if qi < 100.0:
+		return false
+	qi -= 100.0
+	var roll := randf()
+	if roll < 0.4:
+		qi += 300.0
+	elif roll < 0.7:
+		beasts.append("ruin_beast")
+		beast_bonus *= 1.05
+	else:
+		upgrades["tech_fireball"] += 1
+		_apply_upgrade("tech_fireball")
+	qi_changed.emit(qi)
+	return true
+
+func hire_disciple() -> void:
+	var cost := 50.0 * pow(1.4, disciples)
+	if qi >= cost:
+		qi -= cost
+		disciples += 1
+		_check_achievements()
+		disciple_hired.emit("disciple")
+		qi_changed.emit(qi)
+
+func _check_achievements() -> void:
+	for id in ACHIEVEMENTS:
+		if id in unlocked_achievements:
+			continue
+		var a = ACHIEVEMENTS[id]
+		var met := false
+		if a.has("qi") and qi >= a["qi"]:
+			met = true
+		if a.has("disciples") and disciples >= a["disciples"]:
+			met = true
+		if a.has("upgrades"):
+			var total := 0
+			for k in upgrades:
+				total += upgrades[k]
+			if total >= a["upgrades"]:
+				met = true
+		if a.has("realm") and realm_index >= a["realm"]:
+			met = true
+		if met:
+			unlocked_achievements.append(id)
+			achievement_multiplier += 0.05
+			achievement_unlocked.emit(id)
+
+func can_prestige() -> bool:
+	if realm_index < REALMS.size() - 1:
+		return false
+	return level >= REALMS[realm_index]["max_level"]
+
+func prestige() -> bool:
+	if not can_prestige():
+		return false
+	prestige_count += 1
+	prestige_multiplier *= 2.0
+	memory_multiplier += 0.25
+	qi = 0.0
+	realm_index = 0
+	level = 1
+	click_power = 1.0
+	passive_rate = 0.0
+	auto_click_rate = 0.0
+	disciples = 0
+	upgrades = {"click_power": 0, "passive_rate": 0, "sect_bonus": 0, "auto_clicker": 0, "offline_cap": 0}
+	sect_multiplier = 1.0
+	max_offline_hours = 8.0
+	_passive_timer = 0.0
+	_check_achievements()
+	prestiged.emit()
+	qi_changed.emit(qi)
+	realm_changed.emit(realm_index, level)
+	return true
+
+func capture_state() -> Dictionary:
+	return {
+		"version": 2,
+		"qi": qi,
+		"realm_index": realm_index,
+		"level": level,
+		"click_power": click_power,
+		"passive_rate": passive_rate,
+		"upgrades": upgrades.duplicate(),
+		"disciples": disciples,
+		"prestige_multiplier": prestige_multiplier,
+		"sect_multiplier": sect_multiplier,
+		"auto_click_rate": auto_click_rate,
+		"max_offline_hours": max_offline_hours,
+		"prestige_count": prestige_count,
+		"achievement_multiplier": achievement_multiplier,
+		"unlocked_achievements": unlocked_achievements.duplicate(),
+		"best_qi": best_qi,
+		"best_realm": best_realm,
+		"beasts": beasts.duplicate(),
+		"beast_bonus": beast_bonus,
+		"guild_level": guild_level,
+		"guild_bonus": guild_bonus,
+		"memory_multiplier": memory_multiplier,
+		"cycle": cycle,
+		"technique_click_bonus": technique_click_bonus,
+		"technique_passive_bonus": technique_passive_bonus,
+		"tournament_cooldown": tournament_cooldown,
+		"locale": locale,
+		"current_slot": current_slot,
+		"materials": materials.duplicate(),
+		"pills": pills.duplicate(),
+		"learned_techniques": learned_techniques.duplicate(),
+		"captured_monsters": captured_monsters.duplicate(),
+		"dungeon_loot": dungeon_loot.duplicate(),
+		"last_save_time": Time.get_unix_time_from_system(),
+	}
+
+func apply_state(data: Dictionary) -> void:
+	qi = float(data.get("qi", 0.0))
+	realm_index = int(data.get("realm_index", 0))
+	level = int(data.get("level", 1))
+	click_power = float(data.get("click_power", 1.0))
+	passive_rate = float(data.get("passive_rate", 0.0))
+	upgrades = data.get("upgrades", {"click_power": 0, "passive_rate": 0, "sect_bonus": 0, "auto_clicker": 0, "offline_cap": 0, "tech_fireball": 0, "tech_sword_art": 0}).duplicate()
+	disciples = int(data.get("disciples", 0))
+	prestige_multiplier = float(data.get("prestige_multiplier", 1.0))
+	sect_multiplier = float(data.get("sect_multiplier", 1.0))
+	auto_click_rate = float(data.get("auto_click_rate", 0.0))
+	max_offline_hours = float(data.get("max_offline_hours", 8.0))
+	prestige_count = int(data.get("prestige_count", 0))
+	achievement_multiplier = float(data.get("achievement_multiplier", 1.0))
+	unlocked_achievements = data.get("unlocked_achievements", []).duplicate()
+	best_qi = float(data.get("best_qi", 0.0))
+	best_realm = int(data.get("best_realm", 0))
+	beasts = data.get("beasts", []).duplicate()
+	beast_bonus = float(data.get("beast_bonus", 1.0))
+	guild_level = int(data.get("guild_level", 0))
+	guild_bonus = float(data.get("guild_bonus", 1.0))
+	memory_multiplier = float(data.get("memory_multiplier", 1.0))
+	cycle = int(data.get("cycle", 0))
+	technique_click_bonus = float(data.get("technique_click_bonus", 0.0))
+	technique_passive_bonus = float(data.get("technique_passive_bonus", 0.0))
+	tournament_cooldown = float(data.get("tournament_cooldown", 0.0))
+	locale = str(data.get("locale", "en"))
+	current_slot = int(data.get("current_slot", 0))
+	materials = data.get("materials", {"herb": 0, "stone": 0, "essence": 0}).duplicate()
+	pills = data.get("pills", {"qi_pill": 0, "breakthrough_pill": 0}).duplicate()
+	learned_techniques = data.get("learned_techniques", []).duplicate()
+	captured_monsters = data.get("captured_monsters", []).duplicate()
+	dungeon_loot = data.get("dungeon_loot", []).duplicate()
+	qi_changed.emit(qi)
+	realm_changed.emit(realm_index, level)
+func buy_shop_item(id: String) -> bool:
+	if not SHOP_ITEMS.has(id):
+		return false
+	var item: Dictionary = SHOP_ITEMS[id]
+	if qi < float(item["cost"]):
+		return false
+	qi -= float(item["cost"])
+	match str(item["effect"]):
+		"click":
+			click_power += float(item["value"])
+		"passive":
+			passive_rate += float(item["value"])
+		"multiplier":
+			sect_multiplier *= float(item["value"])
+	qi_changed.emit(qi)
+	return true
+
+func craft_pill(id: String) -> bool:
+	if not PILL_RECIPES.has(id):
+		return false
+	var recipe: Dictionary = PILL_RECIPES[id]
+	var mats: Dictionary = recipe["materials"]
+	for m in mats:
+		if materials.get(m, 0) < int(mats[m]):
+			return false
+	for m in mats:
+		materials[m] -= int(mats[m])
+	pills[id] = pills.get(id, 0) + 1
+	return true
+
+func use_pill(id: String) -> bool:
+	if pills.get(id, 0) <= 0:
+		return false
+	pills[id] -= 1
+	var recipe: Dictionary = PILL_RECIPES[id]
+	match str(recipe["effect"]):
+		"qi":
+			add_qi(float(recipe["value"]))
+		"breakthrough":
+			# small breakthrough progress
+			qi += float(recipe["value"]) * 10.0
+	qi_changed.emit(qi)
+	return true
+
+func learn_technique(id: String) -> bool:
+	if not TECHNIQUES.has(id):
+		return false
+	if learned_techniques.has(id):
+		return false
+	var tech: Dictionary = TECHNIQUES[id]
+	if qi < float(tech["cost"]):
+		return false
+	qi -= float(tech["cost"])
+	learned_techniques.append(id)
+	technique_click_bonus += float(tech["click_bonus"])
+	technique_passive_bonus += float(tech["passive_bonus"])
+	qi_changed.emit(qi)
+	return true
+
+func run_dungeon() -> Dictionary:
+	# returns loot dict
+	var loot := {"herb": 0, "stone": 0, "essence": 0, "qi": 0.0}
+	var r := randf()
+	if r < 0.4:
+		loot["herb"] = randi_range(1, 3)
+	elif r < 0.7:
+		loot["stone"] = randi_range(1, 2)
+	elif r < 0.9:
+		loot["essence"] = 1
+	else:
+		loot["qi"] = 100.0
+	materials["herb"] += loot["herb"]
+	materials["stone"] += loot["stone"]
+	materials["essence"] += loot["essence"]
+	if loot["qi"] > 0.0:
+		add_qi(loot["qi"])
+	dungeon_loot.append(loot)
+	qi_changed.emit(qi)
+	return loot
+
+func capture_monster() -> String:
+	var r := randf()
+	var rarity := "common"
+	if r > 0.95:
+		rarity = "legendary"
+	elif r > 0.85:
+		rarity = "epic"
+	elif r > 0.65:
+		rarity = "rare"
+	elif r > 0.4:
+		rarity = "uncommon"
+	captured_monsters.append(rarity)
+	# bonus based on rarity
+	var bonus := 1.0
+	match rarity:
+		"uncommon": bonus = 1.1
+		"rare": bonus = 1.25
+		"epic": bonus = 1.5
+		"legendary": bonus = 2.0
+	sect_multiplier *= bonus
+	return rarity
