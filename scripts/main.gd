@@ -28,6 +28,8 @@ var leaderboard_label: Label
 var offline_label: Label
 var weather_bg: ColorRect
 var click_player: AudioStreamPlayer
+var levelup_player: AudioStreamPlayer
+var breakthrough_player: AudioStreamPlayer
 var music_player: AudioStreamPlayer
 
 var I18N := {
@@ -153,6 +155,14 @@ func _ready() -> void:
 	click_player.stream = rnd
 	click_player.max_polyphony = 4
 	call_deferred("add_child", click_player)
+	levelup_player = AudioStreamPlayer.new()
+	levelup_player.stream = _make_levelup_stream()
+	levelup_player.volume_db = -6.0
+	call_deferred("add_child", levelup_player)
+	breakthrough_player = AudioStreamPlayer.new()
+	breakthrough_player.stream = _make_breakthrough_stream()
+	breakthrough_player.volume_db = -4.0
+	call_deferred("add_child", breakthrough_player)
 	music_player = AudioStreamPlayer.new()
 	music_player.stream = _make_music_stream()
 	music_player.volume_db = -12.0
@@ -163,6 +173,7 @@ func _ready() -> void:
 	cultivate_button.grab_focus()
 	for b in [cultivate_button, level_up_button, breakthrough_button, upgrades_button, sect_button, settings_button, tournament_button, ruins_button, prestige_button, mentor_button, realm_path_button, shop_button, pill_button, library_button, dungeon_button, monster_button]:
 		_style_button(b)
+		b.pressed.connect(func(): _bounce_button(b))
 	_apply_safe_area()
 	_update_qi(GameManager.qi)
 	_update_realm(GameManager.realm_index, GameManager.level)
@@ -215,6 +226,7 @@ func _input(event: InputEvent) -> void:
 		_cultivate_handled = true
 		_spawn_floating(GameManager.click_power * GameManager.prestige_multiplier * GameManager.sect_multiplier * GameManager.achievement_multiplier)
 		click_player.play()
+		_haptic(30)
 		add_trauma(0.3)
 		hit_stop(0.05)
 		get_viewport().set_input_as_handled()
@@ -226,14 +238,20 @@ func _on_cultivate() -> void:
 	GameManager.cultivate_click()
 	_spawn_floating(GameManager.click_power * GameManager.prestige_multiplier * GameManager.sect_multiplier * GameManager.achievement_multiplier)
 	click_player.play()
+	_haptic(30)
 	add_trauma(0.3)
 	hit_stop(0.05)
 
 func _on_level_up() -> void:
-	GameManager.level_up()
+	if GameManager.level_up():
+		levelup_player.play()
+		_haptic(40)
 
 func _on_breakthrough() -> void:
-	GameManager.breakthrough()
+	if GameManager.breakthrough():
+		breakthrough_player.play()
+		_haptic(80)
+		add_trauma(0.6)
 
 func _on_ruins() -> void:
 	if GameManager.explore_ruins():
@@ -298,6 +316,40 @@ func _spawn_floating(amount: float) -> void:
 	tween.tween_property(lbl, "position", lbl.position + Vector2(0, -60), 0.8)
 	tween.parallel().tween_property(lbl, "modulate:a", 0.0, 0.8)
 	tween.tween_callback(lbl.queue_free)
+func _make_levelup_stream() -> AudioStreamWAV:
+	var stream := AudioStreamWAV.new()
+	stream.format = AudioStreamWAV.FORMAT_16_BITS
+	stream.mix_rate = 22050
+	stream.stereo = false
+	var data := PackedByteArray()
+	for i in 4410:
+		var t := float(i) / 22050.0
+		var v := sin(t * 660.0 * TAU) * (1.0 - t * 5.0) + sin(t * 990.0 * TAU) * 0.3
+		var s := int(clamp(v, -1.0, 1.0) * 32767)
+		data.append(s & 0xFF)
+		data.append((s >> 8) & 0xFF)
+	stream.data = data
+	return stream
+
+func _make_breakthrough_stream() -> AudioStreamWAV:
+	var stream := AudioStreamWAV.new()
+	stream.format = AudioStreamWAV.FORMAT_16_BITS
+	stream.mix_rate = 22050
+	stream.stereo = false
+	var data := PackedByteArray()
+	for i in 8820:
+		var t := float(i) / 22050.0
+		var v := sin(t * 440.0 * TAU) * 0.4 + sin(t * 660.0 * TAU) * 0.3 + sin(t * 880.0 * TAU) * 0.2
+		var env := 1.0 - t / 0.4
+		if env < 0.0:
+			env = 0.0
+		v *= env
+		var s := int(clamp(v, -1.0, 1.0) * 32767)
+		data.append(s & 0xFF)
+		data.append((s >> 8) & 0xFF)
+	stream.data = data
+	return stream
+
 func _make_click_stream() -> AudioStreamWAV:
 	var stream := AudioStreamWAV.new()
 	stream.format = AudioStreamWAV.FORMAT_16_BITS
@@ -344,6 +396,15 @@ func _apply_safe_area() -> void:
 	vbox.offset_top = int((inner.position.y - win.position.y) * to_ui.y)
 	vbox.offset_right = -int((win.end.x - inner.end.x) * to_ui.x)
 	vbox.offset_bottom = -int((win.end.y - inner.end.y) * to_ui.y)
+
+func _bounce_button(b: Button) -> void:
+	var tw := create_tween()
+	tw.tween_property(b, "scale", Vector2(0.95, 0.95), 0.08)
+	tw.tween_property(b, "scale", Vector2(1.0, 1.0), 0.12)
+
+func _haptic(ms: int) -> void:
+	if OS.has_feature("mobile"):
+		Input.vibrate_handheld(ms)
 
 func _style_button(b: Button) -> void:
 	var tex := GameManager.load_image_texture("res://assets/images/button_base.jpg")
