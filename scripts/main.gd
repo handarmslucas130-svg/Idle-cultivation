@@ -126,7 +126,7 @@ func _ready() -> void:
 	achievement_row.add_theme_constant_override("separation", 8)
 	for ach in ["first_click", "qi_100", "qi_1000", "first_disciple", "first_upgrade", "ach_breakthrough"]:
 		var ic := TextureRect.new()
-		ic.custom_minimum_size = Vector2(24, 24)
+		ic.custom_minimum_size = Vector2(32, 32)
 		ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		ic.texture = GameManager.load_image_texture(GameManager.icon_path(ach))

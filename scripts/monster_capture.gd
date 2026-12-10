@@ -15,7 +15,7 @@ func _ready() -> void:
 	monster_row.add_theme_constant_override("separation", 8)
 	for r in ["common","uncommon","rare","epic","legendary"]:
 		var ic := TextureRect.new()
-		ic.custom_minimum_size = Vector2(24, 24)
+		ic.custom_minimum_size = Vector2(32, 32)
 		ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		ic.texture = GameManager.load_image_texture(GameManager.icon_path(r))
@@ -28,7 +28,7 @@ func _ready() -> void:
 	beast_icon.texture = GameManager.load_image_texture(GameManager.icon_path("beast_icon"))
 	$VBox.add_child(beast_icon)
 	_monster_icon = TextureRect.new()
-	_monster_icon.custom_minimum_size = Vector2(24, 24)
+	_monster_icon.custom_minimum_size = Vector2(32, 32)
 	_monster_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_monster_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	$VBox.add_child(_monster_icon)

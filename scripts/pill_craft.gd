@@ -23,7 +23,7 @@ func _ready() -> void:
 	for pair in [{"key":"herb","icon":"mat_herb.png"},{"key":"stone","icon":"mat_stone.png"},{"key":"essence","icon":"mat_essence.png"}]:
 		var box := HBoxContainer.new()
 		var ic := TextureRect.new()
-		ic.custom_minimum_size = Vector2(24, 24)
+		ic.custom_minimum_size = Vector2(32, 32)
 		ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		ic.texture = GameManager.load_image_texture(GameManager.icon_path(pair["key"]))
