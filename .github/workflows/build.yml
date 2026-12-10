@@ -23,6 +23,12 @@ jobs:
           if [ -d /root/.local/share/godot/export_templates/4.7.2.stable ]; then
             cp -r /root/.local/share/godot/export_templates/4.7.2.stable /github/home/.local/share/godot/export_templates/
           fi
+      - name: Relocate Godot config
+        run: |
+          mkdir -p /github/home/.config/godot
+          if [ -d /root/.config/godot ]; then
+            cp -r /root/.config/godot/* /github/home/.config/godot/
+          fi
       - name: Prepare build dirs
         run: mkdir -p build/linux build/windows build/web build/android
       - name: Import assets
