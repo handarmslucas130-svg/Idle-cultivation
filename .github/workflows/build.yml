@@ -15,6 +15,14 @@ jobs:
       image: barichello/godot-ci:4.7.2
     steps:
       - uses: actions/checkout@v4
+      - name: Install fontconfig
+        run: apt-get update && apt-get install -y fontconfig
+      - name: Relocate export templates
+        run: |
+          mkdir -p /github/home/.local/share/godot/export_templates/
+          if [ -d /root/.local/share/godot/export_templates/4.7.2.stable ]; then
+            cp -r /root/.local/share/godot/export_templates/4.7.2.stable /github/home/.local/share/godot/export_templates/
+          fi
       - name: Prepare build dirs
         run: mkdir -p build/linux build/windows build/web build/android
       - name: Import assets
