@@ -20,6 +20,7 @@ var dungeon_button: Button
 var monster_button: Button
 
 var _cultivate_handled: bool = false
+var _floating_pool: Array[Label] = []
 var trauma := 0.0
 var _hit_stop_id := 0
 var prestige_button: Button
@@ -308,14 +309,24 @@ func _update_leaderboard() -> void:
 	leaderboard_label.text = "Best: " + str(snapped(GameManager.best_qi, 0.01)) + " Qi (Realm " + str(GameManager.best_realm + 1) + ")"
 
 func _spawn_floating(amount: float) -> void:
-	var lbl := Label.new()
+	var lbl: Label
+	if _floating_pool.is_empty():
+		lbl = Label.new()
+	else:
+		lbl = _floating_pool.pop_back()
 	lbl.text = "+" + str(snapped(amount, 0.01))
 	lbl.position = cultivate_button.position + Vector2(0, -10)
-	call_deferred("add_child", lbl)
+	lbl.modulate.a = 1.0
+	lbl.visible = true
+	if not lbl.is_inside_tree():
+		call_deferred("add_child", lbl)
 	var tween := create_tween()
 	tween.tween_property(lbl, "position", lbl.position + Vector2(0, -60), 0.8)
 	tween.parallel().tween_property(lbl, "modulate:a", 0.0, 0.8)
-	tween.tween_callback(lbl.queue_free)
+	tween.tween_callback(func():
+		lbl.visible = false
+		_floating_pool.append(lbl)
+	)
 func _make_levelup_stream() -> AudioStreamWAV:
 	var stream := AudioStreamWAV.new()
 	stream.format = AudioStreamWAV.FORMAT_16_BITS
