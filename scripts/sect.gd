@@ -13,7 +13,8 @@ extends Control
 @onready var back_button: Button = $VBox/BackButton
 
 func _ready() -> void:
-	back_button.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/main.tscn"))
+	back_button.pressed.connect(func(): ScreenStack.pop())
+	UIHelper.apply_safe_area(self, $VBox)
 	_style_button(back_button)
 	_style_button(hire_button)
 	_style_button(capture_beast_button)
@@ -73,27 +74,50 @@ func _build_sect_upgrades() -> void:
 		sect_upgrades_list.add_child(hb)
 
 func _buy(id: String) -> void:
-	GameManager.purchase_upgrade(id)
+	if GameManager.purchase_upgrade(id):
+		AudioManager.play_success()
+		if OS.has_feature("mobile"):
+			Input.vibrate_handheld(40)
+	else:
+		AudioManager.play_error()
 	_refresh()
 	hire_button.grab_focus()
 
 func _on_hire() -> void:
 	GameManager.hire_disciple()
+	AudioManager.play_success()
+	if OS.has_feature("mobile"):
+		Input.vibrate_handheld(40)
 	_refresh()
 	hire_button.grab_focus()
 
 func _on_capture_beast() -> void:
-	GameManager.capture_beast()
+	if GameManager.capture_beast():
+		AudioManager.play_success()
+		if OS.has_feature("mobile"):
+			Input.vibrate_handheld(40)
+	else:
+		AudioManager.play_error()
 	_refresh()
 	hire_button.grab_focus()
 
 func _on_join_guild() -> void:
-	GameManager.join_guild()
+	if GameManager.join_guild():
+		AudioManager.play_success()
+		if OS.has_feature("mobile"):
+			Input.vibrate_handheld(40)
+	else:
+		AudioManager.play_error()
 	_refresh()
 	hire_button.grab_focus()
 
 func _on_upgrade_guild() -> void:
-	GameManager.upgrade_guild()
+	if GameManager.upgrade_guild():
+		AudioManager.play_success()
+		if OS.has_feature("mobile"):
+			Input.vibrate_handheld(40)
+	else:
+		AudioManager.play_error()
 	_refresh()
 func _style_button(b: Button) -> void:
 	var tex := GameManager.load_image_texture("res://assets/images/button_base.jpg")

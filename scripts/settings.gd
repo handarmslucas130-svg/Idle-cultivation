@@ -9,7 +9,8 @@ var _waiting_for: StringName = &""
 var _rebind_rows: Dictionary = {}
 
 func _ready() -> void:
-	back_button.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/main.tscn"))
+	back_button.pressed.connect(func(): ScreenStack.pop())
+	UIHelper.apply_safe_area(self, $VBox)
 	_setup_audio_buses()
 	_build_audio_sliders()
 	_build_rebind_list()

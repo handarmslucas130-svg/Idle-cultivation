@@ -4,7 +4,8 @@ extends Control
 @onready var back_button: Button = $VBox/BackButton
 
 func _ready() -> void:
-	back_button.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/main.tscn"))
+	back_button.pressed.connect(func(): ScreenStack.pop())
+	UIHelper.apply_safe_area(self, $VBox)
 	_style_button(back_button)
 	back_button.grab_focus()
 	_refresh()

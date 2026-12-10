@@ -45,21 +45,21 @@ func _ready() -> void:
 	cultivate_button.pressed.connect(_on_cultivate)
 	level_up_button.pressed.connect(_on_level_up)
 	breakthrough_button.pressed.connect(_on_breakthrough)
-	upgrades_button.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/upgrades.tscn"))
-	sect_button.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/sect.tscn"))
+	upgrades_button.pressed.connect(func(): ScreenStack.push("res://scenes/upgrades.tscn"))
+	sect_button.pressed.connect(func(): ScreenStack.push("res://scenes/sect.tscn"))
 
 	mentor_button = Button.new()
 	mentor_button.text = "Mentor"
 	mentor_button.custom_minimum_size = Vector2(0, 48)
-	mentor_button.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/mentor.tscn"))
+	mentor_button.pressed.connect(func(): ScreenStack.push("res://scenes/mentor.tscn"))
 	$VBox.call_deferred("add_child", mentor_button)
 
 	realm_path_button = Button.new()
 	realm_path_button.text = "Realm Path"
 	realm_path_button.custom_minimum_size = Vector2(0, 48)
-	realm_path_button.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/realm_path.tscn"))
+	realm_path_button.pressed.connect(func(): ScreenStack.push("res://scenes/realm_path.tscn"))
 	$VBox.call_deferred("add_child", realm_path_button)
-	settings_button.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/settings.tscn"))
+	settings_button.pressed.connect(func(): ScreenStack.push("res://scenes/settings.tscn"))
 
 	tournament_button = Button.new()
 	tournament_button.text = "Tournament"
@@ -76,31 +76,31 @@ func _ready() -> void:
 	shop_button = Button.new()
 	shop_button.text = "Shop"
 	shop_button.custom_minimum_size = Vector2(0, 48)
-	shop_button.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/shop.tscn"))
+	shop_button.pressed.connect(func(): ScreenStack.push("res://scenes/shop.tscn"))
 	$VBox.call_deferred("add_child", shop_button)
 
 	pill_button = Button.new()
 	pill_button.text = "Pill Crafting"
 	pill_button.custom_minimum_size = Vector2(0, 48)
-	pill_button.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/pill_craft.tscn"))
+	pill_button.pressed.connect(func(): ScreenStack.push("res://scenes/pill_craft.tscn"))
 	$VBox.call_deferred("add_child", pill_button)
 
 	library_button = Button.new()
 	library_button.text = "Library"
 	library_button.custom_minimum_size = Vector2(0, 48)
-	library_button.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/library.tscn"))
+	library_button.pressed.connect(func(): ScreenStack.push("res://scenes/library.tscn"))
 	$VBox.call_deferred("add_child", library_button)
 
 	dungeon_button = Button.new()
 	dungeon_button.text = "Dungeon"
 	dungeon_button.custom_minimum_size = Vector2(0, 48)
-	dungeon_button.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/dungeon.tscn"))
+	dungeon_button.pressed.connect(func(): ScreenStack.push("res://scenes/dungeon.tscn"))
 	$VBox.call_deferred("add_child", dungeon_button)
 
 	monster_button = Button.new()
 	monster_button.text = "Capture Monster"
 	monster_button.custom_minimum_size = Vector2(0, 48)
-	monster_button.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/monster_capture.tscn"))
+	monster_button.pressed.connect(func(): ScreenStack.push("res://scenes/monster_capture.tscn"))
 	$VBox.call_deferred("add_child", monster_button)
 
 	prestige_button = Button.new()
