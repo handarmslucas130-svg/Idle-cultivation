@@ -19,6 +19,7 @@ jobs:
         with:
           version: ${{ env.GODOT_VERSION }}
           use-dotnet: false
+          include-templates: true
       - name: Prepare build dirs
         run: mkdir -p build/linux build/windows build/web
       - name: Export Linux
