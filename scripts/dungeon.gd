@@ -7,6 +7,9 @@ extends Control
 
 func _ready() -> void:
 	bg.texture = GameManager.load_image_texture("res://assets/images/dungeon_bg.jpg")
+	modulate.a = 0.0
+	var tw := create_tween()
+	tw.tween_property(self, "modulate:a", 1.0, 0.25)
 	run_button.pressed.connect(_run)
 	back_button.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/main.tscn"))
 	run_button.pressed.connect(func(): AudioManager.play_click())
