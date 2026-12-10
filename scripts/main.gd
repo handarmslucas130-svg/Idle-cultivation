@@ -123,12 +123,12 @@ func _ready() -> void:
 
 	var achievement_row := HBoxContainer.new()
 	achievement_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	for ach in ["ach_first_click", "ach_qi_100", "ach_qi_1000", "ach_disciple", "ach_upgrade", "ach_breakthrough"]:
+	for ach in ["first_click", "qi_100", "qi_1000", "first_disciple", "first_upgrade", "ach_breakthrough"]:
 		var ic := TextureRect.new()
 		ic.custom_minimum_size = Vector2(24, 24)
 		ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		ic.texture = GameManager.load_image_texture("res://assets/images/" + ach + ".png")
+		ic.texture = GameManager.load_image_texture(GameManager.icon_path(ach))
 		achievement_row.add_child(ic)
 	$VBox.call_deferred("add_child", achievement_row)
 
@@ -136,14 +136,14 @@ func _ready() -> void:
 	progress_rect.custom_minimum_size = Vector2(200, 24)
 	progress_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	progress_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	progress_rect.texture = GameManager.load_image_texture("res://assets/images/progress_bar_fill.png")
+	progress_rect.texture = GameManager.load_image_texture(GameManager.icon_path("progress_bar_fill"))
 	$VBox.call_deferred("add_child", progress_rect)
 
 	var panel_rect := TextureRect.new()
 	panel_rect.custom_minimum_size = Vector2(200, 48)
 	panel_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	panel_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	panel_rect.texture = GameManager.load_image_texture("res://assets/images/panel_frame.png")
+	panel_rect.texture = GameManager.load_image_texture(GameManager.icon_path("panel_frame"))
 	$VBox.call_deferred("add_child", panel_rect)
 
 	weather_bg = ColorRect.new()
@@ -193,25 +193,25 @@ func _ready() -> void:
 	music_player.call_deferred("play")
 
 	var icon_map := {
-		cultivate_button: "res://assets/images/icon_cultivate.png",
-		level_up_button: "res://assets/images/icon_level_up.png",
-		breakthrough_button: "res://assets/images/icon_breakthrough.png",
-		upgrades_button: "res://assets/images/up_click.png",
-		sect_button: "res://assets/images/up_sect.png",
-		settings_button: "res://assets/images/icon_settings.png",
-		tournament_button: "res://assets/images/icon_tournament.png",
-		ruins_button: "res://assets/images/icon_ruins.png",
-		prestige_button: "res://assets/images/icon_prestige.png",
-		mentor_button: "res://assets/images/tech_meditation.png",
-		realm_path_button: "res://assets/images/icon_realm_path.png",
-		shop_button: "res://assets/images/icon_shop.png",
-		pill_button: "res://assets/images/icon_pill.png",
-		library_button: "res://assets/images/icon_library.png",
-		dungeon_button: "res://assets/images/icon_dungeon.png",
-		monster_button: "res://assets/images/monster_common.png",
+		cultivate_button: "cultivate",
+		level_up_button: "level_up",
+		breakthrough_button: "breakthrough",
+		upgrades_button: "click",
+		sect_button: "sect",
+		settings_button: "settings",
+		tournament_button: "tournament",
+		ruins_button: "ruins",
+		prestige_button: "prestige",
+		mentor_button: "meditation",
+		realm_path_button: "realm_path",
+		shop_button: "shop",
+		pill_button: "pill",
+		library_button: "library",
+		dungeon_button: "dungeon",
+		monster_button: "common",
 	}
 	for b in icon_map:
-		var tex := GameManager.load_image_texture(icon_map[b])
+		var tex := GameManager.load_image_texture(GameManager.icon_path(icon_map[b]))
 		if tex:
 			b.icon = tex
 	cultivate_button.focus_mode = Control.FOCUS_ALL

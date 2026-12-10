@@ -29,17 +29,7 @@ func _refresh() -> void:
 		icon.custom_minimum_size = Vector2(48, 48)
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		var icon_name := ""
-		match id:
-			"click": icon_name = "up_click.png"
-			"passive": icon_name = "up_passive.png"
-			"sect": icon_name = "up_sect.png"
-			"auto_clicker": icon_name = "up_auto.png"
-			"offline_cap": icon_name = "up_offline.png"
-			"tech_fireball": icon_name = "tech_fireball.jpg"
-			"tech_sword_art": icon_name = "tech_sword_art.png"
-		if icon_name != "":
-			icon.texture = GameManager.load_image_texture("res://assets/images/" + icon_name)
+		icon.texture = GameManager.load_image_texture(GameManager.icon_path(id))
 		hb.add_child(icon)
 		var name_lbl := Label.new()
 		name_lbl.text = u["name"] + " Lv." + str(lvl) + "/" + str(u["max_level"])

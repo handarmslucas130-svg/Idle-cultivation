@@ -24,8 +24,7 @@ func _refresh() -> void:
 		icon.custom_minimum_size = Vector2(48, 48)
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		var icon_name := "tech_fireball.jpg" if id == "fireball" else ("tech_sword_art.png" if id == "sword_art" else "tech_meditation.png")
-		icon.texture = GameManager.load_image_texture("res://assets/images/" + icon_name)
+		icon.texture = GameManager.load_image_texture(GameManager.icon_path(id))
 		hb.add_child(icon)
 		var name_lbl := Label.new()
 		name_lbl.text = tech["name"] + (" (Learned)" if learned else "")

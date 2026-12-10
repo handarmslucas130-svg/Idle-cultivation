@@ -17,7 +17,7 @@ func _ready() -> void:
 		ic.custom_minimum_size = Vector2(24, 24)
 		ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		ic.texture = GameManager.load_image_texture("res://assets/images/monster_" + r + ".png")
+		ic.texture = GameManager.load_image_texture(GameManager.icon_path(r))
 		monster_row.add_child(ic)
 	$VBox.add_child(monster_row)
 	_monster_icon = TextureRect.new()
@@ -41,7 +41,7 @@ func _capture() -> void:
 	var rarity := GameManager.capture_monster()
 	result_lbl.text = "Captured: " + rarity
 	if _monster_icon:
-		_monster_icon.texture = GameManager.load_image_texture("res://assets/images/monster_" + rarity + ".png")
+		_monster_icon.texture = GameManager.load_image_texture(GameManager.icon_path(rarity))
 	AudioManager.play_success()
 	if OS.has_feature("mobile"):
 		Input.vibrate_handheld(60)

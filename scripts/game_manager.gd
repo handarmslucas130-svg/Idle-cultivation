@@ -46,6 +46,58 @@ const PILL_RECIPES := {
 
 const MONSTER_RARITIES := ["common", "uncommon", "rare", "epic", "legendary"]
 
+const ICON_PATHS := {
+	"cultivate": "res://assets/images/icon_cultivate.png",
+	"level_up": "res://assets/images/icon_level_up.png",
+	"breakthrough": "res://assets/images/icon_breakthrough.png",
+	"prestige": "res://assets/images/icon_prestige.png",
+	"tournament": "res://assets/images/icon_tournament.png",
+	"ruins": "res://assets/images/icon_ruins.png",
+	"shop": "res://assets/images/icon_shop.png",
+	"pill": "res://assets/images/icon_pill.png",
+	"library": "res://assets/images/icon_library.png",
+	"dungeon": "res://assets/images/icon_dungeon.png",
+	"capture": "res://assets/images/icon_capture.png",
+	"settings": "res://assets/images/icon_settings.png",
+	"realm_path": "res://assets/images/icon_realm_path.png",
+	"sword": "res://assets/images/item_sword.png",
+	"armor": "res://assets/images/item_armor.png",
+	"ring": "res://assets/images/item_ring.png",
+	"qi_pill": "res://assets/images/pill_qi.png",
+	"breakthrough_pill": "res://assets/images/pill_breakthrough.png",
+	"herb": "res://assets/images/mat_herb.png",
+	"stone": "res://assets/images/mat_stone.png",
+	"essence": "res://assets/images/mat_essence.png",
+	"fireball": "res://assets/images/tech_fireball.jpg",
+	"sword_art": "res://assets/images/tech_sword_art.png",
+	"meditation": "res://assets/images/tech_meditation.png",
+	"click": "res://assets/images/up_click.png",
+	"passive": "res://assets/images/up_passive.png",
+	"sect": "res://assets/images/up_sect.png",
+	"sect_bonus": "res://assets/images/up_sect.png",
+	"auto_clicker": "res://assets/images/up_auto.png",
+	"offline_cap": "res://assets/images/up_offline.png",
+	"tech_fireball": "res://assets/images/tech_fireball.jpg",
+	"tech_sword_art": "res://assets/images/tech_sword_art.png",
+	"common": "res://assets/images/monster_common.png",
+	"uncommon": "res://assets/images/monster_uncommon.png",
+	"rare": "res://assets/images/monster_rare.png",
+	"epic": "res://assets/images/monster_epic.png",
+	"legendary": "res://assets/images/monster_legendary.png",
+	"first_click": "res://assets/images/ach_first_click.png",
+	"qi_100": "res://assets/images/ach_qi_100.png",
+	"qi_1000": "res://assets/images/ach_qi_1000.png",
+	"first_disciple": "res://assets/images/ach_disciple.png",
+	"first_upgrade": "res://assets/images/ach_upgrade.png",
+	"ach_breakthrough": "res://assets/images/ach_breakthrough.png",
+	"panel_frame": "res://assets/images/panel_frame.png",
+	"progress_bar_fill": "res://assets/images/progress_bar_fill.png",
+	"slot_icon": "res://assets/images/slot_icon.png",
+}
+
+func icon_path(key: String) -> String:
+	return ICON_PATHS.get(key, "")
+
 const ACHIEVEMENTS := {
 	"first_click": {"name": "First Click", "qi": 1.0},
 	"qi_100": {"name": "100 Qi", "qi": 100.0},

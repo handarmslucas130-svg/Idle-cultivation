@@ -25,7 +25,7 @@ func _ready() -> void:
 		ic.custom_minimum_size = Vector2(24, 24)
 		ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		ic.texture = GameManager.load_image_texture("res://assets/images/" + pair["icon"])
+		ic.texture = GameManager.load_image_texture(GameManager.icon_path(pair["key"]))
 		box.add_child(ic)
 		var lbl := Label.new()
 		lbl.text = "0"
@@ -55,8 +55,7 @@ func _refresh() -> void:
 		icon.custom_minimum_size = Vector2(48, 48)
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		var icon_name := "pill_qi.png" if id == "qi_pill" else "pill_breakthrough.png"
-		icon.texture = GameManager.load_image_texture("res://assets/images/" + icon_name)
+		icon.texture = GameManager.load_image_texture(GameManager.icon_path(id))
 		hb.add_child(icon)
 		var name_lbl := Label.new()
 		name_lbl.text = recipe["name"] + " (x%d)" % GameManager.pills.get(id,0)

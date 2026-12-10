@@ -27,10 +27,7 @@ func _refresh() -> void:
 		icon.custom_minimum_size = Vector2(48, 48)
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		var icon_path: String = "res://assets/images/item_" + id + ".png"
-		if id == "ring":
-			icon_path = "res://assets/images/item_ring.png"
-		icon.texture = GameManager.load_image_texture(icon_path)
+		icon.texture = GameManager.load_image_texture(GameManager.icon_path(id))
 		hb.add_child(icon)
 		var name_lbl := Label.new()
 		name_lbl.text = item["name"]

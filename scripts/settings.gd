@@ -113,7 +113,7 @@ func _build_slot_buttons() -> void:
 	for i in 3:
 		var btn := Button.new()
 		btn.text = str(i)
-		btn.icon = GameManager.load_image_texture("res://assets/images/slot_icon.png")
+		btn.icon = GameManager.load_image_texture(GameManager.icon_path("slot_icon"))
 		btn.pressed.connect(func(): _switch_slot(i))
 		_style_button(btn)
 		hb.add_child(btn)
