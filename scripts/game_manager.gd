@@ -142,6 +142,18 @@ var floating_text_enabled: bool = true
 var reduce_motion: bool = false
 var show_offline_gain: bool = true
 var auto_save_enabled: bool = true
+var auto_mode_enabled: bool = true
+var auto_click_enabled: bool = true
+var auto_upgrade_enabled: bool = true
+var auto_breakthrough_enabled: bool = true
+var auto_prestige_enabled: bool = true
+var auto_dungeon_enabled: bool = true
+
+var _auto_timer: float = 0.0
+var _auto_click_timer: float = 0.0
+var _dungeon_timer: float = 0.0
+var _ruins_timer: float = 0.0
+var _capture_timer: float = 0.0
 
 # New systems
 var materials: Dictionary = {"herb": 0, "stone": 0, "essence": 0}
@@ -174,6 +186,84 @@ func _process(delta: float) -> void:
 	if ticks > 0:
 		_passive_timer -= ticks
 		add_qi(((passive_rate * disciples + auto_click_rate + technique_passive_bonus) * prestige_multiplier * sect_multiplier * achievement_multiplier * beast_bonus * guild_bonus * memory_multiplier) * ticks)
+
+	if OS.has_feature("headless") or not auto_mode_enabled:
+		return
+	_auto_click_timer += delta
+	if auto_click_enabled and _auto_click_timer >= 1.0:
+		_auto_click_timer = 0.0
+		cultivate_click()
+	_auto_timer += delta
+	if _auto_timer >= 0.5:
+		_auto_timer = 0.0
+		_auto_step()
+	_dungeon_timer += delta
+	if auto_dungeon_enabled and _dungeon_timer >= 5.0:
+		_dungeon_timer = 0.0
+		run_dungeon()
+	_ruins_timer += delta
+	if _ruins_timer >= 10.0:
+		_ruins_timer = 0.0
+		if qi >= 100.0:
+			explore_ruins()
+	_capture_timer += delta
+	if _capture_timer >= 15.0:
+		_capture_timer = 0.0
+		capture_monster()
+
+func _auto_step() -> void:
+	if auto_upgrade_enabled:
+		# Level up and breakthrough
+		var guard := 0
+		while can_level_up() and guard < 10:
+			level_up()
+			guard += 1
+		if auto_breakthrough_enabled and can_breakthrough():
+			breakthrough()
+		# Purchase upgrades
+		for uid in UPGRADES.keys():
+			var g := 0
+			while can_upgrade(uid) and g < 5:
+				purchase_upgrade(uid)
+				g += 1
+		# Hire disciples
+		var hd := 0
+		while hd < 3 and qi >= 50.0 * pow(1.4, disciples):
+			hire_disciple()
+			hd += 1
+		# Guild
+		if can_join_guild():
+			join_guild()
+		var gg := 0
+		while can_upgrade_guild() and gg < 3:
+			upgrade_guild()
+			gg += 1
+		# Techniques
+		for tid in TECHNIQUES.keys():
+			if not learned_techniques.has(tid):
+				learn_technique(tid)
+		# Shop
+		for sid in SHOP_ITEMS.keys():
+			var sc := 0
+			while sc < 3 and qi >= float(SHOP_ITEMS[sid]["cost"]):
+				buy_shop_item(sid)
+				sc += 1
+		# Pills craft
+		for pid in PILL_RECIPES.keys():
+			var pc := 0
+			while pc < 3 and craft_pill(pid):
+				pc += 1
+		# Use qi pills
+		while pills.get("qi_pill", 0) > 0:
+			use_pill("qi_pill")
+		# Beast capture
+		var bc := 0
+		while bc < 2 and can_capture_beast():
+			capture_beast()
+			bc += 1
+	# Auto prestige
+	if auto_prestige_enabled and can_prestige():
+		prestige()
 
 func add_qi(amount: float) -> void:
 	qi += amount
@@ -391,7 +481,7 @@ func prestige() -> bool:
 	passive_rate = 0.0
 	auto_click_rate = 0.0
 	disciples = 0
-	upgrades = {"click_power": 0, "passive_rate": 0, "sect_bonus": 0, "auto_clicker": 0, "offline_cap": 0}
+	upgrades = {"click_power": 0, "passive_rate": 0, "sect_bonus": 0, "auto_clicker": 0, "offline_cap": 0, "tech_fireball": 0, "tech_sword_art": 0}
 	sect_multiplier = 1.0
 	max_offline_hours = 8.0
 	_passive_timer = 0.0
@@ -437,6 +527,12 @@ func capture_state() -> Dictionary:
 		"reduce_motion": reduce_motion,
 		"show_offline_gain": show_offline_gain,
 		"auto_save_enabled": auto_save_enabled,
+		"auto_mode_enabled": auto_mode_enabled,
+		"auto_click_enabled": auto_click_enabled,
+		"auto_upgrade_enabled": auto_upgrade_enabled,
+		"auto_breakthrough_enabled": auto_breakthrough_enabled,
+		"auto_prestige_enabled": auto_prestige_enabled,
+		"auto_dungeon_enabled": auto_dungeon_enabled,
 		"materials": materials.duplicate(),
 		"pills": pills.duplicate(),
 		"learned_techniques": learned_techniques.duplicate(),
@@ -479,6 +575,12 @@ func apply_state(data: Dictionary) -> void:
 	reduce_motion = bool(data.get("reduce_motion", false))
 	show_offline_gain = bool(data.get("show_offline_gain", true))
 	auto_save_enabled = bool(data.get("auto_save_enabled", true))
+	auto_mode_enabled = bool(data.get("auto_mode_enabled", true))
+	auto_click_enabled = bool(data.get("auto_click_enabled", true))
+	auto_upgrade_enabled = bool(data.get("auto_upgrade_enabled", true))
+	auto_breakthrough_enabled = bool(data.get("auto_breakthrough_enabled", true))
+	auto_prestige_enabled = bool(data.get("auto_prestige_enabled", true))
+	auto_dungeon_enabled = bool(data.get("auto_dungeon_enabled", true))
 	materials = data.get("materials", {"herb": 0, "stone": 0, "essence": 0}).duplicate()
 	pills = data.get("pills", {"qi_pill": 0, "breakthrough_pill": 0}).duplicate()
 	learned_techniques = data.get("learned_techniques", []).duplicate()

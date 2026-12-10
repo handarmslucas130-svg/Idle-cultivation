@@ -110,6 +110,12 @@ func capture_settings() -> Dictionary:
 		"reduce_motion": GameManager.reduce_motion,
 		"show_offline_gain": GameManager.show_offline_gain,
 		"auto_save_enabled": GameManager.auto_save_enabled,
+		"auto_mode_enabled": GameManager.auto_mode_enabled,
+		"auto_click_enabled": GameManager.auto_click_enabled,
+		"auto_upgrade_enabled": GameManager.auto_upgrade_enabled,
+		"auto_breakthrough_enabled": GameManager.auto_breakthrough_enabled,
+		"auto_prestige_enabled": GameManager.auto_prestige_enabled,
+		"auto_dungeon_enabled": GameManager.auto_dungeon_enabled,
 	}
 	for action in InputMap.get_actions():
 		if String(action).begins_with("ui_"):
@@ -137,6 +143,12 @@ func apply_settings(s: Dictionary) -> void:
 	GameManager.reduce_motion = bool(app.get("reduce_motion", GameManager.reduce_motion))
 	GameManager.show_offline_gain = bool(app.get("show_offline_gain", GameManager.show_offline_gain))
 	GameManager.auto_save_enabled = bool(app.get("auto_save_enabled", GameManager.auto_save_enabled))
+	GameManager.auto_mode_enabled = bool(app.get("auto_mode_enabled", GameManager.auto_mode_enabled))
+	GameManager.auto_click_enabled = bool(app.get("auto_click_enabled", GameManager.auto_click_enabled))
+	GameManager.auto_upgrade_enabled = bool(app.get("auto_upgrade_enabled", GameManager.auto_upgrade_enabled))
+	GameManager.auto_breakthrough_enabled = bool(app.get("auto_breakthrough_enabled", GameManager.auto_breakthrough_enabled))
+	GameManager.auto_prestige_enabled = bool(app.get("auto_prestige_enabled", GameManager.auto_prestige_enabled))
+	GameManager.auto_dungeon_enabled = bool(app.get("auto_dungeon_enabled", GameManager.auto_dungeon_enabled))
 	for action in bindings:
 		if not InputMap.has_action(action):
 			InputMap.add_action(action)

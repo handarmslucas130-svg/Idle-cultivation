@@ -159,6 +159,12 @@ func _build_option_toggles() -> void:
 		{"key": "reduce_motion", "label": "Reduce Motion"},
 		{"key": "auto_save_enabled", "label": "Auto Save"},
 		{"key": "show_offline_gain", "label": "Show Offline Gain"},
+		{"key": "auto_mode_enabled", "label": "Auto Mode"},
+		{"key": "auto_click_enabled", "label": "Auto Click"},
+		{"key": "auto_upgrade_enabled", "label": "Auto Upgrade"},
+		{"key": "auto_breakthrough_enabled", "label": "Auto Breakthrough"},
+		{"key": "auto_prestige_enabled", "label": "Auto Prestige"},
+		{"key": "auto_dungeon_enabled", "label": "Auto Dungeon"},
 	]
 	for opt in options:
 		var hb := HBoxContainer.new()
