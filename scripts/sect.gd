@@ -1,5 +1,6 @@
 extends Control
 
+@onready var bg: TextureRect = $BG
 @onready var disciples_label: Label = $VBox/DisciplesLabel
 @onready var passive_label: Label = $VBox/PassiveLabel
 @onready var cost_label: Label = $VBox/CostLabel
@@ -13,6 +14,7 @@ extends Control
 @onready var back_button: Button = $VBox/BackButton
 
 func _ready() -> void:
+	bg.texture = GameManager.load_image_texture("res://assets/images/sect_bg.jpg")
 	back_button.pressed.connect(func(): ScreenStack.pop())
 	UIHelper.apply_safe_area(self, $VBox)
 	_style_button(back_button)

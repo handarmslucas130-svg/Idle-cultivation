@@ -10,11 +10,13 @@ var dialogue_lines := [
 var dialogue_index := 0
 var quest_target := 100.0
 
+@onready var bg: TextureRect = $BG
 @onready var label: Label = $VBox/Label
 @onready var action_button: Button = $VBox/ActionButton
 @onready var back_button: Button = $VBox/BackButton
 
 func _ready() -> void:
+	bg.texture = GameManager.load_image_texture("res://assets/images/mentor_bg.jpg")
 	back_button.pressed.connect(func(): ScreenStack.pop())
 	UIHelper.apply_safe_area(self, $VBox)
 	_style_button(back_button)

@@ -170,6 +170,28 @@ func _ready() -> void:
 	call_deferred("add_child", music_player)
 	music_player.call_deferred("play")
 
+	var icon_map := {
+		cultivate_button: "res://assets/images/icon_cultivate.png",
+		level_up_button: "res://assets/images/icon_level_up.png",
+		breakthrough_button: "res://assets/images/icon_breakthrough.png",
+		upgrades_button: "res://assets/images/up_click.png",
+		sect_button: "res://assets/images/up_sect.png",
+		settings_button: "res://assets/images/icon_settings.png",
+		tournament_button: "res://assets/images/icon_tournament.png",
+		ruins_button: "res://assets/images/icon_ruins.png",
+		prestige_button: "res://assets/images/icon_prestige.png",
+		mentor_button: "res://assets/images/tech_meditation.png",
+		realm_path_button: "res://assets/images/icon_realm_path.png",
+		shop_button: "res://assets/images/icon_shop.png",
+		pill_button: "res://assets/images/icon_pill.png",
+		library_button: "res://assets/images/icon_library.png",
+		dungeon_button: "res://assets/images/icon_dungeon.png",
+		monster_button: "res://assets/images/monster_common.png",
+	}
+	for b in icon_map:
+		var tex := GameManager.load_image_texture(icon_map[b])
+		if tex:
+			b.icon = tex
 	cultivate_button.focus_mode = Control.FOCUS_ALL
 	cultivate_button.grab_focus()
 	for b in [cultivate_button, level_up_button, breakthrough_button, upgrades_button, sect_button, settings_button, tournament_button, ruins_button, prestige_button, mentor_button, realm_path_button, shop_button, pill_button, library_button, dungeon_button, monster_button]:

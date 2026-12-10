@@ -1,5 +1,6 @@
 extends Control
 
+@onready var bg: TextureRect = $BG
 @onready var audio_box: VBoxContainer = $VBox/AudioBox
 @onready var rebind_box: VBoxContainer = $VBox/RebindBox
 @onready var back_button: Button = $VBox/BackButton
@@ -9,6 +10,7 @@ var _waiting_for: StringName = &""
 var _rebind_rows: Dictionary = {}
 
 func _ready() -> void:
+	bg.texture = GameManager.load_image_texture("res://assets/images/settings_bg.jpg")
 	back_button.pressed.connect(func(): ScreenStack.pop())
 	UIHelper.apply_safe_area(self, $VBox)
 	_setup_audio_buses()
