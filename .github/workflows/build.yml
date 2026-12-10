@@ -1,5 +1,8 @@
 name: Build
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
 on:
   push:
     branches: [main]
@@ -11,7 +14,7 @@ jobs:
     container:
       image: barichello/godot-ci:4.7.2
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Prepare build dirs
         run: mkdir -p build/linux build/windows build/web
       - name: Export Linux
@@ -20,7 +23,7 @@ jobs:
         run: godot --headless --export-release "Windows" build/windows/IdleCultivation.exe
       - name: Export Web
         run: godot --headless --export-release "Web" build/web/index.html
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: builds
           path: build/
