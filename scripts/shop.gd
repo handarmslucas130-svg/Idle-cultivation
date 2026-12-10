@@ -23,6 +23,15 @@ func _refresh() -> void:
 	for id in GameManager.SHOP_ITEMS:
 		var item = GameManager.SHOP_ITEMS[id]
 		var hb := HBoxContainer.new()
+		var icon := TextureRect.new()
+		icon.custom_minimum_size = Vector2(32, 32)
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		var icon_path: String = "res://assets/images/item_" + id + ".png"
+		if id == "ring":
+			icon_path = "res://assets/images/item_ring.png"
+		icon.texture = GameManager.load_image_texture(icon_path)
+		hb.add_child(icon)
 		var name_lbl := Label.new()
 		name_lbl.text = item["name"]
 		name_lbl.custom_minimum_size.x = 200

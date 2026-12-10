@@ -20,6 +20,13 @@ func _refresh() -> void:
 		var tech = GameManager.TECHNIQUES[id]
 		var learned = GameManager.learned_techniques.has(id)
 		var hb := HBoxContainer.new()
+		var icon := TextureRect.new()
+		icon.custom_minimum_size = Vector2(32, 32)
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		var icon_name := "tech_fireball.jpg" if id == "fireball" else ("tech_sword_art.png" if id == "sword_art" else "tech_meditation.png")
+		icon.texture = GameManager.load_image_texture("res://assets/images/" + icon_name)
+		hb.add_child(icon)
 		var name_lbl := Label.new()
 		name_lbl.text = tech["name"] + (" (Learned)" if learned else "")
 		name_lbl.custom_minimum_size.x = 200

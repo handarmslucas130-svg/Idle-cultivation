@@ -59,6 +59,12 @@ func _build_sect_upgrades() -> void:
 		var lvl = GameManager.upgrades[id]
 		var cost = GameManager.upgrade_cost(id)
 		var hb := HBoxContainer.new()
+		var icon := TextureRect.new()
+		icon.custom_minimum_size = Vector2(32, 32)
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.texture = GameManager.load_image_texture("res://assets/images/up_sect.png")
+		hb.add_child(icon)
 		var name_lbl := Label.new()
 		name_lbl.text = u["name"] + " Lv." + str(lvl) + "/" + str(u["max_level"])
 		name_lbl.custom_minimum_size.x = 260

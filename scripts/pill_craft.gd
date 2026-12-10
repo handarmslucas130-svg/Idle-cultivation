@@ -26,6 +26,13 @@ func _refresh() -> void:
 	for id in GameManager.PILL_RECIPES:
 		var recipe = GameManager.PILL_RECIPES[id]
 		var hb := HBoxContainer.new()
+		var icon := TextureRect.new()
+		icon.custom_minimum_size = Vector2(32, 32)
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		var icon_name := "pill_qi.png" if id == "qi_pill" else "pill_breakthrough.png"
+		icon.texture = GameManager.load_image_texture("res://assets/images/" + icon_name)
+		hb.add_child(icon)
 		var name_lbl := Label.new()
 		name_lbl.text = recipe["name"] + " (x%d)" % GameManager.pills.get(id,0)
 		name_lbl.custom_minimum_size.x = 200
