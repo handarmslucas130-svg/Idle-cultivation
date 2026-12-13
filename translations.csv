@@ -185,3 +185,15 @@ BTN_FORMATION,Deploy Formation,Implantar Formação
 SCREEN_AURA,Aura,Aura
 LABEL_AURA,Aura Level: %d (mult x%.2f),Aura Nível: %d (mult x%.2f)
 BTN_AURA,Cultivate Aura,Cultivar Aura
+SCREEN_MEMORY,Memory Palace,Palácio da Memória
+LABEL_MEMORY,Memory Level: %d (mult x%.2f),Nível de Memória: %d (mult x%.2f)
+BTN_MEMORY,Cultivate Memory,Cultivar Memória
+SCREEN_BODY,Body Tempering,Tempero Corporal
+LABEL_BODY,Body Level: %d (mult x%.2f),Nível Corporal: %d (mult x%.2f)
+BTN_BODY,Temper Body,Temperar Corpo
+SCREEN_WAR,Sect War,Guerra de Seita
+LABEL_WAR,War Level: %d (mult x%.2f),Nível de Guerra: %d (mult x%.2f)
+BTN_WAR,Sect War,Guerra de Seita
+SCREEN_BEAST_EVOLUTION,Beast Evolution,Evolução de Fera
+LABEL_BEAST_EVOLUTION,Beast Evolution Level: %d (mult x%.2f),Nível de Evolução de Fera: %d (mult x%.2f)
+BTN_BEAST_EVOLUTION,Evolve Beast,Evoluir Fera

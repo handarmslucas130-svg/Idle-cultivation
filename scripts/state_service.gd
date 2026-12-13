@@ -49,6 +49,10 @@ func capture_state() -> Dictionary:
 		"talisman_power": gm.talisman_power,
 		"formation_level": gm.formation_level,
 		"aura_level": gm.aura_level,
+		"memory_level": gm.memory_level,
+		"body_level": gm.body_level,
+		"war_level": gm.war_level,
+		"beast_evolution_level": gm.beast_evolution_level,
 		"high_contrast": gm.high_contrast,
 		"text_scale": gm.text_scale,
 		"colorblind_mode": gm.colorblind_mode,
@@ -146,6 +150,11 @@ func apply_state(data: Dictionary) -> void:
 	gm.talisman_power = float(data.get("talisman_power", 0.0))
 	gm.formation_level = int(data.get("formation_level", 0))
 	gm.aura_level = int(data.get("aura_level", 0))
+	gm.memory_level = int(data.get("memory_level", 0))
+	gm.body_level = int(data.get("body_level", 0))
+	gm.war_level = int(data.get("war_level", 0))
+	gm.beast_evolution_level = int(data.get("beast_evolution_level", 0))
+	gm.memory_multiplier = 1.0 + 0.1 * float(gm.memory_level)
 	gm.high_contrast = bool(data.get("high_contrast", false))
 	gm.text_scale = float(data.get("text_scale", 1.0))
 	gm.colorblind_mode = str(data.get("colorblind_mode", "none"))

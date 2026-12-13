@@ -90,6 +90,11 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] C44: Formação (implantação de formação com multiplicador)
 - [x] C45: Aura (cultivo de aura com multiplicador)
 - [x] C46: Cenas jogáveis (meridian, talisman, formation, aura) + entradas no menu radial
+- [x] C47: Palácio da Memória (gasto de Qi para bônus passivo/clique)
+- [x] C48: Tempero Corporal (gasto de Qi para bônus passivo/clique)
+- [x] C49: Guerra de Seita (gasto de Qi para recompensa e multiplicador)
+- [x] C50: Evolução de Fera (gasto de Qi para multiplicador de feras)
+- [x] C51: Cenas jogáveis (memory, body, war, beast_evolution) + entradas no menu radial
 
 ## Imagens (gerar + auditar)
 - [x] D1: Gerar ícones para mecânicas novas
@@ -108,6 +113,7 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] E7: Suíte completa re-executada (245 passou, 0 falhou) após cenas/migração
 - [x] E8: Suíte completa re-executada (262 passou, 0 falhou) após novas mecânicas
 - [x] E9: Suíte completa re-executada (278 passou, 0 falhou) após novas mecânicas
+- [x] E10: Suíte completa re-executada (296 passou, 0 falhou) após novas mecânicas
 
 ## Documentação
 - [x] F1: Atualizar docs/menu_options.md

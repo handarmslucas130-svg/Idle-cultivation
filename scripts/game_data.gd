@@ -118,6 +118,10 @@ const ICON_PATHS := {
 	"talisman": "res://assets/images/icon_talisman.png",
 	"formation": "res://assets/images/icon_formation.png",
 	"aura": "res://assets/images/icon_aura.png",
+	"memory": "res://assets/images/icon_memory.png",
+	"body": "res://assets/images/icon_body.png",
+	"war": "res://assets/images/icon_war.png",
+	"beast_evolution": "res://assets/images/icon_beast_evolution.png",
 }
 
 const PRESTIGE_TIERS := {

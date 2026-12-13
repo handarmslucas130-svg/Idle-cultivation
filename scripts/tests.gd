@@ -81,6 +81,10 @@ func _limpar_estado() -> void:
 	GameManager.talisman_power = 0.0
 	GameManager.formation_level = 0
 	GameManager.aura_level = 0
+	GameManager.memory_level = 0
+	GameManager.body_level = 0
+	GameManager.war_level = 0
+	GameManager.beast_evolution_level = 0
 	GameManager.onboarding_step = 0
 	GameManager.onboarding_done = false
 	GameManager._event_cooldown = 100000.0
@@ -249,6 +253,10 @@ func _ready() -> void:
 	ok = _teste_talisman() and ok
 	ok = _teste_formation() and ok
 	ok = _teste_aura() and ok
+	ok = _teste_memory() and ok
+	ok = _teste_body() and ok
+	ok = _teste_war() and ok
+	ok = _teste_beast_evolution() and ok
 	ok = _teste_regressao_economia() and ok
 	ok = _teste_recompensa_diaria() and ok
 	ok = _teste_acerto_critico() and ok
@@ -750,6 +758,7 @@ func _teste_eventos_aleatorios() -> bool:
 	GameManager.achievement_multiplier = 1.0
 	GameManager.beast_bonus = 1.0
 	GameManager.guild_bonus = 1.0
+	GameManager.memory_multiplier = 1.0
 	GameManager.memory_multiplier = 1.0
 	GameManager.technique_click_bonus = 0.0
 	GameManager.critical_chance = 0.0
@@ -1522,5 +1531,57 @@ func _teste_aura() -> bool:
 	var before := GameManager.aura_level
 	ok = checar("aura ok", GameManager.cultivate_aura()) and ok
 	ok = checar("aura incrementa", GameManager.aura_level == before + 1) and ok
+	_limpar_estado()
+	return ok
+
+
+func _teste_memory() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao memory sem qi", not GameManager.can_cultivate_memory()) and ok
+	GameManager.qi = 200.0
+	ok = checar("pode memory", GameManager.can_cultivate_memory()) and ok
+	var before := GameManager.memory_level
+	ok = checar("memory ok", GameManager.cultivate_memory()) and ok
+	ok = checar("memory incrementa", GameManager.memory_level == before + 1) and ok
+	ok = checar("memory multiplier", is_equal_approx(GameManager.memory_multiplier, 1.1)) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_body() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao body sem qi", not GameManager.can_temper_body()) and ok
+	GameManager.qi = 200.0
+	ok = checar("pode body", GameManager.can_temper_body()) and ok
+	var before := GameManager.body_level
+	ok = checar("body ok", GameManager.temper_body()) and ok
+	ok = checar("body incrementa", GameManager.body_level == before + 1) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_war() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao war sem qi", not GameManager.can_sect_war()) and ok
+	GameManager.qi = 400.0
+	ok = checar("pode war", GameManager.can_sect_war()) and ok
+	var before := GameManager.war_level
+	var stones_before := GameManager.spiritual_stones
+	ok = checar("war ok", GameManager.sect_war()) and ok
+	ok = checar("war incrementa", GameManager.war_level == before + 1) and ok
+	ok = checar("war concede pedras", GameManager.spiritual_stones == stones_before + 5) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_beast_evolution() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao beast evolution sem qi", not GameManager.can_evolve_beast()) and ok
+	GameManager.qi = 300.0
+	ok = checar("pode beast evolution", GameManager.can_evolve_beast()) and ok
+	var before := GameManager.beast_evolution_level
+	ok = checar("beast evolution ok", GameManager.evolve_beast()) and ok
+	ok = checar("beast evolution incrementa", GameManager.beast_evolution_level == before + 1) and ok
 	_limpar_estado()
 	return ok

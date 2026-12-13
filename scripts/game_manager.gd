@@ -78,6 +78,10 @@ var meridian_level: int = 0
 var talisman_power: float = 0.0
 var formation_level: int = 0
 var aura_level: int = 0
+var memory_level: int = 0
+var body_level: int = 0
+var war_level: int = 0
+var beast_evolution_level: int = 0
 var onboarding_step: int = 0
 var onboarding_done: bool = false
 var qi_history: Array = []
@@ -677,6 +681,60 @@ func cultivate_aura() -> bool:
 		return false
 	qi -= 100.0
 	aura_level += 1
+	_check_achievements()
+	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
+
+func can_cultivate_memory() -> bool:
+	return qi >= 120.0
+
+func cultivate_memory() -> bool:
+	if not can_cultivate_memory():
+		return false
+	qi -= 120.0
+	memory_level += 1
+	memory_multiplier = 1.0 + 0.1 * float(memory_level)
+	_check_achievements()
+	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
+
+func can_temper_body() -> bool:
+	return qi >= 180.0
+
+func temper_body() -> bool:
+	if not can_temper_body():
+		return false
+	qi -= 180.0
+	body_level += 1
+	_check_achievements()
+	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
+
+func can_sect_war() -> bool:
+	return qi >= 300.0
+
+func sect_war() -> bool:
+	if not can_sect_war():
+		return false
+	qi -= 300.0
+	war_level += 1
+	add_spiritual_stones(5)
+	add_qi(100.0)
+	_check_achievements()
+	mastery_changed.emit()
+	return true
+
+func can_evolve_beast() -> bool:
+	return qi >= 250.0
+
+func evolve_beast() -> bool:
+	if not can_evolve_beast():
+		return false
+	qi -= 250.0
+	beast_evolution_level += 1
 	_check_achievements()
 	qi_changed.emit(qi)
 	mastery_changed.emit()

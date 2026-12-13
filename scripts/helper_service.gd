@@ -40,9 +40,12 @@ func passive_per_second() -> float:
 	var talisman_mult: float = 1.0 + float(gm.talisman_power)
 	var formation_mult := 1.0 + 0.06 * float(gm.formation_level)
 	var aura_passive_mult := 1.0 + 0.02 * float(gm.aura_level)
+	var body_mult := 1.0 + 0.04 * float(gm.body_level)
+	var war_mult := 1.0 + 0.05 * float(gm.war_level)
+	var beast_evo_mult := 1.0 + 0.06 * float(gm.beast_evolution_level)
 	return (gm.passive_rate * gm.disciples + gm.auto_click_rate + gm.technique_passive_bonus + gm.achievement_bonus) \
 		* gm.prestige_multiplier * gm.sect_multiplier * gm.achievement_multiplier \
-		* gm.beast_bonus * (1.0 + 0.05 * floor(float(gm.beast_training) / 10.0)) * gm.guild_bonus * gm.memory_multiplier * gm.event_multiplier * zone_mult * realm_mastery * (1.0 + 0.05 * float(gm.prestige_count)) * gm.reincarnation_multiplier * meditation_mult * gm.tribulation_multiplier * karma_mult * comprehension_mult * vein_mult * gm.destiny_multiplier * meridian_mult * talisman_mult * formation_mult * aura_passive_mult
+		* gm.beast_bonus * (1.0 + 0.05 * floor(float(gm.beast_training) / 10.0)) * gm.guild_bonus * gm.memory_multiplier * gm.event_multiplier * zone_mult * realm_mastery * (1.0 + 0.05 * float(gm.prestige_count)) * gm.reincarnation_multiplier * meditation_mult * gm.tribulation_multiplier * karma_mult * comprehension_mult * vein_mult * gm.destiny_multiplier * meridian_mult * talisman_mult * formation_mult * aura_passive_mult * body_mult * war_mult * beast_evo_mult
 
 func add_qi(amount: float) -> void:
 	gm.qi += amount
@@ -75,7 +78,10 @@ func cultivate_click() -> void:
 	var meridian_mult := 1.0 + 0.04 * float(gm.meridian_level)
 	var talisman_mult: float = 1.0 + float(gm.talisman_power)
 	var aura_click_mult := 1.0 + 0.05 * float(gm.aura_level)
-	var base: float = gm.click_power * gm.prestige_multiplier * gm.sect_multiplier * gm.achievement_multiplier * (1.0 + gm.technique_click_bonus) * gm.beast_bonus * gm.guild_bonus * gm.memory_multiplier * combo_mult * gm.event_multiplier * zone_click_mult * (1.0 + 0.05 * float(gm.breakthrough_mastery)) * (1.0 + 0.05 * float(gm.prestige_count)) * gm.reincarnation_multiplier * meditation_mult * gm.tribulation_multiplier * karma_mult * comprehension_mult * vein_mult * gm.destiny_multiplier * meridian_mult * talisman_mult * aura_click_mult
+	var body_click_mult := 1.0 + 0.02 * float(gm.body_level)
+	var war_click_mult := 1.0 + 0.02 * float(gm.war_level)
+	var beast_evo_click_mult := 1.0 + 0.03 * float(gm.beast_evolution_level)
+	var base: float = gm.click_power * gm.prestige_multiplier * gm.sect_multiplier * gm.achievement_multiplier * (1.0 + gm.technique_click_bonus) * gm.beast_bonus * gm.guild_bonus * gm.memory_multiplier * combo_mult * gm.event_multiplier * zone_click_mult * (1.0 + 0.05 * float(gm.breakthrough_mastery)) * (1.0 + 0.05 * float(gm.prestige_count)) * gm.reincarnation_multiplier * meditation_mult * gm.tribulation_multiplier * karma_mult * comprehension_mult * vein_mult * gm.destiny_multiplier * meridian_mult * talisman_mult * aura_click_mult * body_click_mult * war_click_mult * beast_evo_click_mult
 	if randf() < gm.critical_chance:
 		base *= gm.critical_multiplier
 		gm.critical_hits += 1
