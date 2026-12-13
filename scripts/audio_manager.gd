@@ -6,6 +6,8 @@ var error_player: AudioStreamPlayer
 var music_player: AudioStreamPlayer
 
 var _streams: Dictionary = {}
+var _sfx_pool: Array[AudioStreamPlayer] = []
+const SFX_POOL_SIZE := 8
 
 func _ready() -> void:
 	_load_stream("click_sfx")
@@ -86,11 +88,26 @@ func play_sfx(id: String) -> void:
 	var stream: AudioStream = _stream_or(id, null)
 	if stream == null:
 		return
-	var p := AudioStreamPlayer.new()
+	var p := _acquire_sfx_player()
 	p.stream = stream
-	add_child(p)
 	p.play()
-	p.finished.connect(func(): p.queue_free())
+	p.finished.connect(func(): _release_sfx_player(p), CONNECT_ONE_SHOT)
+
+func _acquire_sfx_player() -> AudioStreamPlayer:
+	for p in _sfx_pool:
+		if not p.playing:
+			return p
+	if _sfx_pool.size() < SFX_POOL_SIZE:
+		var p := AudioStreamPlayer.new()
+		p.bus = "SFX"
+		add_child(p)
+		_sfx_pool.append(p)
+		return p
+	return _sfx_pool[0]
+
+func _release_sfx_player(p: AudioStreamPlayer) -> void:
+	p.stop()
+	p.stream = null
 
 func play_music(id: String) -> void:
 	var stream: AudioStream = _stream_or(id, null)

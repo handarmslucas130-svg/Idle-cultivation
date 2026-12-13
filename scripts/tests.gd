@@ -177,6 +177,9 @@ func _ready() -> void:
 	ok = await _teste_biblioteca_rola() and ok
 	ok = await _teste_telas_tem_voltar() and ok
 	ok = await _teste_reino_cabe_sem_rolagem() and ok
+	ok = _teste_performance() and ok
+	ok = _teste_balanceamento() and ok
+	ok = _teste_save_versao_futura() and ok
 
 	# cleanup
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH))
@@ -615,4 +618,36 @@ func _teste_mentor() -> bool:
 
 	mentor.queue_free()
 	await get_tree().process_frame
+	return ok
+func _teste_performance() -> bool:
+	var ok := true
+	var start := Time.get_ticks_usec()
+	for i in 100:
+		GameManager.add_qi(1.0)
+		GameManager.passive_per_second()
+	var elapsed_us := Time.get_ticks_usec() - start
+	var ms := float(elapsed_us) / 1000.0
+	ok = checar("performance 100 ciclos < 16.67ms", ms < 16.67) and ok
+	return ok
+
+func _teste_balanceamento() -> bool:
+	var ok := true
+	# Cost of level up should grow with realm
+	GameManager.realm_index = 0
+	var cost_r0 := GameManager.level_up_cost()
+	GameManager.realm_index = 1
+	var cost_r1 := GameManager.level_up_cost()
+	ok = checar("custo cresce com reino", cost_r1 > cost_r0) and ok
+	GameManager.realm_index = 0
+	return ok
+
+func _teste_save_versao_futura() -> bool:
+	var ok := true
+	var future_data := {"version": 999, "qi": 50.0}
+	SaveManager.save_atomic(SaveManager.SAVE_PATH, future_data)
+	var loaded := SaveManager.load_save(SaveManager.SAVE_PATH)
+	ok = checar("save versao futura retorna vazio", loaded.is_empty()) and ok
+	# cleanup
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH + ".bak"))
 	return ok

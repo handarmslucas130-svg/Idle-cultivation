@@ -13,6 +13,13 @@ func _define_actions() -> void:
 		"confirm": KEY_ENTER,
 		"back": KEY_ESCAPE,
 	}
+	# Analog stick support: map left stick to navigation
+	var stick_actions := {
+		"navigate_up": {"axis": JOY_AXIS_LEFT_Y, "value": -1.0},
+		"navigate_down": {"axis": JOY_AXIS_LEFT_Y, "value": 1.0},
+		"navigate_left": {"axis": JOY_AXIS_LEFT_X, "value": -1.0},
+		"navigate_right": {"axis": JOY_AXIS_LEFT_X, "value": 1.0},
+	}
 	var pad_buttons := {
 		"cultivate": JOY_BUTTON_A,
 		"navigate_up": JOY_BUTTON_DPAD_UP,
@@ -33,6 +40,14 @@ func _define_actions() -> void:
 		pad.button_index = pad_buttons[name]
 		if not InputMap.action_has_event(name, pad):
 			InputMap.action_add_event(name, pad)
+	# Add analog stick events for navigation
+	for action_name in stick_actions:
+		var info: Dictionary = stick_actions[action_name]
+		var motion := InputEventJoypadMotion.new()
+		motion.axis = info["axis"]
+		motion.axis_value = info["value"]
+		if not InputMap.action_has_event(action_name, motion):
+			InputMap.action_add_event(action_name, motion)
 
 func rebind(action: StringName, captured: InputEvent) -> bool:
 	var event := _to_binding(captured)
