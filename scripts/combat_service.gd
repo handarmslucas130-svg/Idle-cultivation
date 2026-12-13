@@ -18,6 +18,7 @@ func tournament() -> bool:
 		return false
 	gm.qi += float(preview["reward"])
 	gm.tournament_cooldown = 60.0
+	gm.add_spiritual_stones(1)
 	gm.qi_changed.emit(gm.qi)
 	return true
 
@@ -45,6 +46,7 @@ func explore_ruins(roll: float = -1.0) -> bool:
 		"tech":
 			gm.upgrades["tech_fireball"] += 1
 			gm._apply_upgrade("tech_fireball")
+	gm.add_spiritual_stones(1)
 	gm.qi_changed.emit(gm.qi)
 	return true
 
@@ -64,6 +66,7 @@ func run_dungeon() -> Dictionary:
 	gm.materials["essence"] += loot["essence"]
 	if loot["qi"] > 0.0:
 		gm.add_qi(loot["qi"])
+	gm.add_spiritual_stones(1)
 	gm.dungeon_loot.append(loot)
 	gm.qi_changed.emit(gm.qi)
 	return loot

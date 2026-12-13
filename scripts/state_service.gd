@@ -59,6 +59,9 @@ func capture_state() -> Dictionary:
 		"critical_multiplier": gm.critical_multiplier,
 		"critical_hits": gm.critical_hits,
 		"combo_count": gm.combo_count,
+		"spiritual_stones": gm.spiritual_stones,
+		"event_name": gm.event_name,
+		"event_multiplier": gm.event_multiplier,
 		"last_save_time": Time.get_unix_time_from_system(),
 	}
 
@@ -115,5 +118,8 @@ func apply_state(data: Dictionary) -> void:
 	gm.critical_multiplier = float(data.get("critical_multiplier", 2.0))
 	gm.critical_hits = int(data.get("critical_hits", 0))
 	gm.combo_count = int(data.get("combo_count", 0))
+	gm.spiritual_stones = int(data.get("spiritual_stones", 0))
+	gm.event_name = str(data.get("event_name", ""))
+	gm.event_multiplier = float(data.get("event_multiplier", 1.0))
 	gm.qi_changed.emit(gm.qi)
 	gm.realm_changed.emit(gm.realm_index, gm.level)

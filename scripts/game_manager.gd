@@ -91,6 +91,12 @@ var combo_count: int = 0
 var combo_timer: float = 0.0
 var combo_window: float = 2.0
 var combo_cap: int = 10
+var spiritual_stones: int = 0
+var event_name: String = ""
+var event_timer: float = 0.0
+var event_multiplier: float = 1.0
+var event_interval: float = 120.0
+var _event_cooldown: float = 60.0
 
 var _passive_timer: float = 0.0
 
@@ -235,6 +241,29 @@ func run_dungeon() -> Dictionary:
 
 func capture_monster() -> String:
 	return _combat.capture_monster()
+
+func add_spiritual_stones(amount: int) -> void:
+	_helper.add_spiritual_stones(amount)
+
+func spend_spiritual_stones(amount: int) -> bool:
+	return _helper.spend_spiritual_stones(amount)
+
+func trigger_random_event() -> String:
+	var events := ["double_qi", "passive_boost", "spirit_stone"]
+	var pick: String = events[randi() % events.size()]
+	event_name = pick
+	match pick:
+		"double_qi":
+			event_multiplier = 2.0
+			event_timer = 30.0
+		"passive_boost":
+			event_multiplier = 1.5
+			event_timer = 60.0
+		"spirit_stone":
+			event_multiplier = 1.0
+			event_timer = 0.0
+			add_spiritual_stones(1)
+	return pick
 
 func daily_reward_amount() -> float:
 	return _daily.daily_reward_amount()

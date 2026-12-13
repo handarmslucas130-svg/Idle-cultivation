@@ -12,12 +12,12 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] A3: Criar agente Scout de Skills (idle-cultivation-skill-scout)
 - [x] A4: Criar agente Game Designer (idle-cultivation-game-designer)
 - [x] A5: Criar agente Revisor de Código (idle-cultivation-code-reviewer)
-- [ ] A6: Criar agente QA (idle-cultivation-qa) — pendente (limite de 5 skills por execução; criar em próxima rodada)
-- [ ] A7: Criar agente Designer de Áudio (idle-cultivation-audio-designer) — pendente
-- [ ] A8: Criar agente Localização (idle-cultivation-localization) — pendente
-- [ ] A9: Criar agente Performance (idle-cultivation-performance) — pendente
-- [ ] A10: Criar agente Build/Release (idle-cultivation-build) — pendente
-- [ ] A11: Criar agente UX (idle-cultivation-ux) — pendente
+- [x] A6: Criar agente QA (idle-cultivation-qa)
+- [x] A7: Criar agente Designer de Áudio (idle-cultivation-audio-designer)
+- [x] A8: Criar agente Localização (idle-cultivation-localization)
+- [x] A9: Criar agente Performance (idle-cultivation-performance)
+- [x] A10: Criar agente Build/Release (idle-cultivation-build)
+- [ ] A11: Criar agente UX (idle-cultivation-ux) — pendente (limite de 5 skills por execução)
 - [ ] A12: Criar agente Economia (idle-cultivation-economy) — pendente
 
 ## Fase B — Skills relevantes
@@ -33,8 +33,8 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] C2: Mecânica 2 — Golpe crítico na cultivação
 - [x] C3: Mecânica 3 — Sistema de combo (cliques consecutivos)
 - [ ] C4: Mecânica 4 — Recompensas de conquista (bônus permanente)
-- [ ] C5: Mecânica 5 — Pedras espirituais (moeda secundária)
-- [ ] C6: Mecânica 6 — Eventos aleatórios (bônus temporário)
+- [x] C5: Mecânica 5 — Pedras espirituais (moeda secundária)
+- [x] C6: Mecânica 6 — Eventos aleatórios (bônus temporário)
 
 ## Fase D — Imagens (gerar + auditar)
 

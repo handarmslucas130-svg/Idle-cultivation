@@ -32,7 +32,7 @@ func load_image_texture(path: String) -> Texture2D:
 func passive_per_second() -> float:
 	return (gm.passive_rate * gm.disciples + gm.auto_click_rate + gm.technique_passive_bonus) \
 		* gm.prestige_multiplier * gm.sect_multiplier * gm.achievement_multiplier \
-		* gm.beast_bonus * gm.guild_bonus * gm.memory_multiplier
+		* gm.beast_bonus * gm.guild_bonus * gm.memory_multiplier * gm.event_multiplier
 
 func add_qi(amount: float) -> void:
 	gm.qi += amount
@@ -48,11 +48,22 @@ func cultivate_click() -> void:
 	var combo_mult := 1.0 + float(gm.combo_count) * 0.1
 	if combo_mult > 3.0:
 		combo_mult = 3.0
-	var base: float = gm.click_power * gm.prestige_multiplier * gm.sect_multiplier * gm.achievement_multiplier * (1.0 + gm.technique_click_bonus) * gm.beast_bonus * gm.guild_bonus * gm.memory_multiplier * combo_mult
+	var base: float = gm.click_power * gm.prestige_multiplier * gm.sect_multiplier * gm.achievement_multiplier * (1.0 + gm.technique_click_bonus) * gm.beast_bonus * gm.guild_bonus * gm.memory_multiplier * combo_mult * gm.event_multiplier
 	if randf() < gm.critical_chance:
 		base *= gm.critical_multiplier
 		gm.critical_hits += 1
 	gm.add_qi(base)
+
+func add_spiritual_stones(amount: int) -> void:
+	gm.spiritual_stones += amount
+	if gm.spiritual_stones < 0:
+		gm.spiritual_stones = 0
+
+func spend_spiritual_stones(amount: int) -> bool:
+	if gm.spiritual_stones < amount:
+		return false
+	gm.spiritual_stones -= amount
+	return true
 
 func hire_disciple() -> void:
 	var cost := 50.0 * pow(1.4, gm.disciples)

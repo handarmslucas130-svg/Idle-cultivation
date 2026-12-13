@@ -100,6 +100,8 @@ const ICON_PATHS := {
 	"slot_icon": "res://assets/images/slot_icon.png",
 	"daily_reward": "res://assets/images/icon_daily_reward.png",
 	"critical_hit": "res://assets/images/icon_critical_hit.png",
+	"spiritual_stone": "res://assets/images/icon_spiritual_stone.png",
+	"random_event": "res://assets/images/icon_random_event.png",
 }
 
 const ACHIEVEMENTS := {

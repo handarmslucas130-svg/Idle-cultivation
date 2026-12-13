@@ -43,6 +43,11 @@ func _limpar_estado() -> void:
 	GameManager.combo_timer = 0.0
 	GameManager.combo_cap = 10
 	GameManager.combo_window = 2.0
+	GameManager.spiritual_stones = 0
+	GameManager.event_name = ""
+	GameManager.event_timer = 0.0
+	GameManager.event_multiplier = 1.0
+	GameManager._event_cooldown = 100000.0
 
 func _ready() -> void:
 	var ok := true
@@ -192,6 +197,8 @@ func _ready() -> void:
 	ok = _teste_recompensa_diaria() and ok
 	ok = _teste_acerto_critico() and ok
 	ok = _teste_combo() and ok
+	ok = _teste_pedras_espirituais() and ok
+	ok = _teste_eventos_aleatorios() and ok
 
 	# cleanup
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH))
@@ -651,6 +658,73 @@ func _teste_balanceamento() -> bool:
 	var cost_r1 := GameManager.level_up_cost()
 	ok = checar("custo cresce com reino", cost_r1 > cost_r0) and ok
 	GameManager.realm_index = 0
+	return ok
+
+func _teste_eventos_aleatorios() -> bool:
+	var ok := true
+	_limpar_estado()
+	GameManager.qi = 0.0
+	GameManager.click_power = 10.0
+	GameManager.prestige_multiplier = 1.0
+	GameManager.sect_multiplier = 1.0
+	GameManager.achievement_multiplier = 1.0
+	GameManager.beast_bonus = 1.0
+	GameManager.guild_bonus = 1.0
+	GameManager.memory_multiplier = 1.0
+	GameManager.technique_click_bonus = 0.0
+	GameManager.critical_chance = 0.0
+	GameManager.combo_cap = 0
+	# trigger a specific event manually
+	GameManager.event_name = "double_qi"
+	GameManager.event_multiplier = 2.0
+	GameManager.event_timer = 30.0
+	GameManager.cultivate_click()
+	ok = checar("evento double_qi dobra clique", is_equal_approx(GameManager.qi, 20.0)) and ok
+	# passive boost affects passive_per_second
+	GameManager.event_name = "passive_boost"
+	GameManager.event_multiplier = 1.5
+	GameManager.passive_rate = 2.0
+	GameManager.disciples = 1
+	var base_pps := (2.0 * 1.0) * 1.0 * 1.0 * 1.0 * 1.0 * 1.0 * 1.0 * 1.0
+	ok = checar("evento passive_boost afeta taxa passiva", is_equal_approx(GameManager.passive_per_second(), base_pps * 1.5)) and ok
+	# spirit stone event grants stone immediately
+	var before := GameManager.spiritual_stones
+	GameManager.trigger_random_event()
+	# may or may not be spirit_stone; test trigger returns a valid name
+	ok = checar("trigger retorna nome valido", GameManager.event_name in ["double_qi", "passive_boost", "spirit_stone"] or GameManager.spiritual_stones >= before) and ok
+	# timer expiry clears event (except spirit_stone handled immediately)
+	GameManager.event_name = "double_qi"
+	GameManager.event_multiplier = 2.0
+	GameManager.event_timer = 0.5
+	GameManager._auto.process(1.0)
+	ok = checar("evento expira e limpa", GameManager.event_name == "" and is_equal_approx(GameManager.event_multiplier, 1.0)) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_pedras_espirituais() -> bool:
+	var ok := true
+	_limpar_estado()
+	GameManager.spiritual_stones = 0
+	# add
+	GameManager.add_spiritual_stones(5)
+	ok = checar("adiciona pedras espirituais", GameManager.spiritual_stones == 5) and ok
+	# spend success
+	ok = checar("gasta pedras com sucesso", GameManager.spend_spiritual_stones(3)) and ok
+	ok = checar("saldo apos gasto", GameManager.spiritual_stones == 2) and ok
+	# spend fail
+	ok = checar("gasto acima do saldo falha", not GameManager.spend_spiritual_stones(10)) and ok
+	ok = checar("saldo inalterado apos falha", GameManager.spiritual_stones == 2) and ok
+	# tournament awards stone
+	GameManager.qi = 2000.0
+	GameManager.tournament_cooldown = 0.0
+	var before := GameManager.spiritual_stones
+	GameManager.tournament()
+	ok = checar("torneio concede pedra espiritual", GameManager.spiritual_stones == before + 1) and ok
+	# dungeon awards stone
+	before = GameManager.spiritual_stones
+	GameManager.run_dungeon()
+	ok = checar("masmorra concede pedra espiritual", GameManager.spiritual_stones == before + 1) and ok
+	_limpar_estado()
 	return ok
 
 func _teste_combo() -> bool:

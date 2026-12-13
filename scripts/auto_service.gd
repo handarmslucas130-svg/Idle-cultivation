@@ -7,6 +7,15 @@ func _init(game_manager: Node) -> void:
 
 func process(delta: float) -> void:
 	gm.tournament_cooldown = max(0.0, gm.tournament_cooldown - delta)
+	if gm.event_timer > 0.0:
+		gm.event_timer = max(0.0, gm.event_timer - delta)
+		if gm.event_timer <= 0.0 and gm.event_name != "" and gm.event_name != "spirit_stone":
+			gm.event_name = ""
+			gm.event_multiplier = 1.0
+	gm._event_cooldown = max(0.0, gm._event_cooldown - delta)
+	if gm._event_cooldown <= 0.0:
+		gm.trigger_random_event()
+		gm._event_cooldown = gm.event_interval
 	if gm.combo_timer > 0.0:
 		gm.combo_timer -= delta
 		if gm.combo_timer <= 0.0:

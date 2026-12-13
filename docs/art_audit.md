@@ -32,3 +32,22 @@ Data: 2026-12-13.
 - [x] Sem artefatos visíveis
 - [x] Estilo consistente
 - [x] Registrada em docs/art_audit.md
+### icon_spiritual_stone.png
+- Mecânica: Pedras espirituais (moeda secundária).
+- Formato: PNG, RGBA.
+- Dimensões: 128x128.
+- Tamanho: ~40 KB.
+- Transparência: sim.
+- Artefatos visíveis: não.
+- Estilo consistente: sim.
+- Status: APROVADA.
+
+### icon_random_event.png
+- Mecânica: Eventos aleatórios (bônus temporário).
+- Formato: PNG, RGBA.
+- Dimensões: 128x128.
+- Tamanho: ~40 KB.
+- Transparência: sim.
+- Artefatos visíveis: não.
+- Estilo consistente: sim.
+- Status: APROVADA.
