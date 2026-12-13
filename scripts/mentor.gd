@@ -1,5 +1,6 @@
 extends Control
 
+
 enum State { IDLE, TALKING, QUEST, REWARD }
 var state: State = State.IDLE
 var dialogue_lines := [
@@ -19,8 +20,8 @@ func _ready() -> void:
 	bg.texture = GameManager.load_image_texture("res://assets/images/mentor_bg.jpg")
 	back_button.pressed.connect(func(): ScreenStack.pop())
 	UIHelper.apply_safe_area(self, $VBox)
-	_style_button(back_button)
-	_style_button(action_button)
+	UIHelper.style_button(back_button)
+	UIHelper.style_button(action_button)
 	action_button.pressed.connect(_on_action)
 	_enter_state(State.IDLE)
 	action_button.grab_focus()
@@ -69,19 +70,3 @@ func _on_action() -> void:
 				_enter_state(State.REWARD)
 			else:
 				_enter_state(State.QUEST)
-func _style_button(b: Button) -> void:
-	var tex := GameManager.load_image_texture("res://assets/images/button_base.jpg")
-	if tex == null:
-		return
-	var normal := StyleBoxTexture.new()
-	normal.texture = tex
-	var hover := StyleBoxTexture.new()
-	hover.texture = tex
-	hover.modulate_color = Color(1.1, 1.1, 1.1)
-	var pressed := StyleBoxTexture.new()
-	pressed.texture = tex
-	pressed.modulate_color = Color(0.8, 0.8, 0.8)
-	b.add_theme_stylebox_override("normal", normal)
-	b.add_theme_stylebox_override("hover", hover)
-	b.add_theme_stylebox_override("pressed", pressed)
-	b.add_theme_constant_override("icon_max_width", 24)

@@ -1,5 +1,6 @@
 extends Control
 
+
 @onready var bg: TextureRect = $BG
 @onready var mats_lbl: Label = $Scroll/VBox/Mats
 @onready var list_container: VBoxContainer = $Scroll/VBox/List
@@ -13,10 +14,10 @@ func _ready() -> void:
 	modulate.a = 0.0
 	var tw := create_tween()
 	tw.tween_property(self, "modulate:a", 1.0, 0.25)
-	back_button.pressed.connect(func(): ScreenStack.pop())
-	back_button.pressed.connect(func(): AudioManager.play_click())
-	_style_button(back_button)
-	back_button.grab_focus()
+	back_button.pressed.connect(func():
+		AudioManager.play_click()
+		ScreenStack.pop())
+	UIHelper.style_button(back_button)
 	var mats_row := HBoxContainer.new()
 	mats_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	mats_row.add_theme_constant_override("separation", 8)
@@ -82,14 +83,14 @@ func _refresh() -> void:
 		btn.text = "Craft"
 		btn.custom_minimum_size = Vector2(200, 96)
 		btn.pressed.connect(func(): _craft(id))
-		_style_button(btn)
+		UIHelper.style_button(btn)
 		actions.add_child(btn)
 		var use_btn := Button.new()
 		use_btn.text = "Use"
 		use_btn.custom_minimum_size = Vector2(200, 96)
 		use_btn.disabled = GameManager.pills.get(id,0) <= 0
 		use_btn.pressed.connect(func(): _use(id))
-		_style_button(use_btn)
+		UIHelper.style_button(use_btn)
 		actions.add_child(use_btn)
 		hb.add_child(actions)
 		list_container.add_child(hb)
@@ -112,19 +113,3 @@ func _use(id: String) -> void:
 		AudioManager.play_error()
 	_refresh()
 
-func _style_button(b: Button) -> void:
-	var tex := GameManager.load_image_texture("res://assets/images/button_base.jpg")
-	if tex == null:
-		return
-	var normal := StyleBoxTexture.new()
-	normal.texture = tex
-	var hover := StyleBoxTexture.new()
-	hover.texture = tex
-	hover.modulate_color = Color(1.1, 1.1, 1.1)
-	var pressed := StyleBoxTexture.new()
-	pressed.texture = tex
-	pressed.modulate_color = Color(0.8, 0.8, 0.8)
-	b.add_theme_stylebox_override("normal", normal)
-	b.add_theme_stylebox_override("hover", hover)
-	b.add_theme_stylebox_override("pressed", pressed)
-	b.add_theme_constant_override("icon_max_width", 24)

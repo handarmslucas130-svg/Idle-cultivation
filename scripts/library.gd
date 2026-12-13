@@ -1,5 +1,6 @@
 extends Control
 
+
 @onready var bg: TextureRect = $BG
 @onready var list_container: VBoxContainer = $VBox/List
 @onready var back_button: Button = $VBox/BackButton
@@ -8,7 +9,7 @@ func _ready() -> void:
 	bg.texture = GameManager.load_image_texture("res://assets/images/library_bg.jpg")
 	UIHelper.apply_safe_area(self, $VBox)
 	back_button.pressed.connect(func(): ScreenStack.pop())
-	_style_button(back_button)
+	UIHelper.style_button(back_button)
 	back_button.grab_focus()
 	GameManager.qi_changed.connect(func(_q): _refresh())
 	_refresh()
@@ -27,7 +28,7 @@ func _refresh() -> void:
 			func(): _learn(id),
 			learned or GameManager.qi < float(tech["cost"])
 		)
-		_style_button(row_data[1])
+		UIHelper.style_button(row_data[1])
 		list_container.add_child(row_data[0])
 	UIHelper.focus_first_button(list_container)
 
@@ -35,19 +36,3 @@ func _learn(id: String) -> void:
 	GameManager.learn_technique(id)
 	_refresh()
 
-func _style_button(b: Button) -> void:
-	var tex := GameManager.load_image_texture("res://assets/images/button_base.jpg")
-	if tex == null:
-		return
-	var normal := StyleBoxTexture.new()
-	normal.texture = tex
-	var hover := StyleBoxTexture.new()
-	hover.texture = tex
-	hover.modulate_color = Color(1.1, 1.1, 1.1)
-	var pressed := StyleBoxTexture.new()
-	pressed.texture = tex
-	pressed.modulate_color = Color(0.8, 0.8, 0.8)
-	b.add_theme_stylebox_override("normal", normal)
-	b.add_theme_stylebox_override("hover", hover)
-	b.add_theme_stylebox_override("pressed", pressed)
-	b.add_theme_constant_override("icon_max_width", 24)

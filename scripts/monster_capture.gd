@@ -1,5 +1,6 @@
 extends Control
 
+
 @onready var bg: TextureRect = $BG
 @onready var result_lbl: Label = $VBox/Result
 @onready var capture_button: Button = $VBox/CaptureButton
@@ -40,8 +41,8 @@ func _ready() -> void:
 	back_button.pressed.connect(func(): ScreenStack.pop())
 	capture_button.pressed.connect(func(): AudioManager.play_click())
 	back_button.pressed.connect(func(): AudioManager.play_click())
-	_style_button(capture_button)
-	_style_button(back_button)
+	UIHelper.style_button(capture_button)
+	UIHelper.style_button(back_button)
 	capture_button.grab_focus()
 
 func _capture() -> void:
@@ -53,19 +54,3 @@ func _capture() -> void:
 	if OS.has_feature("mobile"):
 		Input.vibrate_handheld(60)
 
-func _style_button(b: Button) -> void:
-	var tex := GameManager.load_image_texture("res://assets/images/button_base.jpg")
-	if tex == null:
-		return
-	var normal := StyleBoxTexture.new()
-	normal.texture = tex
-	var hover := StyleBoxTexture.new()
-	hover.texture = tex
-	hover.modulate_color = Color(1.1, 1.1, 1.1)
-	var pressed := StyleBoxTexture.new()
-	pressed.texture = tex
-	pressed.modulate_color = Color(0.8, 0.8, 0.8)
-	b.add_theme_stylebox_override("normal", normal)
-	b.add_theme_stylebox_override("hover", hover)
-	b.add_theme_stylebox_override("pressed", pressed)
-	b.add_theme_constant_override("icon_max_width", 24)

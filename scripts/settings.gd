@@ -1,5 +1,6 @@
 extends Control
 
+
 @onready var bg: TextureRect = $BG
 @onready var audio_box: VBoxContainer = $Scroll/VBox/AudioBox
 @onready var rebind_box: VBoxContainer = $Scroll/VBox/RebindBox
@@ -23,7 +24,7 @@ func _ready() -> void:
 	_build_rotate_button()
 	InputManager._define_actions()
 	back_button.grab_focus()
-	_style_button(back_button)
+	UIHelper.style_button(back_button)
 
 func _setup_audio_buses() -> void:
 	for bus_name in ["Music", "SFX"]:
@@ -74,7 +75,7 @@ func _build_rebind_list() -> void:
 		var btn := Button.new()
 		btn.text = "Rebind"
 		btn.pressed.connect(func(): _start_rebind(action, binding_lbl, btn))
-		_style_button(btn)
+		UIHelper.style_button(btn)
 		hb.add_child(btn)
 		rebind_box.add_child(hb)
 		_rebind_rows[action] = {"label": binding_lbl, "button": btn}
@@ -121,7 +122,7 @@ func _build_slot_buttons() -> void:
 		btn.custom_minimum_size = Vector2(96, 96)
 		btn.icon = GameManager.load_image_texture(GameManager.icon_path("slot_icon"))
 		btn.pressed.connect(func(): _switch_slot(i))
-		_style_button(btn)
+		UIHelper.style_button(btn)
 		hb.add_child(btn)
 	$Scroll/VBox.add_child(hb)
 
@@ -145,7 +146,7 @@ func _build_locale_buttons() -> void:
 		btn.text = loc
 		btn.custom_minimum_size = Vector2(96, 96)
 		btn.pressed.connect(func(): _switch_locale(loc))
-		_style_button(btn)
+		UIHelper.style_button(btn)
 		hb.add_child(btn)
 	$Scroll/VBox.add_child(hb)
 
@@ -186,7 +187,7 @@ func _build_rotate_button() -> void:
 	btn.text = "Rotate Screen"
 	btn.custom_minimum_size = Vector2(0, 64)
 	btn.pressed.connect(_rotate_screen)
-	_style_button(btn)
+	UIHelper.style_button(btn)
 	$Scroll/VBox.add_child(btn)
 	$Scroll/VBox.move_child(btn, back_button.get_index())
 
@@ -207,19 +208,3 @@ func _on_option_toggled(key: String, value: bool) -> void:
 	SaveManager.save_now()
 	status_label.text = "Option updated"
 
-func _style_button(b: Button) -> void:
-	var tex := GameManager.load_image_texture("res://assets/images/button_base.jpg")
-	if tex == null:
-		return
-	var normal := StyleBoxTexture.new()
-	normal.texture = tex
-	var hover := StyleBoxTexture.new()
-	hover.texture = tex
-	hover.modulate_color = Color(1.1, 1.1, 1.1)
-	var pressed := StyleBoxTexture.new()
-	pressed.texture = tex
-	pressed.modulate_color = Color(0.8, 0.8, 0.8)
-	b.add_theme_stylebox_override("normal", normal)
-	b.add_theme_stylebox_override("hover", hover)
-	b.add_theme_stylebox_override("pressed", pressed)
-	b.add_theme_constant_override("icon_max_width", 32)
