@@ -98,6 +98,7 @@ func setup_main_menu(background: Texture2D = null, character: Texture2D = null) 
 		{"id": "daily_quests", "label": "Daily Quests", "icon": _icon("daily_quest"), "callback": func(): ScreenStack.push("res://scenes/daily_quests.tscn")},
 		{"id": "equipment", "label": "Equipment", "icon": _icon("equipment"), "callback": func(): ScreenStack.push("res://scenes/equipment.tscn")},
 		{"id": "achievements", "label": "Achievements", "icon": _icon("achievement"), "callback": func(): ScreenStack.push("res://scenes/achievements.tscn")},
+		{"id": "mastery", "label": "Mastery", "icon": _icon("stats"), "callback": func(): ScreenStack.push("res://scenes/mastery.tscn")},
 		{"id": "pill_craft", "label": tr("MENU_PILL"), "icon": _icon("pill"), "callback": func(): ScreenStack.push("res://scenes/pill_craft.tscn")},
 		{"id": "library", "label": tr("MENU_LIBRARY"), "icon": _icon("library"), "callback": func(): ScreenStack.push("res://scenes/library.tscn")},
 		{"id": "dungeon", "label": tr("MENU_DUNGEON"), "icon": _icon("dungeon"), "callback": func(): ScreenStack.push("res://scenes/dungeon.tscn")},

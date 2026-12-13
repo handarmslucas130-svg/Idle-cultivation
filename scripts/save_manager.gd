@@ -1,6 +1,6 @@
 extends Node
 
-const SAVE_VERSION := 2
+const SAVE_VERSION := 3
 const SAVE_PATH := "user://save.json"
 const AUTOSAVE_PATH := "user://autosave.json"
 
@@ -68,6 +68,14 @@ func load_save(path: String) -> Dictionary:
 						data["learned_techniques"] = []
 						data["captured_monsters"] = []
 						data["dungeon_loot"] = []
+					elif v == 2:
+						# migrate v2 -> v3: mastery fields
+						if not data.has("breakthrough_mastery"):
+							data["breakthrough_mastery"] = 0
+						if not data.has("prestige_count"):
+							data["prestige_count"] = 0
+						if not data.has("max_realm_reached"):
+							data["max_realm_reached"] = 0
 					v += 1
 					data["version"] = v
 				return data

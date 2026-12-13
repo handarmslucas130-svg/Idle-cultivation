@@ -212,6 +212,7 @@ func _ready() -> void:
 	ok = _teste_performance() and ok
 	ok = _teste_balanceamento() and ok
 	ok = _teste_save_versao_futura() and ok
+	ok = _teste_migracao_v2() and ok
 	ok = _teste_recompensa_diaria() and ok
 	ok = _teste_acerto_critico() and ok
 	ok = _teste_combo() and ok
@@ -1152,6 +1153,20 @@ func _teste_prestige_mastery() -> bool:
 	GameManager.cultivate_click()
 	ok = checar("prestige mastery aumenta clique", is_equal_approx(GameManager.qi, 11.0)) and ok
 	_limpar_estado()
+	return ok
+
+func _teste_migracao_v2() -> bool:
+	var ok := true
+	var v2_data := {"version": 2, "qi": 10.0, "realm_index": 0, "level": 1}
+	SaveManager.save_atomic(SaveManager.SAVE_PATH, v2_data)
+	var loaded := SaveManager.load_save(SaveManager.SAVE_PATH)
+	ok = checar("migracao v2 carrega", not loaded.is_empty()) and ok
+	ok = checar("migracao v2 versao 3", int(loaded.get("version", 0)) == 3) and ok
+	ok = checar("migracao v2 breakthrough_mastery", loaded.has("breakthrough_mastery")) and ok
+	# cleanup
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH + ".bak"))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH + ".tmp"))
 	return ok
 
 func _teste_save_versao_futura() -> bool:

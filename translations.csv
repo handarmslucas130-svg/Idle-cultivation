@@ -137,3 +137,7 @@ SETTINGS_COLORBLIND_PROT,Protanopia,Protanopia
 SETTINGS_COLORBLIND_DEUT,Deuteranopia,Deuteranopia
 SETTINGS_COLORBLIND_TRIT,Tritanopia,Tritanopia
 ACCESSIBILITY,Accessibility,Acessibilidade
+SCREEN_MASTERY,Mastery,Maestria
+LABEL_REALM_MASTERY,Realm Mastery: 0 (passive x0.00),Maestria de Reino: 0 (passivo x0.00)
+LABEL_BREAKTHROUGH_MASTERY,Breakthrough Mastery: 0 (click x0.00),Maestria de Avanço: 0 (clique x0.00)
+LABEL_PRESTIGE_MASTERY,Prestige Mastery: 0 (all x0.00),Maestria de Prestígio: 0 (tudo x0.00)
