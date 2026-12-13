@@ -17,8 +17,8 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] A8: Criar agente Localização (idle-cultivation-localization)
 - [x] A9: Criar agente Performance (idle-cultivation-performance)
 - [x] A10: Criar agente Build/Release (idle-cultivation-build)
-- [ ] A11: Criar agente UX (idle-cultivation-ux) — pendente (limite de 5 skills por execução)
-- [ ] A12: Criar agente Economia (idle-cultivation-economy) — pendente
+- [x] A11: Criar agente UX (idle-cultivation-ux)
+- [x] A12: Criar agente Economia (idle-cultivation-economy)
 
 ## Fase B — Skills relevantes
 
