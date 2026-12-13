@@ -4,7 +4,7 @@
 Provar que a mudança funciona, ou dizer que não provou.
 
 ## Ferramentas que já existem
-- `scenes/tests.tscn` + `scripts/tests.gd` — teste de fumaça e de regra: 53 checagens,
+- `scenes/tests.tscn` + `scripts/tests.gd` — teste de fumaça e de regra: 55 checagens,
   incluindo taxa passiva única e offline igual ao online.
 - `tools/save_roundtrip_test.gd` — ida e volta do save.
 - `tools/audit_bindings.gd` — ação de InputMap sem uso.
@@ -39,6 +39,9 @@ recarga quebra 2.
 
 O prestígio ganhou 3 checagens: feras e bônus de volta a zero, guilda em zero, técnicas
 esquecidas. Prova de mutação: apagar os resets novos derruba exatamente essas 3.
+
+A carga de save ganhou 2 checagens: nível acima do máximo do reino é limitado, e reino fora
+da tabela cai no último. Prova de mutação: sem o `clampi`, as duas falham.
 
 A tabela de reinos ganhou 9 checagens: 14 reinos, 13 níveis em Condensação de Qi, dez reinos
 com inicial/intermediário/final, Imortal Verdadeiro com auge, Tribulação e Ancestral do Dao sem

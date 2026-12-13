@@ -112,6 +112,9 @@ Estado: `vigente`, `substituída por D-0NN`, `proposta`, `recusada`.
 - **Compatibilidade:** o save guarda `realm_index` e `level`. Um save antigo abre, mas o índice
   6 agora é Grande Ascensão, não Ascensão Imortal. Não há migração; o jogador continua no
   reino de mesmo índice.
+- **Limite na carga:** `apply_state()` faz `clampi` no reino (0 a 13) e no nível (1 até o
+  `max_level` do reino). Sem isso, um save com nível 10 no índice 6 mostrava "Level: 10 / 3" e
+  um índice 99 quebrava a leitura da tabela.
 - **Prova:** 9 checagens em `scripts/tests.gd` e `TOTAL_FALHAS=0` em `realm_path` nos três
   tamanhos.
 
