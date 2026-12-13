@@ -55,9 +55,9 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 
 ## Fase F — Documentação
 
-- [ ] F1: Atualizar docs/menu_options.md
-- [ ] F2: Atualizar docs/coordinator_checklist.md
-- [ ] F3: Atualizar docs/done_script.md
+- [x] F1: Atualizar docs/menu_options.md
+- [x] F2: Atualizar docs/coordinator_checklist.md
+- [x] F3: Atualizar docs/done_script.md
 - [ ] F4: Atualizar docs/remaining_script.md
 - [ ] F5: Atualizar docs/api-documentation.md
 

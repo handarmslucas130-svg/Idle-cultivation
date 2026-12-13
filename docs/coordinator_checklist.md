@@ -140,3 +140,11 @@ O coordenador para quando:
 - [x] Imagens geradas e auditadas (icon_daily_reward.png, icon_critical_hit.png)
 - [x] Testes: 133 passam, 0 falham
 - [x] Layout audit: 0 falhas
+
+## Fase 5 — Atualização (studio mission rodada 2)
+- [x] M4: Recompensas de conquista (bônus permanente de Qi passivo) — achievement_service.gd + helper_service.gd
+- [x] M5: Pedras espirituais (moeda secundária) — helper/combat/state
+- [x] M6: Eventos aleatórios (bônus temporário) — auto_service.gd
+- [x] UI: tela de pedras espirituais + banner de evento no HUD
+- [x] 12 agentes de estúdio criados como skills
+- [x] Testes: 145 passam, 0 falham. Layout audit: 0 falhas.
