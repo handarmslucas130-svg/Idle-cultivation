@@ -61,6 +61,10 @@ func capture_state() -> Dictionary:
 		"root_evolution_level": gm.root_evolution_level,
 		"soul_contract_level": gm.soul_contract_level,
 		"sect_treasury_level": gm.sect_treasury_level,
+		"sect_mission_level": gm.sect_mission_level,
+		"dungeon_raid_level": gm.dungeon_raid_level,
+		"artifact_reforge_level": gm.artifact_reforge_level,
+		"root_ascension_level": gm.root_ascension_level,
 		"high_contrast": gm.high_contrast,
 		"text_scale": gm.text_scale,
 		"colorblind_mode": gm.colorblind_mode,
@@ -170,6 +174,10 @@ func apply_state(data: Dictionary) -> void:
 	gm.root_evolution_level = int(data.get("root_evolution_level", 0))
 	gm.soul_contract_level = int(data.get("soul_contract_level", 0))
 	gm.sect_treasury_level = int(data.get("sect_treasury_level", 0))
+	gm.sect_mission_level = int(data.get("sect_mission_level", 0))
+	gm.dungeon_raid_level = int(data.get("dungeon_raid_level", 0))
+	gm.artifact_reforge_level = int(data.get("artifact_reforge_level", 0))
+	gm.root_ascension_level = int(data.get("root_ascension_level", 0))
 	gm.memory_multiplier = 1.0 + 0.1 * float(gm.memory_level)
 	gm.high_contrast = bool(data.get("high_contrast", false))
 	gm.text_scale = float(data.get("text_scale", 1.0))

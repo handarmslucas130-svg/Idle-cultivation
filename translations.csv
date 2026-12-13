@@ -221,3 +221,15 @@ BTN_SOUL_CONTRACT,Sign Soul Contract,Assinar Contrato da Alma
 SCREEN_SECT_TREASURY,Sect Treasury,Tesouro da Seita
 LABEL_SECT_TREASURY,Sect Treasury Level: %d (mult x%.2f),Nível do Tesouro da Seita: %d (mult x%.2f)
 BTN_SECT_TREASURY,Donate Treasury,Doar ao Tesouro
+SCREEN_SECT_MISSION,Sect Mission,Missão de Seita
+LABEL_SECT_MISSION,Sect Mission Level: %d (mult x%.2f),Nível de Missão de Seita: %d (mult x%.2f)
+BTN_SECT_MISSION,Do Sect Mission,Fazer Missão de Seita
+SCREEN_DUNGEON_RAID,Dungeon Raid,Incursão em Masmorra
+LABEL_DUNGEON_RAID,Dungeon Raid Level: %d (mult x%.2f),Nível de Incursão em Masmorra: %d (mult x%.2f)
+BTN_DUNGEON_RAID,Raid Dungeon,Invadir Masmorra
+SCREEN_ARTIFACT_REFORGE,Artifact Reforge,Reforga de Artefato
+LABEL_ARTIFACT_REFORGE,Artifact Reforge Level: %d (mult x%.2f),Nível de Reforga de Artefato: %d (mult x%.2f)
+BTN_ARTIFACT_REFORGE,Reforge Artifact,Reforgar Artefato
+SCREEN_ROOT_ASCENSION,Root Ascension,Ascensão da Raiz
+LABEL_ROOT_ASCENSION,Root Ascension Level: %d (mult x%.2f),Nível de Ascensão da Raiz: %d (mult x%.2f)
+BTN_ROOT_ASCENSION,Ascend Root,Ascender Raiz

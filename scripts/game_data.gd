@@ -130,6 +130,10 @@ const ICON_PATHS := {
 	"root_evolution": "res://assets/images/icon_root_evolution.png",
 	"soul_contract": "res://assets/images/icon_soul_contract.png",
 	"sect_treasury": "res://assets/images/icon_sect_treasury.png",
+	"sect_mission": "res://assets/images/icon_sect_mission.png",
+	"dungeon_raid": "res://assets/images/icon_dungeon_raid.png",
+	"artifact_reforge": "res://assets/images/icon_artifact_reforge.png",
+	"root_ascension": "res://assets/images/icon_root_ascension.png",
 }
 
 const PRESTIGE_TIERS := {

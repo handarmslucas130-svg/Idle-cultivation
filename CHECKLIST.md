@@ -105,6 +105,11 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] C59: Contrato da Alma (gasto de Qi para multiplicador)
 - [x] C60: Tesouro da Seita (gasto de Qi e recompensa de pedras)
 - [x] C61: Cenas jogáveis (alchemy_furnace, root_evolution, soul_contract, sect_treasury) + entradas no menu radial
+- [x] C62: Missão de Seita (gasto de Qi e recompensa de pedras/Qi)
+- [x] C63: Incursão em Masmorra (gasto de Qi e recompensa de pedras/Qi)
+- [x] C64: Reforga de Artefato (gasto de Qi para multiplicador)
+- [x] C65: Ascensão da Raiz (gasto de Qi para multiplicador)
+- [x] C66: Cenas jogáveis (sect_mission, dungeon_raid, artifact_reforge, root_ascension) + entradas no menu radial
 
 ## Imagens (gerar + auditar)
 - [x] D1: Gerar ícones para mecânicas novas
@@ -126,6 +131,7 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] E10: Suíte completa re-executada (296 passou, 0 falhou) após novas mecânicas
 - [x] E11: Suíte completa re-executada (313 passou, 0 falhou) após novas mecânicas
 - [x] E12: Suíte completa re-executada (330 passou, 0 falhou) após novas mecânicas
+- [x] E13: Suíte completa re-executada (348 passou, 0 falhou) após novas mecânicas
 
 ## Documentação
 - [x] F1: Atualizar docs/menu_options.md

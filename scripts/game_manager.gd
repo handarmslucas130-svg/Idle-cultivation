@@ -90,6 +90,10 @@ var alchemy_furnace_level: int = 0
 var root_evolution_level: int = 0
 var soul_contract_level: int = 0
 var sect_treasury_level: int = 0
+var sect_mission_level: int = 0
+var dungeon_raid_level: int = 0
+var artifact_reforge_level: int = 0
+var root_ascension_level: int = 0
 var onboarding_step: int = 0
 var onboarding_done: bool = false
 var qi_history: Array = []
@@ -841,12 +845,66 @@ func sign_soul_contract() -> bool:
 func can_donate_treasury() -> bool:
 	return qi >= 250.0
 
-func donate_treasury() -> bool:
+func 	donate_treasury() -> bool:
 	if not can_donate_treasury():
 		return false
 	qi -= 250.0
 	sect_treasury_level += 1
 	add_spiritual_stones(5)
+	_check_achievements()
+	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
+
+func can_do_sect_mission() -> bool:
+	return qi >= 160.0
+
+func do_sect_mission() -> bool:
+	if not can_do_sect_mission():
+		return false
+	qi -= 160.0
+	sect_mission_level += 1
+	add_spiritual_stones(4)
+	add_qi(80.0)
+	_check_achievements()
+	mastery_changed.emit()
+	return true
+
+func can_raid_dungeon() -> bool:
+	return qi >= 220.0
+
+func raid_dungeon() -> bool:
+	if not can_raid_dungeon():
+		return false
+	qi -= 220.0
+	dungeon_raid_level += 1
+	add_spiritual_stones(6)
+	add_qi(120.0)
+	_check_achievements()
+	mastery_changed.emit()
+	return true
+
+func can_reforge_artifact() -> bool:
+	return qi >= 260.0
+
+func reforge_artifact() -> bool:
+	if not can_reforge_artifact():
+		return false
+	qi -= 260.0
+	artifact_reforge_level += 1
+	_check_achievements()
+	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
+
+func can_ascend_root() -> bool:
+	return qi >= 240.0
+
+func ascend_root() -> bool:
+	if not can_ascend_root():
+		return false
+	qi -= 240.0
+	root_ascension_level += 1
 	_check_achievements()
 	qi_changed.emit(qi)
 	mastery_changed.emit()

@@ -93,6 +93,10 @@ func _limpar_estado() -> void:
 	GameManager.root_evolution_level = 0
 	GameManager.soul_contract_level = 0
 	GameManager.sect_treasury_level = 0
+	GameManager.sect_mission_level = 0
+	GameManager.dungeon_raid_level = 0
+	GameManager.artifact_reforge_level = 0
+	GameManager.root_ascension_level = 0
 	GameManager.onboarding_step = 0
 	GameManager.onboarding_done = false
 	GameManager._event_cooldown = 100000.0
@@ -273,6 +277,10 @@ func _ready() -> void:
 	ok = _teste_root_evolution() and ok
 	ok = _teste_soul_contract() and ok
 	ok = _teste_sect_treasury() and ok
+	ok = _teste_sect_mission() and ok
+	ok = _teste_dungeon_raid() and ok
+	ok = _teste_artifact_reforge() and ok
+	ok = _teste_root_ascension() and ok
 	ok = _teste_regressao_economia() and ok
 	ok = _teste_recompensa_diaria() and ok
 	ok = _teste_acerto_critico() and ok
@@ -1701,5 +1709,58 @@ func _teste_sect_treasury() -> bool:
 	ok = checar("sect treasury ok", GameManager.donate_treasury()) and ok
 	ok = checar("sect treasury incrementa", GameManager.sect_treasury_level == before + 1) and ok
 	ok = checar("sect treasury concede pedras", GameManager.spiritual_stones == stones_before + 5) and ok
+	_limpar_estado()
+	return ok
+
+
+func _teste_sect_mission() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao sect mission sem qi", not GameManager.can_do_sect_mission()) and ok
+	GameManager.qi = 200.0
+	ok = checar("pode sect mission", GameManager.can_do_sect_mission()) and ok
+	var before := GameManager.sect_mission_level
+	var stones_before := GameManager.spiritual_stones
+	ok = checar("sect mission ok", GameManager.do_sect_mission()) and ok
+	ok = checar("sect mission incrementa", GameManager.sect_mission_level == before + 1) and ok
+	ok = checar("sect mission concede pedras", GameManager.spiritual_stones == stones_before + 4) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_dungeon_raid() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao dungeon raid sem qi", not GameManager.can_raid_dungeon()) and ok
+	GameManager.qi = 300.0
+	ok = checar("pode dungeon raid", GameManager.can_raid_dungeon()) and ok
+	var before := GameManager.dungeon_raid_level
+	var stones_before := GameManager.spiritual_stones
+	ok = checar("dungeon raid ok", GameManager.raid_dungeon()) and ok
+	ok = checar("dungeon raid incrementa", GameManager.dungeon_raid_level == before + 1) and ok
+	ok = checar("dungeon raid concede pedras", GameManager.spiritual_stones == stones_before + 6) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_artifact_reforge() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao artifact reforge sem qi", not GameManager.can_reforge_artifact()) and ok
+	GameManager.qi = 300.0
+	ok = checar("pode artifact reforge", GameManager.can_reforge_artifact()) and ok
+	var before := GameManager.artifact_reforge_level
+	ok = checar("artifact reforge ok", GameManager.reforge_artifact()) and ok
+	ok = checar("artifact reforge incrementa", GameManager.artifact_reforge_level == before + 1) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_root_ascension() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao root ascension sem qi", not GameManager.can_ascend_root()) and ok
+	GameManager.qi = 300.0
+	ok = checar("pode root ascension", GameManager.can_ascend_root()) and ok
+	var before := GameManager.root_ascension_level
+	ok = checar("root ascension ok", GameManager.ascend_root()) and ok
+	ok = checar("root ascension incrementa", GameManager.root_ascension_level == before + 1) and ok
 	_limpar_estado()
 	return ok
