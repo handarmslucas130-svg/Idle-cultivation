@@ -1,8 +1,8 @@
 # Idle Cultivation
 
 Jogo idle de cultivação. Você clica para juntar Qi, compra upgrades e sobe de reino até o
-prestígio. A tela principal é um menu radial em retrato 1080x1920. Persistência é local, em JSON,
-sem servidor.
+prestígio. São 14 reinos, de Condensação de Qi a Ancestral do Dao, cada um com sub-reinos. A tela
+principal é um menu radial em retrato 1080x1920. Persistência é local, em JSON, sem servidor.
 
 ## Como abrir
 
@@ -51,7 +51,7 @@ godot --headless --path . --script res://tools/layout_audit.gd
 
 | Comando | O que verifica | Saída boa |
 |---|---|---|
-| `scenes/tests.tscn` | 44 checagens: regras, save, offline, torneio, ruínas, HUD, rebind, slot, prestígio, biblioteca, mentor | `TESTS ok — 44 passou, 0 falhou` |
+| `scenes/tests.tscn` | 53 checagens: regras, save, offline, torneio, ruínas, HUD, rebind, slot, prestígio, biblioteca, mentor | `TESTS ok — 53 passou, 0 falhou` |
 | `tools/save_roundtrip_test.gd` | ida e volta do save, `.bak` e recuperação | `SAVE_ROUNDTRIP ok` |
 | `tools/layout_audit.gd` | enquadramento das telas em 1080x1920, 1920x1080 e 720x1280 | `TOTAL_FALHAS=0` |
 

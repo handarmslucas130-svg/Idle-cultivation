@@ -97,6 +97,24 @@ Estado: `vigente`, `substituída por D-0NN`, `proposta`, `recusada`.
   SQL ou conta de usuário sem pedido.
 - **Motivo:** o design doc define single-player como escopo.
 
+## D-018 — Catorze reinos, com sub-reino por nível
+
+- **Data:** 2026-12-13
+- **Estado:** vigente
+- **Decisão:** `REALMS` tem 14 entradas. Condensação de Qi tem 13 níveis sem nome de etapa.
+  Dois reinos têm 1 nível sem etapa: Transcendência da Tribulação e Ancestral do Dao. Imortal
+  Verdadeiro tem 4 níveis, com auge no último. Os outros nove têm 3 níveis.
+- **Como se lê a etapa:** `GameManager.realm_stage_name()` devolve o nome do nível atual
+  (Initial, Intermediate, Final, Peak) ou vazio. O HUD mostra reino e etapa; `realm_path`
+  mostra a lista de etapas de cada reino.
+- **Custo:** segue a escala de antes, 100 Qi vezes 10 a cada reino, até 10^15 no Ancestral do
+  Dao. O multiplicador do salto sobe de 2 ate 500.
+- **Compatibilidade:** o save guarda `realm_index` e `level`. Um save antigo abre, mas o índice
+  6 agora é Grande Ascensão, não Ascensão Imortal. Não há migração; o jogador continua no
+  reino de mesmo índice.
+- **Prova:** 9 checagens em `scripts/tests.gd` e `TOTAL_FALHAS=0` em `realm_path` nos três
+  tamanhos.
+
 ## D-017 — Prestígio zera tudo que o Qi comprou
 
 - **Data:** 2026-12-13
