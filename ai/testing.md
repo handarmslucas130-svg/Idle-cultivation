@@ -44,6 +44,9 @@ porque rolar é o comportamento correto. Sai com 1 quando acha falha.
 
 Estado em 2026-12-13: 11 telas, 348 controles, 0 falhas, fonte 60 px.
 
+O auditor precisa das imagens importadas. Num clone sem `.godot` ele acusa 6 falhas falsas e
+sai com 1. Sempre rode `godot --headless --path . --import` antes. O job `test` do CI faz isso.
+
 ## Vídeo (gravação do jogo)
 
 Serve para achar falha que só aparece na tela: tela preta e imagem travada.
