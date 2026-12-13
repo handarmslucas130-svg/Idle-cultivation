@@ -140,6 +140,7 @@ func _ready() -> void:
 	ok = _teste_slots() and ok
 	ok = _teste_prestigio() and ok
 	ok = _teste_conquista() and ok
+	ok = _teste_ganho_passivo() and ok
 	ok = await _teste_mentor() and ok
 
 	# cleanup
@@ -234,6 +235,35 @@ func _teste_conquista() -> bool:
 	var antes := GameManager.achievement_multiplier
 	GameManager.add_qi(1.0)
 	ok = checar("conquista nao soma duas vezes", is_equal_approx(GameManager.achievement_multiplier, antes)) and ok
+	return ok
+
+func _teste_ganho_passivo() -> bool:
+	var ok := true
+	GameManager.disciples = 3
+	GameManager.passive_rate = 2.0
+	GameManager.auto_click_rate = 1.0
+	GameManager.technique_passive_bonus = 0.5
+	GameManager.prestige_multiplier = 1.5
+	GameManager.sect_multiplier = 1.2
+	GameManager.achievement_multiplier = 1.1
+	GameManager.beast_bonus = 1.3
+	GameManager.guild_bonus = 1.4
+	GameManager.memory_multiplier = 1.25
+
+	var base := 2.0 * 3.0 + 1.0 + 0.5
+	var fatores := 1.5 * 1.2 * 1.1 * 1.3 * 1.4 * 1.25
+	var taxa := GameManager.passive_per_second()
+	ok = checar("taxa passiva soma tecnica, fera, guilda e memoria", is_equal_approx(taxa, base * fatores)) and ok
+
+	# Mesma condicao: 1 hora de ausencia, lida pelo mesmo save.
+	var hora := 3600.0
+	var data := GameManager.capture_state()
+	data["qi"] = 0.0
+	data["last_save_time"] = Time.get_unix_time_from_system() - hora
+	SaveManager.save_atomic(SaveManager.SAVE_PATH, data)
+	SaveManager._ready()
+	ok = checar("offline de 1 h rende a taxa vezes o tempo", absf(GameManager.qi - taxa * hora) < 1.0) and ok
+	ok = checar("offline guarda o ganho mostrado", absf(GameManager.last_offline_gain - taxa * hora) < 1.0) and ok
 	return ok
 
 func _teste_mentor() -> bool:

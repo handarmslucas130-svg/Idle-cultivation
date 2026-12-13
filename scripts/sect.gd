@@ -42,8 +42,7 @@ func _refresh() -> void:
 		guild_label.text = "Guild Lv." + str(GameManager.guild_level) + " (x" + str(snapped(GameManager.guild_bonus, 0.01)) + ")"
 	else:
 		guild_label.text = "Guild: None"
-	var rate := (GameManager.passive_rate * GameManager.disciples + GameManager.auto_click_rate) * GameManager.prestige_multiplier * GameManager.sect_multiplier
-	passive_label.text = "Passive gain: " + str(snapped(rate, 0.01)) + " Qi/s"
+	passive_label.text = "Passive gain: " + str(snapped(GameManager.passive_per_second(), 0.01)) + " Qi/s"
 	var cost := 50.0 * pow(1.4, GameManager.disciples)
 	cost_label.text = "Hire cost: " + str(snapped(cost, 0.01))
 	hire_button.disabled = GameManager.qi < cost

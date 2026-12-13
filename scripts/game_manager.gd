@@ -187,13 +187,18 @@ func load_image_texture(path: String) -> Texture2D:
 		return tex
 	return null
 
+func passive_per_second() -> float:
+	return (passive_rate * disciples + auto_click_rate + technique_passive_bonus) \
+		* prestige_multiplier * sect_multiplier * achievement_multiplier \
+		* beast_bonus * guild_bonus * memory_multiplier
+
 func _process(delta: float) -> void:
 	tournament_cooldown = max(0.0, tournament_cooldown - delta)
 	_passive_timer += delta
 	var ticks := int(_passive_timer)
 	if ticks > 0:
 		_passive_timer -= ticks
-		add_qi(((passive_rate * disciples + auto_click_rate + technique_passive_bonus) * prestige_multiplier * sect_multiplier * achievement_multiplier * beast_bonus * guild_bonus * memory_multiplier) * ticks)
+		add_qi(passive_per_second() * ticks)
 
 	if OS.has_feature("headless") or not auto_mode_enabled:
 		return

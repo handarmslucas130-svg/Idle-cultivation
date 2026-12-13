@@ -23,8 +23,7 @@ func _ready() -> void:
 				var cap := GameManager.max_offline_hours * 3600.0
 				if elapsed > cap:
 					elapsed = cap
-				var rate := (GameManager.passive_rate * GameManager.disciples + GameManager.auto_click_rate) * GameManager.prestige_multiplier * GameManager.sect_multiplier * GameManager.achievement_multiplier
-				var gain := rate * elapsed
+				var gain := GameManager.passive_per_second() * elapsed
 				GameManager.last_offline_gain = gain
 				GameManager.add_qi(gain)
 
