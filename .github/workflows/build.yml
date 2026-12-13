@@ -36,6 +36,10 @@ jobs:
         run: godot --headless --path . res://scenes/tests.tscn
       - name: Save round-trip test
         run: godot --headless --path . --script res://tools/save_roundtrip_test.gd
+      - name: Offline gain test
+        run: godot --headless --path . res://scenes/offline_test.tscn
+      - name: Binding audit
+        run: godot --headless --path . --script res://tools/audit_bindings.gd
       - name: Layout audit
         run: godot --headless --path . --script res://tools/layout_audit.gd
 
