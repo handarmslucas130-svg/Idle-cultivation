@@ -1,0 +1,83 @@
+# Agente 06 — Testes e qualidade
+
+## Missão
+Provar que a mudança funciona, ou dizer que não provou.
+
+## Ferramentas que já existem
+- `scenes/tests.tscn` + `scripts/tests.gd` — teste de fumaça: upgrade, discípulo, cap offline.
+- `tools/save_roundtrip_test.gd` — ida e volta do save.
+- `tools/audit_bindings.gd` — ação de InputMap sem uso.
+- `tools/frame_stats.gd` — tempo de quadro.
+- `tools/scan_video.py` — tela preta e travamento num vídeo de gravação.
+- `tools/layout_audit.gd` — enquadramento das telas em 1080x1920, sem GPU.
+- `tools/offline_test.gd`, `scripts/offline_test.gd`, `scripts/settings_test.gd`,
+  `scripts/focus_check.gd`, `scripts/audit_runner.gd`.
+
+## Cobertura medida em 2026-12-13 (Godot 4.7.2, headless)
+
+`scenes/tests.tscn` cobre: upgrade, discípulo, cap offline, timestamp futuro, ausência de
+`last_save_time`, técnica, captura de fera, torneio e recarga, loja, pílula (craft e uso),
+biblioteca (aprender e recusar repetido), dungeon e captura de monstro.
+
+`tools/save_roundtrip_test.gd` cobre: escrita atômica, `.bak` e queda para o `.bak` com JSON
+quebrado.
+
+## Lacunas reais
+- Sem teste para rebind com conflito, troca de slot, prestígio, conquista e mentor.
+- O CI roda os dois testes desde 2026-12-13, mas a execução nunca foi vista. Ver B-006.
+- O CI não roda em `pull_request`: só em `push` para `main`.
+- `save_roundtrip_test.gd` deixa 3 objetos e 1 recurso vazando no fim. `saver.free()` falta.
+
+## Telas (enquadramento)
+
+O headless não desenha: o renderizador é falso e captura de tela volta nula. Mas o Godot calcula
+o layout sem GPU, então dá para medir onde cada controle cai.
+
+```
+godot --headless --path . --script res://tools/layout_audit.gd
+```
+
+Instancia as 11 telas em 1080x1920 e acusa: controle fora da tela, controle com tamanho zero,
+controle maior que o pai, texto maior que o próprio retângulo, alvo de toque menor que 88 px e
+fonte menor que 28 px. Conteúdo dentro de `ScrollContainer` é ignorado nos dois primeiros testes,
+porque rolar é o comportamento correto. Sai com 1 quando acha falha.
+
+Estado em 2026-12-13: 11 telas, 348 controles, 0 falhas, fonte 60 px.
+
+## Vídeo (gravação do jogo)
+
+Serve para achar falha que só aparece na tela: tela preta e imagem travada.
+
+```
+pyvideo tools/scan_video.py gravacao.mp4
+pyvideo tools/scan_video.py gravacao.mp4 --out /tmp/quadros --json
+pyvideo tools/scan_video.py gravacao.mp4 --fail-on-found
+```
+
+- `pyvideo` chama o Python de `~/.local/venvs/video`, que tem `cv2` e `numpy`.
+- Saída: fps, quadros lidos, segundos com tela preta e trechos travados.
+- `--out` grava um PNG por segundo preto. Olhe 10 imagens em vez de 10 minutos.
+- `--fail-on-found` termina com 1 quando acha falha. Serve para script.
+- Ajuste fino: `--black-max` (padrão 8), `--freeze-eps` (padrão 2), `--freeze-min`
+  (padrão 10 quadros).
+- Cuidado: vídeo de celular tem compressão, muda de brilho e treme. Isso gera falso positivo.
+  Prenda o celular, desligue o modo automático de brilho e compare com um trecho são.
+
+Instalar numa VM nova:
+
+```
+python3 -m venv ~/.local/venvs/video
+~/.local/venvs/video/bin/pip install opencv-python-headless
+printf '#!/bin/sh\nexec "$HOME/.local/venvs/video/bin/python" "$@"\n' > ~/.local/bin/pyvideo
+chmod +x ~/.local/bin/pyvideo
+```
+
+O `ffmpeg` estático fica em `~/.local/bin/ffmpeg` (vem de `imageio-ffmpeg`).
+Não crie `~/.local/bin/pyvideo` como link simbólico: quebra o `venv`.
+
+## Regras
+- Um teste que não falha quando o código quebra não é teste.
+- Teste headless: `godot --headless --path . res://scenes/tests.tscn` (ou `--script` para `tools/`).
+- Saída do teste tem que ter código de saída diferente de zero quando falha. Os dois testes
+  já fazem isso (`quit(0 if ok else 1)`). Falta o CI usar o código.
+- Não aprovar tarefa sem checagem executada. Se não rodou, escrever "não verificado".

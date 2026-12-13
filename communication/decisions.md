@@ -1,0 +1,120 @@
+# Decisões
+
+Uma linha de cabeçalho por decisão. Mudou de ideia? Não apague: escreva uma decisão nova que
+substitui a antiga.
+
+## Formato
+
+`D-0NN — título — data — estado`
+
+Estado: `vigente`, `substituída por D-0NN`, `proposta`, `recusada`.
+
+---
+
+## D-001 — O repositório é a memória da equipe
+
+- **Data:** 2026-12-13
+- **Estado:** vigente
+- **Decisão:** tarefa, decisão, bloqueio e roteiro vivem em `communication/` e `planning/`.
+  Nenhum agente depende só do histórico de conversa.
+- **Motivo:** a conversa se perde. O repositório fica.
+
+## D-002 — Nove papéis, um agente
+
+- **Data:** 2026-12-13
+- **Estado:** vigente
+- **Decisão:** os agentes 00 a 09 são papéis descritos em `ai/*.md`, não nove modelos separados.
+  O mesmo agente veste um papel por tarefa.
+- **Motivo:** não há nove IAs disponíveis com acesso ao repositório. Fingir que há criaria tarefa
+  sem dono e revisão falsa.
+- **Consequência:** não existe revisão cruzada real entre modelos. A revisão é do papel contra
+  a regra escrita e contra o teste.
+
+## D-003 — Modelo de branch
+
+- **Data:** 2026-12-13
+- **Estado:** proposta
+- **Decisão:** `main` estável, `develop` integração, `feature/T-0NN-slug` por tarefa,
+  `hotfix/T-0NN-slug` para urgência. Push em `main` só com pedido do humano.
+- **Pendência:** `develop` ainda não existe. Ver T-014.
+- **Observação:** hoje só existem `main` e a branch de trabalho.
+
+## D-004 — Ordem de prioridade
+
+- **Data:** 2026-12-13
+- **Estado:** vigente
+- **Decisão:** 1) save e dado do jogador, 2) teste que prova, 3) correção de defeito visível,
+  4) recurso novo, 5) estética. Recurso novo não passa na frente de save quebrado.
+- **Motivo:** jogo idle perde valor se o progresso se perde.
+
+## D-005 — Teste antes do export no CI
+
+- **Data:** 2026-12-13
+- **Estado:** proposta
+- **Decisão:** o job `export` depende de um job `test`. Teste falhou, não exporta.
+- **Pendência:** depende de T-003. Hoje o teste não devolve código de saída.
+
+## D-006 — Nada de chave no repositório
+
+- **Data:** 2026-12-13
+- **Estado:** vigente
+- **Decisão:** chave de API e keystore vivem em Secret. Nunca em arquivo, commit, log ou mensagem.
+- **Consequência:** build de release assinado é bloqueio do humano. Ver B-003.
+
+## D-007 — Mudança de save exige versão e migração
+
+- **Data:** 2026-12-13
+- **Estado:** vigente
+- **Decisão:** campo novo no save aumenta `SAVE_VERSION` e ganha bloco de migração. Save de versão
+  futura não pode destruir o save atual.
+- **Motivo:** `save_manager.gd` já recusa versão futura devolvendo vazio. Manter esse contrato.
+
+## D-008 — Ganho passivo em uma função só
+
+- **Data:** 2026-12-13
+- **Estado:** proposta
+- **Decisão:** cálculo online e offline usam a mesma função de taxa. Hoje divergem. Ver T-006.
+- **Pendência:** mudar fórmula muda economia. Registrar número antes e depois na mesma decisão.
+
+## D-009 — Não apagar arte sem autorização
+
+- **Data:** 2026-12-13
+- **Estado:** vigente
+- **Decisão:** `imagens/` não é removida até o humano decidir. Ver B-005 e T-012.
+- **Motivo:** apagar arquivo é ação difícil de desfazer sem o histórico do Git.
+
+## D-010 — Sem banco de dados
+
+- **Data:** 2026-12-13
+- **Estado:** vigente
+- **Decisão:** persistência é JSON local em `user://`. Jogo single-player. Não propor servidor,
+  SQL ou conta de usuário sem pedido.
+- **Motivo:** o design doc define single-player como escopo.
+
+## D-013 — Fonte global vem de tema, não de chave inválida
+
+- **Data:** 2026-12-13
+- **Estado:** vigente
+- **Fato:** `project.godot` tinha `[gui] theme/default_font_size=60`. O Godot 4 ignora essa chave.
+  Prova: `ThemeDB.fallback_font_size` valia 16 e um `Label` media 23 px de altura.
+- **Decisão:** criar `assets/theme.tres` com `default_font_size = 60` e apontar
+  `gui/theme/custom` para ele. Remover as três chaves mortas de `[gui]`.
+- **Consequência:** todo texto passou a 60 px. Três telas estouraram e foram reorganizadas com
+  `ScrollContainer` e rótulo que encolhe. Ver T-015.
+
+## D-012 — Delegação só para alvo que existe
+
+- **Data:** 2026-12-13
+- **Estado:** vigente
+- **Decisão:** tarefa vai para este chat, para o OpenRouter como apoio de texto, ou para o humano.
+  Outro chat recebe briefing escrito, nunca comando. OmniRoute não existe nesta VM, então não é alvo.
+- **Motivo:** chat é isolado por diretório e branch. Fingir controle sobre outro chat cria tarefa sem dono.
+- **Consequência:** o plano de delegação está em `planning/delegation.md`.
+
+## D-011 — Documento cita caminho real
+
+- **Data:** 2026-12-13
+- **Estado:** vigente
+- **Decisão:** todo documento aponta caminho de arquivo que existe. Recurso planejado aparece
+  marcado como planejado.
+- **Motivo:** documento que mente custa mais que documento ausente.
