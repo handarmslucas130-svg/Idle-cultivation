@@ -86,6 +86,10 @@ var soul_resonance_level: int = 0
 var dao_insight_level: int = 0
 var sect_contribution_level: int = 0
 var beast_fusion_level: int = 0
+var alchemy_furnace_level: int = 0
+var root_evolution_level: int = 0
+var soul_contract_level: int = 0
+var sect_treasury_level: int = 0
 var onboarding_step: int = 0
 var onboarding_done: bool = false
 var qi_history: Array = []
@@ -790,6 +794,59 @@ func fuse_beast() -> bool:
 		return false
 	qi -= 260.0
 	beast_fusion_level += 1
+	_check_achievements()
+	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
+
+func can_upgrade_furnace() -> bool:
+	return qi >= 170.0
+
+func upgrade_furnace() -> bool:
+	if not can_upgrade_furnace():
+		return false
+	qi -= 170.0
+	alchemy_furnace_level += 1
+	_check_achievements()
+	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
+
+func can_evolve_root() -> bool:
+	return qi >= 190.0
+
+func evolve_root() -> bool:
+	if not can_evolve_root():
+		return false
+	qi -= 190.0
+	root_evolution_level += 1
+	_check_achievements()
+	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
+
+func can_sign_soul_contract() -> bool:
+	return qi >= 230.0
+
+func sign_soul_contract() -> bool:
+	if not can_sign_soul_contract():
+		return false
+	qi -= 230.0
+	soul_contract_level += 1
+	_check_achievements()
+	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
+
+func can_donate_treasury() -> bool:
+	return qi >= 250.0
+
+func donate_treasury() -> bool:
+	if not can_donate_treasury():
+		return false
+	qi -= 250.0
+	sect_treasury_level += 1
+	add_spiritual_stones(5)
 	_check_achievements()
 	qi_changed.emit(qi)
 	mastery_changed.emit()

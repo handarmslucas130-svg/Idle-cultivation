@@ -47,9 +47,13 @@ func passive_per_second() -> float:
 	var dao_insight_mult := 1.0 + 0.04 * float(gm.dao_insight_level)
 	var sect_contribution_mult := 1.0 + 0.03 * float(gm.sect_contribution_level)
 	var beast_fusion_mult := 1.0 + 0.04 * float(gm.beast_fusion_level)
+	var furnace_mult := 1.0 + 0.04 * float(gm.alchemy_furnace_level)
+	var root_evo_mult := 1.0 + 0.03 * float(gm.root_evolution_level)
+	var soul_contract_mult := 1.0 + 0.05 * float(gm.soul_contract_level)
+	var treasury_mult := 1.0 + 0.03 * float(gm.sect_treasury_level)
 	return (gm.passive_rate * gm.disciples + gm.auto_click_rate + gm.technique_passive_bonus + gm.achievement_bonus) \
 		* gm.prestige_multiplier * gm.sect_multiplier * gm.achievement_multiplier \
-		* gm.beast_bonus * (1.0 + 0.05 * floor(float(gm.beast_training) / 10.0)) * gm.guild_bonus * gm.memory_multiplier * gm.event_multiplier * zone_mult * realm_mastery * (1.0 + 0.05 * float(gm.prestige_count)) * gm.reincarnation_multiplier * meditation_mult * gm.tribulation_multiplier * karma_mult * comprehension_mult * vein_mult * gm.destiny_multiplier * meridian_mult * talisman_mult * formation_mult * aura_passive_mult * body_mult * war_mult * beast_evo_mult * soul_resonance_mult * dao_insight_mult * sect_contribution_mult * beast_fusion_mult
+		* gm.beast_bonus * (1.0 + 0.05 * floor(float(gm.beast_training) / 10.0)) * gm.guild_bonus * gm.memory_multiplier * gm.event_multiplier * zone_mult * realm_mastery * (1.0 + 0.05 * float(gm.prestige_count)) * gm.reincarnation_multiplier * meditation_mult * gm.tribulation_multiplier * karma_mult * comprehension_mult * vein_mult * gm.destiny_multiplier * meridian_mult * talisman_mult * formation_mult * aura_passive_mult * body_mult * war_mult * beast_evo_mult * soul_resonance_mult * dao_insight_mult * sect_contribution_mult * beast_fusion_mult * furnace_mult * root_evo_mult * soul_contract_mult * treasury_mult
 
 func add_qi(amount: float) -> void:
 	gm.qi += amount
@@ -89,7 +93,11 @@ func cultivate_click() -> void:
 	var dao_insight_click_mult := 1.0 + 0.02 * float(gm.dao_insight_level)
 	var sect_contribution_click_mult := 1.0 + 0.02 * float(gm.sect_contribution_level)
 	var beast_fusion_click_mult := 1.0 + 0.03 * float(gm.beast_fusion_level)
-	var base: float = gm.click_power * gm.prestige_multiplier * gm.sect_multiplier * gm.achievement_multiplier * (1.0 + gm.technique_click_bonus) * gm.beast_bonus * gm.guild_bonus * gm.memory_multiplier * combo_mult * gm.event_multiplier * zone_click_mult * (1.0 + 0.05 * float(gm.breakthrough_mastery)) * (1.0 + 0.05 * float(gm.prestige_count)) * gm.reincarnation_multiplier * meditation_mult * gm.tribulation_multiplier * karma_mult * comprehension_mult * vein_mult * gm.destiny_multiplier * meridian_mult * talisman_mult * aura_click_mult * body_click_mult * war_click_mult * beast_evo_click_mult * soul_resonance_click_mult * dao_insight_click_mult * sect_contribution_click_mult * beast_fusion_click_mult
+	var furnace_click_mult := 1.0 + 0.02 * float(gm.alchemy_furnace_level)
+	var root_evo_click_mult := 1.0 + 0.02 * float(gm.root_evolution_level)
+	var soul_contract_click_mult := 1.0 + 0.03 * float(gm.soul_contract_level)
+	var treasury_click_mult := 1.0 + 0.02 * float(gm.sect_treasury_level)
+	var base: float = gm.click_power * gm.prestige_multiplier * gm.sect_multiplier * gm.achievement_multiplier * (1.0 + gm.technique_click_bonus) * gm.beast_bonus * gm.guild_bonus * gm.memory_multiplier * combo_mult * gm.event_multiplier * zone_click_mult * (1.0 + 0.05 * float(gm.breakthrough_mastery)) * (1.0 + 0.05 * float(gm.prestige_count)) * gm.reincarnation_multiplier * meditation_mult * gm.tribulation_multiplier * karma_mult * comprehension_mult * vein_mult * gm.destiny_multiplier * meridian_mult * talisman_mult * aura_click_mult * body_click_mult * war_click_mult * beast_evo_click_mult * soul_resonance_click_mult * dao_insight_click_mult * sect_contribution_click_mult * beast_fusion_click_mult * furnace_click_mult * root_evo_click_mult * soul_contract_click_mult * treasury_click_mult
 	if randf() < gm.critical_chance:
 		base *= gm.critical_multiplier
 		gm.critical_hits += 1

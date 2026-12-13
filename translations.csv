@@ -209,3 +209,15 @@ BTN_SECT_CONTRIBUTION,Contribute Sect,Contribuir para Seita
 SCREEN_BEAST_FUSION,Beast Fusion,Fusão de Feras
 LABEL_BEAST_FUSION,Beast Fusion Level: %d (mult x%.2f),Nível de Fusão de Feras: %d (mult x%.2f)
 BTN_BEAST_FUSION,Fuse Beast,Fundir Fera
+SCREEN_ALCHEMY_FURNACE,Alchemy Furnace,Fornalha de Alquimia
+LABEL_ALCHEMY_FURNACE,Alchemy Furnace Level: %d (mult x%.2f),Nível da Fornalha de Alquimia: %d (mult x%.2f)
+BTN_ALCHEMY_FURNACE,Upgrade Furnace,Melhorar Fornalha
+SCREEN_ROOT_EVOLUTION,Root Evolution,Evolução da Raiz
+LABEL_ROOT_EVOLUTION,Root Evolution Level: %d (mult x%.2f),Nível de Evolução da Raiz: %d (mult x%.2f)
+BTN_ROOT_EVOLUTION,Evolve Root,Evoluir Raiz
+SCREEN_SOUL_CONTRACT,Soul Contract,Contrato da Alma
+LABEL_SOUL_CONTRACT,Soul Contract Level: %d (mult x%.2f),Nível de Contrato da Alma: %d (mult x%.2f)
+BTN_SOUL_CONTRACT,Sign Soul Contract,Assinar Contrato da Alma
+SCREEN_SECT_TREASURY,Sect Treasury,Tesouro da Seita
+LABEL_SECT_TREASURY,Sect Treasury Level: %d (mult x%.2f),Nível do Tesouro da Seita: %d (mult x%.2f)
+BTN_SECT_TREASURY,Donate Treasury,Doar ao Tesouro

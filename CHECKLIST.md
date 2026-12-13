@@ -100,6 +100,11 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] C54: Contribuição de Seita (gasto de Qi para multiplicador)
 - [x] C55: Fusão de Feras (gasto de Qi para multiplicador)
 - [x] C56: Cenas jogáveis (soul_resonance, dao_insight, sect_contribution, beast_fusion) + entradas no menu radial
+- [x] C57: Fornalha de Alquimia (gasto de Qi para multiplicador)
+- [x] C58: Evolução da Raiz (gasto de Qi para multiplicador)
+- [x] C59: Contrato da Alma (gasto de Qi para multiplicador)
+- [x] C60: Tesouro da Seita (gasto de Qi e recompensa de pedras)
+- [x] C61: Cenas jogáveis (alchemy_furnace, root_evolution, soul_contract, sect_treasury) + entradas no menu radial
 
 ## Imagens (gerar + auditar)
 - [x] D1: Gerar ícones para mecânicas novas
@@ -120,6 +125,7 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] E9: Suíte completa re-executada (278 passou, 0 falhou) após novas mecânicas
 - [x] E10: Suíte completa re-executada (296 passou, 0 falhou) após novas mecânicas
 - [x] E11: Suíte completa re-executada (313 passou, 0 falhou) após novas mecânicas
+- [x] E12: Suíte completa re-executada (330 passou, 0 falhou) após novas mecânicas
 
 ## Documentação
 - [x] F1: Atualizar docs/menu_options.md

@@ -126,6 +126,10 @@ const ICON_PATHS := {
 	"dao_insight": "res://assets/images/icon_dao_insight.png",
 	"sect_contribution": "res://assets/images/icon_sect_contribution.png",
 	"beast_fusion": "res://assets/images/icon_beast_fusion.png",
+	"alchemy_furnace": "res://assets/images/icon_alchemy_furnace.png",
+	"root_evolution": "res://assets/images/icon_root_evolution.png",
+	"soul_contract": "res://assets/images/icon_soul_contract.png",
+	"sect_treasury": "res://assets/images/icon_sect_treasury.png",
 }
 
 const PRESTIGE_TIERS := {

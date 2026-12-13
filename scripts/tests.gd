@@ -89,6 +89,10 @@ func _limpar_estado() -> void:
 	GameManager.dao_insight_level = 0
 	GameManager.sect_contribution_level = 0
 	GameManager.beast_fusion_level = 0
+	GameManager.alchemy_furnace_level = 0
+	GameManager.root_evolution_level = 0
+	GameManager.soul_contract_level = 0
+	GameManager.sect_treasury_level = 0
 	GameManager.onboarding_step = 0
 	GameManager.onboarding_done = false
 	GameManager._event_cooldown = 100000.0
@@ -265,6 +269,10 @@ func _ready() -> void:
 	ok = _teste_dao_insight() and ok
 	ok = _teste_sect_contribution() and ok
 	ok = _teste_beast_fusion() and ok
+	ok = _teste_alchemy_furnace() and ok
+	ok = _teste_root_evolution() and ok
+	ok = _teste_soul_contract() and ok
+	ok = _teste_sect_treasury() and ok
 	ok = _teste_regressao_economia() and ok
 	ok = _teste_recompensa_diaria() and ok
 	ok = _teste_acerto_critico() and ok
@@ -1642,5 +1650,56 @@ func _teste_beast_fusion() -> bool:
 	var before := GameManager.beast_fusion_level
 	ok = checar("beast fusion ok", GameManager.fuse_beast()) and ok
 	ok = checar("beast fusion incrementa", GameManager.beast_fusion_level == before + 1) and ok
+	_limpar_estado()
+	return ok
+
+
+func _teste_alchemy_furnace() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao furnace sem qi", not GameManager.can_upgrade_furnace()) and ok
+	GameManager.qi = 200.0
+	ok = checar("pode furnace", GameManager.can_upgrade_furnace()) and ok
+	var before := GameManager.alchemy_furnace_level
+	ok = checar("furnace ok", GameManager.upgrade_furnace()) and ok
+	ok = checar("furnace incrementa", GameManager.alchemy_furnace_level == before + 1) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_root_evolution() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao root evolution sem qi", not GameManager.can_evolve_root()) and ok
+	GameManager.qi = 200.0
+	ok = checar("pode root evolution", GameManager.can_evolve_root()) and ok
+	var before := GameManager.root_evolution_level
+	ok = checar("root evolution ok", GameManager.evolve_root()) and ok
+	ok = checar("root evolution incrementa", GameManager.root_evolution_level == before + 1) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_soul_contract() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao soul contract sem qi", not GameManager.can_sign_soul_contract()) and ok
+	GameManager.qi = 300.0
+	ok = checar("pode soul contract", GameManager.can_sign_soul_contract()) and ok
+	var before := GameManager.soul_contract_level
+	ok = checar("soul contract ok", GameManager.sign_soul_contract()) and ok
+	ok = checar("soul contract incrementa", GameManager.soul_contract_level == before + 1) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_sect_treasury() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao sect treasury sem qi", not GameManager.can_donate_treasury()) and ok
+	GameManager.qi = 300.0
+	ok = checar("pode sect treasury", GameManager.can_donate_treasury()) and ok
+	var before := GameManager.sect_treasury_level
+	var stones_before := GameManager.spiritual_stones
+	ok = checar("sect treasury ok", GameManager.donate_treasury()) and ok
+	ok = checar("sect treasury incrementa", GameManager.sect_treasury_level == before + 1) and ok
+	ok = checar("sect treasury concede pedras", GameManager.spiritual_stones == stones_before + 5) and ok
 	_limpar_estado()
 	return ok

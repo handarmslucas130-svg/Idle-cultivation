@@ -95,6 +95,10 @@ func load_save(path: String) -> Dictionary:
 				data["dao_insight_level"] = int(data.get("dao_insight_level", 0))
 				data["sect_contribution_level"] = int(data.get("sect_contribution_level", 0))
 				data["beast_fusion_level"] = int(data.get("beast_fusion_level", 0))
+				data["alchemy_furnace_level"] = int(data.get("alchemy_furnace_level", 0))
+				data["root_evolution_level"] = int(data.get("root_evolution_level", 0))
+				data["soul_contract_level"] = int(data.get("soul_contract_level", 0))
+				data["sect_treasury_level"] = int(data.get("sect_treasury_level", 0))
 				data["version"] = SAVE_VERSION
 				return data
 	return {}
