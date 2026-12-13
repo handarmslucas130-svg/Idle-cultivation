@@ -248,6 +248,15 @@ func _teste_reinos() -> bool:
 	ok = checar("tribulacao e ancestral do dao sem sub-reino", int(GameManager.REALMS[8]["max_level"]) == 1 and GameManager.REALMS[8]["stages"].is_empty() and int(GameManager.REALMS[13]["max_level"]) == 1 and GameManager.REALMS[13]["stages"].is_empty()) and ok
 	ok = checar("ultimo reino e ancestral do dao", GameManager.REALMS[13]["name"] == "Dao Ancestor") and ok
 
+	var velho := GameManager.capture_state()
+	velho["realm_index"] = 6
+	velho["level"] = 10
+	GameManager.apply_state(velho)
+	ok = checar("save antigo com nivel alto e limitado ao reino", GameManager.level == 3 and GameManager.realm_index == 6) and ok
+	velho["realm_index"] = 99
+	GameManager.apply_state(velho)
+	ok = checar("reino fora da tabela cai no ultimo", GameManager.realm_index == 13) and ok
+
 	var antes_indice := GameManager.realm_index
 	var antes_nivel := GameManager.level
 	GameManager.realm_index = 1
