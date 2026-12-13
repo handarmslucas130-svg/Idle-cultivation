@@ -58,14 +58,14 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] F1: Atualizar docs/menu_options.md
 - [x] F2: Atualizar docs/coordinator_checklist.md
 - [x] F3: Atualizar docs/done_script.md
-- [ ] F4: Atualizar docs/remaining_script.md
-- [ ] F5: Atualizar docs/api-documentation.md
+- [x] F4: Atualizar docs/remaining_script.md
+- [x] F5: Atualizar docs/api-documentation.md
 
 ## Fase G — Commit e push
 
-- [ ] G1: Commit com escopo separado
-- [ ] G2: Push via cloud_git
-- [ ] G3: Verificar push
+- [x] G1: Commit com escopo separado
+- [x] G2: Push via cloud_git
+- [x] G3: Verificar push
 
 ## Ideias adicionais (revisar sempre)
 
