@@ -31,9 +31,10 @@ func load_image_texture(path: String) -> Texture2D:
 
 func passive_per_second() -> float:
 	var zone_mult := 1.5 if gm.current_zone == "spring" else 1.0
+	var realm_mastery := 1.0 + 0.05 * float(gm.max_realm_reached)
 	return (gm.passive_rate * gm.disciples + gm.auto_click_rate + gm.technique_passive_bonus + gm.achievement_bonus) \
 		* gm.prestige_multiplier * gm.sect_multiplier * gm.achievement_multiplier \
-		* gm.beast_bonus * gm.guild_bonus * gm.memory_multiplier * gm.event_multiplier * zone_mult
+		* gm.beast_bonus * gm.guild_bonus * gm.memory_multiplier * gm.event_multiplier * zone_mult * realm_mastery
 
 func add_qi(amount: float) -> void:
 	gm.qi += amount

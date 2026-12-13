@@ -56,6 +56,7 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] C16: Missões diárias (daily quests)
 - [x] C17: Sistema de equipamentos/artefatos (equipment)
 - [x] C18: Sistema de conquistas (achievements)
+- [x] C19: Maestria de reino (bônus passivo por reino máximo)
 
 ## Imagens (gerar + auditar)
 - [x] D1: Gerar ícones para mecânicas novas

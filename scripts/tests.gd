@@ -225,6 +225,7 @@ func _ready() -> void:
 	ok = _teste_equipment() and ok
 	ok = _teste_achievements() and ok
 	ok = _teste_acessibilidade() and ok
+	ok = _teste_realm_mastery() and ok
 
 	# cleanup
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH))
@@ -1083,6 +1084,25 @@ func _teste_acessibilidade() -> bool:
 	ok = checar("high_contrast persiste", GameManager.high_contrast == true) and ok
 	ok = checar("text_scale persiste", is_equal_approx(GameManager.text_scale, 1.3)) and ok
 	ok = checar("colorblind_mode persiste", GameManager.colorblind_mode == "deuteranopia") and ok
+	_limpar_estado()
+	return ok
+
+func _teste_realm_mastery() -> bool:
+	var ok := true
+	_limpar_estado()
+	GameManager.max_realm_reached = 2
+	GameManager.passive_rate = 1.0
+	GameManager.disciples = 1
+	GameManager.prestige_multiplier = 1.0
+	GameManager.sect_multiplier = 1.0
+	GameManager.achievement_multiplier = 1.0
+	GameManager.beast_bonus = 1.0
+	GameManager.guild_bonus = 1.0
+	GameManager.memory_multiplier = 1.0
+	GameManager.event_multiplier = 1.0
+	GameManager.current_zone = "none"
+	var expected := (1.0 * 1 + 0.0) * 1.1
+	ok = checar("realm mastery aumenta passivo", is_equal_approx(GameManager.passive_per_second(), expected)) and ok
 	_limpar_estado()
 	return ok
 
