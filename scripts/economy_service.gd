@@ -8,7 +8,10 @@ func _init(game_manager: Node) -> void:
 func upgrade_cost(upgrade_id: String) -> float:
 	var u = gm.UPGRADES[upgrade_id]
 	var lvl = gm.upgrades[upgrade_id]
-	return u["base_cost"] * pow(u["cost_scale"], lvl)
+	var base := float(u["base_cost"]) * pow(float(u["cost_scale"]), float(lvl))
+	# Prestige mastery: each prestige reduces upgrade cost by 1% (max 50%).
+	var discount := clampf(0.01 * float(gm.prestige_count), 0.0, 0.5)
+	return base * (1.0 - discount)
 
 func can_upgrade(upgrade_id: String) -> bool:
 	var u = gm.UPGRADES[upgrade_id]

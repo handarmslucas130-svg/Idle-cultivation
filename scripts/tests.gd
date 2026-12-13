@@ -213,6 +213,9 @@ func _ready() -> void:
 	ok = _teste_balanceamento() and ok
 	ok = _teste_save_versao_futura() and ok
 	ok = _teste_migracao_v2() and ok
+	ok = await _teste_mastery_screen() and ok
+	ok = _teste_migracao_edge() and ok
+	ok = _teste_desconto_prestigio() and ok
 	ok = _teste_recompensa_diaria() and ok
 	ok = _teste_acerto_critico() and ok
 	ok = _teste_combo() and ok
@@ -1167,6 +1170,57 @@ func _teste_migracao_v2() -> bool:
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH + ".bak"))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH + ".tmp"))
+	return ok
+
+func _teste_mastery_screen() -> bool:
+	var ok := true
+	var cena: PackedScene = load("res://scenes/mastery.tscn")
+	ok = checar("cena mastery carrega", cena != null) and ok
+	if cena == null:
+		return ok
+	var tela: Control = cena.instantiate()
+	add_child(tela)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var lista: VBoxContainer = tela.get_node_or_null("Scroll/VBox/List")
+	ok = checar("lista mastery existe", lista != null) and ok
+	if lista != null:
+		ok = checar("mastery mostra 3 linhas", lista.get_child_count() >= 3) and ok
+	tela.queue_free()
+	await get_tree().process_frame
+	return ok
+
+func _teste_migracao_edge() -> bool:
+	var ok := true
+	# v1 save migrates to v3
+	var v1_data := {"version": 1, "qi": 5.0}
+	SaveManager.save_atomic(SaveManager.SAVE_PATH, v1_data)
+	var loaded := SaveManager.load_save(SaveManager.SAVE_PATH)
+	ok = checar("edge v1 carrega", not loaded.is_empty()) and ok
+	ok = checar("edge v1 versao 3", int(loaded.get("version", 0)) == 3) and ok
+	ok = checar("edge v1 tem materials", loaded.has("materials")) and ok
+	ok = checar("edge v1 tem breakthrough_mastery", loaded.has("breakthrough_mastery")) and ok
+	# future version returns empty
+	var future_data := {"version": 999, "qi": 1.0}
+	SaveManager.save_atomic(SaveManager.SAVE_PATH, future_data)
+	var loaded2 := SaveManager.load_save(SaveManager.SAVE_PATH)
+	ok = checar("edge future vazio", loaded2.is_empty()) and ok
+	# cleanup
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH + ".bak"))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH + ".tmp"))
+	return ok
+
+func _teste_desconto_prestigio() -> bool:
+	var ok := true
+	_limpar_estado()
+	GameManager.upgrades = {"click_power": 0, "passive_rate": 0, "sect_bonus": 0, "auto_clicker": 0, "offline_cap": 0, "tech_fireball": 0, "tech_sword_art": 0}
+	var custo_sem := GameManager.upgrade_cost("click_power")
+	GameManager.prestige_count = 10
+	var custo_com := GameManager.upgrade_cost("click_power")
+	ok = checar("prestigio reduz custo", custo_com < custo_sem) and ok
+	ok = checar("desconto max 50%", custo_com >= custo_sem * 0.5 - 0.001) and ok
+	_limpar_estado()
 	return ok
 
 func _teste_save_versao_futura() -> bool:

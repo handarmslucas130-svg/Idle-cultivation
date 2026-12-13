@@ -61,6 +61,7 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] C21: Maestria de prestígio (bônus por prestígio realizado)
 - [x] C22: Persistência de maestria/prestígio em save (v3 + migração)
 - [x] C23: Tela de Maestrias (mastery.tscn)
+- [x] C24: Desconto de upgrade por prestígio (economia)
 
 ## Imagens (gerar + auditar)
 - [x] D1: Gerar ícones para mecânicas novas
