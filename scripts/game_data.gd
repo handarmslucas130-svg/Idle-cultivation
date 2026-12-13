@@ -113,3 +113,10 @@ const ACHIEVEMENTS := {
 	"first_upgrade": {"upgrades": 1},
 	"ach_breakthrough": {"realm": 1},
 }
+
+const SKILL_TREE := {
+	"sk_click": {"name": "Skill Click", "cost_qi": 100.0, "effect": "click", "value": 2.0},
+	"sk_passive": {"name": "Skill Passive", "cost_qi": 100.0, "effect": "passive", "value": 2.0},
+	"sk_crit": {"name": "Skill Crit", "cost_stones": 5, "effect": "crit", "value": 0.05},
+	"sk_combo": {"name": "Skill Combo", "cost_stones": 5, "effect": "combo", "value": 2},
+}

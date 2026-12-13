@@ -110,3 +110,10 @@ ZONE_FOREST,Beast Forest,Floresta das Feras
 ZONE_FOREST_DESC,Beast bonus x1.2.,Bônus de fera x1.2.
 BTN_SELECT,Select,Selecionar
 LABEL_SELECTED,Selected,Selecionado
+SCREEN_SKILL_TREE,Skill Tree,Árvore de Habilidades
+SKILL_SK_CLICK,Click Boost,Impulso de Clique
+SKILL_SK_PASSIVE,Passive Boost,Impulso Passivo
+SKILL_SK_CRIT,Crit Boost,Impulso Crítico
+SKILL_SK_COMBO,Combo Boost,Impulso de Combo
+BTN_UNLOCK,Unlock,Desbloquear
+LABEL_LEARNED,Learned,Aprendido

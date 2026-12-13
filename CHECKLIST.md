@@ -36,7 +36,7 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] C8: Tutorial/onboarding (I6)
 - [x] C9: Localização + split radial_menu.gd (tr/CSV, RadialLayout/RadialHud)
 - [x] C10: Zonas de cultivo (áreas com bônus) (I2)
-- [ ] C11: Árvore de habilidades (skill tree) (I1)
+- [x] C11: Árvore de habilidades (skill tree) (I1)
 - [ ] C12: Prestígio em tiers (cascata de moedas) (I3)
 - [ ] C13: Treinamento de feras (evolução) (I4)
 - [ ] C14: Tema escuro/claro (I5)

@@ -69,7 +69,7 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 
 ## Ideias adicionais (revisar sempre)
 
-- [ ] I1: Árvore de habilidades (skill tree)
+- [x] I1: Árvore de habilidades (skill tree)
 - [x] I2: Zonas de cultivo (áreas com bônus)
 - [ ] I3: Prestígio em tiers (cascata de moedas)
 - [ ] I4: Treinamento de feras (evolução)

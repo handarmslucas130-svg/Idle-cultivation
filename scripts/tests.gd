@@ -49,6 +49,7 @@ func _limpar_estado() -> void:
 	GameManager.event_multiplier = 1.0
 	GameManager.achievement_bonus = 0.0
 	GameManager.current_zone = "none"
+	GameManager.learned_skills = []
 	GameManager.total_clicks = 0
 	GameManager.total_qi_earned = 0.0
 	GameManager.max_realm_reached = 0
@@ -205,6 +206,7 @@ func _ready() -> void:
 	ok = _teste_pedras_espirituais() and ok
 	ok = _teste_eventos_aleatorios() and ok
 	ok = _teste_zonas() and ok
+	ok = _teste_skill_tree() and ok
 
 	# cleanup
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH))
@@ -758,6 +760,28 @@ func _teste_zonas() -> bool:
 	GameManager.current_zone = "spring"
 	var pps := GameManager.passive_per_second()
 	ok = checar("zona spring aumenta passivo", is_equal_approx(pps, (2.0 * 1.0) * 1.5)) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_skill_tree() -> bool:
+	var ok := true
+	_limpar_estado()
+	GameManager.qi = 200.0
+	GameManager.click_power = 10.0
+	var before_cp := GameManager.click_power
+	ok = checar("unlock click skill", GameManager.unlock_skill("sk_click")) and ok
+	ok = checar("click_power aumentou", is_equal_approx(GameManager.click_power, before_cp + 2.0)) and ok
+	ok = checar("qi descontado", is_equal_approx(GameManager.qi, 100.0)) and ok
+	ok = checar("skill marcada", GameManager.has_skill("sk_click")) and ok
+	# cannot unlock twice
+	ok = checar("nao desbloqueia duas vezes", not GameManager.unlock_skill("sk_click")) and ok
+	# insufficient qi
+	GameManager.qi = 10.0
+	ok = checar("qi insuficiente falha", not GameManager.unlock_skill("sk_passive")) and ok
+	# stones skill
+	GameManager.spiritual_stones = 10
+	ok = checar("unlock crit skill com stones", GameManager.unlock_skill("sk_crit")) and ok
+	ok = checar("stones descontadas", GameManager.spiritual_stones == 5) and ok
 	_limpar_estado()
 	return ok
 

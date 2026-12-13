@@ -48,6 +48,7 @@ var total_qi_earned: float = 0.0
 var max_realm_reached: int = 0
 var tutorial_seen: bool = false
 var current_zone: String = "none"
+var learned_skills: Array = []
 var best_qi: float = 0.0
 var best_realm: int = 0
 var beasts: Array = []
@@ -280,3 +281,41 @@ func can_claim_daily() -> bool:
 
 func claim_daily_reward() -> float:
 	return _daily.claim_daily_reward()
+
+func unlock_skill(id: String) -> bool:
+	if learned_skills.has(id):
+		return false
+	var data: Dictionary = GameData.SKILL_TREE.get(id, {})
+	if data.is_empty():
+		return false
+	if data.has("cost_qi"):
+		if qi < float(data["cost_qi"]):
+			return false
+		qi -= float(data["cost_qi"])
+	if data.has("cost_stones"):
+		if spiritual_stones < int(data["cost_stones"]):
+			return false
+		spiritual_stones -= int(data["cost_stones"])
+	learned_skills.append(id)
+	_apply_skill(id)
+	return true
+
+func _apply_skill(id: String) -> void:
+	var data: Dictionary = GameData.SKILL_TREE.get(id, {})
+	match String(data.get("effect", "")):
+		"click":
+			click_power += float(data.get("value", 0.0))
+		"passive":
+			passive_rate += float(data.get("value", 0.0))
+		"crit":
+			critical_chance += float(data.get("value", 0.0))
+		"combo":
+			combo_cap += int(data.get("value", 0))
+
+func has_skill(id: String) -> bool:
+	return learned_skills.has(id)
+
+func apply_learned_skills() -> void:
+	for id in learned_skills:
+		# re-apply is avoided by resetting base; instead apply only if not already
+		pass

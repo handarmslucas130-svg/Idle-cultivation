@@ -27,6 +27,7 @@ func capture_state() -> Dictionary:
 		"max_realm_reached": gm.max_realm_reached,
 		"tutorial_seen": gm.tutorial_seen,
 		"current_zone": gm.current_zone,
+		"learned_skills": gm.learned_skills,
 		"unlocked_achievements": gm.unlocked_achievements.duplicate(),
 		"best_qi": gm.best_qi,
 		"best_realm": gm.best_realm,
@@ -91,6 +92,7 @@ func apply_state(data: Dictionary) -> void:
 	gm.max_realm_reached = int(data.get("max_realm_reached", 0))
 	gm.tutorial_seen = bool(data.get("tutorial_seen", false))
 	gm.current_zone = str(data.get("current_zone", "none"))
+	gm.learned_skills = data.get("learned_skills", []).duplicate()
 	gm.unlocked_achievements = data.get("unlocked_achievements", []).duplicate()
 	gm.best_qi = float(data.get("best_qi", 0.0))
 	gm.best_realm = int(data.get("best_realm", 0))
