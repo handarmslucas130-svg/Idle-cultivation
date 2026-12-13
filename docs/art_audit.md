@@ -46,6 +46,20 @@ Data: 2026-12-13.
 - Dimensões: 128x128.
 - Transparência: sim (fundo removido).
 - Status: APROVADA.
+
+### icon_spirit_root.png
+- Mecânica: Raiz espiritual (escolha de elemento).
+- Formato: PNG, RGBA.
+- Dimensões: 128x128.
+- Transparência: sim (fundo removido).
+- Status: APROVADA.
+
+### icon_tribulation.png
+- Mecânica: Tribulação (desafio com multiplicador).
+- Formato: PNG, RGBA.
+- Dimensões: 128x128.
+- Transparência: sim (fundo removido).
+- Status: APROVADA.
 ### icon_spiritual_stone.png
 - Mecânica: Pedras espirituais (moeda secundária).
 - Formato: PNG, RGBA.
