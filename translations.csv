@@ -78,3 +78,24 @@ SETTINGS_REBOUND,Rebound %s successfully.,Reatribuído %s com sucesso.
 SETTINGS_SLOT,Slot,Slot
 SETTINGS_ROTATE,Rotate Screen,Girar Tela
 SETTINGS_ROTATED,Screen rotated,Tela girada
+SCREEN_SPIRITUAL_STONES,Spiritual Stones,Pedras Espirituais
+LABEL_SPIRITUAL_STONES,Spiritual Stones: %d,Pedras Espirituais: %d
+BTN_CONVERT_QI,Convert to Qi,Converter em Qi
+COST_STONE_GAIN_QI,Cost: 1 stone | Gain: 100 Qi,Custo: 1 pedra | Ganho: 100 Qi
+BTN_SPEND,Spend,Gastar
+SCREEN_STATS,Statistics,Estatísticas
+STAT_TOTAL_CLICKS,Total Clicks,Cliques Totais
+STAT_TOTAL_QI,Total Qi Earned,Qi Total Ganho
+STAT_MAX_REALM,Max Realm Reached,Reino Máximo Alcançado
+STAT_PRESTIGE,Prestige Count,Contagem de Prestígio
+STAT_ACHIEVEMENTS,Achievements,Conquistas
+STAT_STONES,Spiritual Stones,Pedras Espirituais
+STAT_BEST_QI,Best Qi,Melhor Qi
+SCREEN_TUTORIAL,Tutorial,Tutorial
+TUT_STEP_1,1. Tap Cultivate to gain Qi.,1. Toque em Cultivar para ganhar Qi.
+TUT_STEP_2,2. Level Up to increase realm level.,2. Suba de nível para aumentar o nível do reino.
+TUT_STEP_3,3. Breakthrough to advance realms.,3. Faça Avanço para progredir de reino.
+TUT_STEP_4,4. Buy upgrades in the Upgrades menu.,4. Compre melhorias no menu Melhorias.
+TUT_STEP_5,5. Hire disciples for passive Qi.,5. Contrate discípulos para Qi passivo.
+TUT_STEP_6,6. Claim daily rewards for streak bonuses.,6. Resgate recompensas diárias para bônus de sequência.
+TUT_STEP_7,7. Watch for random events for bonuses.,7. Fique atento aos eventos aleatórios para bônus.

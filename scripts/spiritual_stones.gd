@@ -1,12 +1,14 @@
 extends Control
 
 @onready var bg: TextureRect = $BG
+@onready var title_lbl: Label = $Scroll/VBox/Title
 @onready var stones_lbl: Label = $Scroll/VBox/Stones
 @onready var list_container: VBoxContainer = $Scroll/VBox/List
 @onready var back_button: Button = $Scroll/VBox/BackButton
 
 func _ready() -> void:
 	bg.texture = GameManager.load_image_texture("res://assets/images/bg_main.jpg")
+	title_lbl.text = tr("SCREEN_SPIRITUAL_STONES")
 	UIHelper.apply_safe_area(self, $Scroll)
 	modulate.a = 0.0
 	var tw := create_tween()
@@ -20,14 +22,14 @@ func _ready() -> void:
 	_refresh()
 
 func _refresh() -> void:
-	stones_lbl.text = "Spiritual Stones: %d" % GameManager.spiritual_stones
+	stones_lbl.text = tr("LABEL_SPIRITUAL_STONES") % GameManager.spiritual_stones
 	for c in list_container.get_children():
 		c.queue_free()
 	var row_data := UIHelper.build_row(
 		GameManager.load_image_texture(GameManager.icon_path("spiritual_stone")),
-		"Convert to Qi",
-		"Cost: 1 stone  |  Gain: 100 Qi",
-		"Spend",
+		tr("BTN_CONVERT_QI"),
+		tr("COST_STONE_GAIN_QI"),
+		tr("BTN_SPEND"),
 		func(): _spend(),
 		GameManager.spiritual_stones < 1
 	)

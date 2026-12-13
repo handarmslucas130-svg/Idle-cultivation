@@ -538,7 +538,7 @@ func _teste_progresso_reinos() -> bool:
 			etapas += 1
 			var alvo: float = menu.progress_target()
 			GameManager.qi = alvo * 0.5
-			menu._refresh_hud()
+			RadialHud.refresh_hud(menu)
 			if absf(menu._progress_bar.value - 50.0) > 1.5:
 				falhas_barra += 1
 			if not menu._level_label.text.contains("%d / %d" % [nivel, maximo]):

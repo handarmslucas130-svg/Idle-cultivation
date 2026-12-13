@@ -1,21 +1,23 @@
 extends Control
 
 @onready var bg: TextureRect = $BG
+@onready var title_lbl: Label = $Scroll/VBox/Title
 @onready var text_lbl: Label = $Scroll/VBox/Text
 @onready var back_button: Button = $Scroll/VBox/BackButton
 
-var _steps := [
-	"1. Tap Cultivate to gain Qi.",
-	"2. Level Up to increase realm level.",
-	"3. Breakthrough to advance realms.",
-	"4. Buy upgrades in the Upgrades menu.",
-	"5. Hire disciples for passive Qi.",
-	"6. Claim daily rewards for streak bonuses.",
-	"7. Watch for random events for bonuses.",
+var _step_keys := [
+	"TUT_STEP_1",
+	"TUT_STEP_2",
+	"TUT_STEP_3",
+	"TUT_STEP_4",
+	"TUT_STEP_5",
+	"TUT_STEP_6",
+	"TUT_STEP_7",
 ]
 
 func _ready() -> void:
 	bg.texture = GameManager.load_image_texture("res://assets/images/bg_main.jpg")
+	title_lbl.text = tr("SCREEN_TUTORIAL")
 	UIHelper.apply_safe_area(self, $Scroll)
 	modulate.a = 0.0
 	var tw := create_tween()
@@ -26,5 +28,8 @@ func _ready() -> void:
 		ScreenStack.pop())
 	UIHelper.style_button(back_button)
 	back_button.grab_focus()
-	text_lbl.text = "\n".join(_steps)
+	var linhas := []
+	for k in _step_keys:
+		linhas.append(tr(k))
+	text_lbl.text = "\n".join(linhas)
 	text_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
