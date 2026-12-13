@@ -40,6 +40,7 @@ var auto_click_rate: float = 0.0
 var max_offline_hours: float = 8.0
 var prestige_count: int = 0
 var achievement_multiplier: float = 1.0
+var achievement_bonus: float = 0.0
 var unlocked_achievements: Array = []
 var best_qi: float = 0.0
 var best_realm: int = 0

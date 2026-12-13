@@ -30,7 +30,7 @@ func load_image_texture(path: String) -> Texture2D:
 	return null
 
 func passive_per_second() -> float:
-	return (gm.passive_rate * gm.disciples + gm.auto_click_rate + gm.technique_passive_bonus) \
+	return (gm.passive_rate * gm.disciples + gm.auto_click_rate + gm.technique_passive_bonus + gm.achievement_bonus) \
 		* gm.prestige_multiplier * gm.sect_multiplier * gm.achievement_multiplier \
 		* gm.beast_bonus * gm.guild_bonus * gm.memory_multiplier * gm.event_multiplier
 

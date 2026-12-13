@@ -32,7 +32,7 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] C1: Mecânica 1 — Recompensa diária (streak de login)
 - [x] C2: Mecânica 2 — Golpe crítico na cultivação
 - [x] C3: Mecânica 3 — Sistema de combo (cliques consecutivos)
-- [ ] C4: Mecânica 4 — Recompensas de conquista (bônus permanente)
+- [x] C4: Mecânica 4 — Recompensas de conquista (bônus permanente)
 - [x] C5: Mecânica 5 — Pedras espirituais (moeda secundária)
 - [x] C6: Mecânica 6 — Eventos aleatórios (bônus temporário)
 

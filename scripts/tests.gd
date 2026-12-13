@@ -47,6 +47,7 @@ func _limpar_estado() -> void:
 	GameManager.event_name = ""
 	GameManager.event_timer = 0.0
 	GameManager.event_multiplier = 1.0
+	GameManager.achievement_bonus = 0.0
 	GameManager._event_cooldown = 100000.0
 
 func _ready() -> void:
@@ -387,12 +388,14 @@ func _teste_conquista() -> bool:
 	var ok := true
 	GameManager.unlocked_achievements.clear()
 	GameManager.achievement_multiplier = 1.0
+	GameManager.achievement_bonus = 0.0
 	GameManager.qi = 0.0
 
 	GameManager.add_qi(100.0)
 	ok = checar("conquista de 100 qi abre", GameManager.unlocked_achievements.has("qi_100")) and ok
 	ok = checar("conquista de primeiro clique abre", GameManager.unlocked_achievements.has("first_click")) and ok
 	ok = checar("conquista soma multiplicador", GameManager.achievement_multiplier > 1.0) and ok
+	ok = checar("conquista concede bonus permanente", GameManager.achievement_bonus > 0.0) and ok
 
 	var antes := GameManager.achievement_multiplier
 	GameManager.add_qi(1.0)
@@ -408,6 +411,7 @@ func _teste_ganho_passivo() -> bool:
 	GameManager.prestige_multiplier = 1.5
 	GameManager.sect_multiplier = 1.2
 	GameManager.achievement_multiplier = 1.1
+	GameManager.achievement_bonus = 0.0
 	GameManager.beast_bonus = 1.3
 	GameManager.guild_bonus = 1.4
 	GameManager.memory_multiplier = 1.25
@@ -468,6 +472,8 @@ func _teste_hud_torneio() -> bool:
 	GameManager.disciples = 0
 	GameManager.auto_click_rate = 0.0
 	GameManager.technique_passive_bonus = 0.0
+	GameManager.achievement_bonus = 0.0
+	GameManager.unlocked_achievements.clear()
 	GameManager.qi = 2000.0
 	GameManager.tournament_cooldown = 0.0
 	GameManager.qi_changed.emit(GameManager.qi)

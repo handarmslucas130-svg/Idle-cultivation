@@ -26,4 +26,5 @@ func check_achievements() -> void:
 		if met:
 			gm.unlocked_achievements.append(id)
 			gm.achievement_multiplier += 0.05
+			gm.achievement_bonus += 5.0
 			gm.achievement_unlocked.emit(id)

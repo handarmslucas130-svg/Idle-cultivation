@@ -21,6 +21,7 @@ func capture_state() -> Dictionary:
 		"max_offline_hours": gm.max_offline_hours,
 		"prestige_count": gm.prestige_count,
 		"achievement_multiplier": gm.achievement_multiplier,
+		"achievement_bonus": gm.achievement_bonus,
 		"unlocked_achievements": gm.unlocked_achievements.duplicate(),
 		"best_qi": gm.best_qi,
 		"best_realm": gm.best_realm,
@@ -79,6 +80,7 @@ func apply_state(data: Dictionary) -> void:
 	gm.max_offline_hours = float(data.get("max_offline_hours", 8.0))
 	gm.prestige_count = int(data.get("prestige_count", 0))
 	gm.achievement_multiplier = float(data.get("achievement_multiplier", 1.0))
+	gm.achievement_bonus = float(data.get("achievement_bonus", 0.0))
 	gm.unlocked_achievements = data.get("unlocked_achievements", []).duplicate()
 	gm.best_qi = float(data.get("best_qi", 0.0))
 	gm.best_realm = int(data.get("best_realm", 0))
