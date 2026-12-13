@@ -9,7 +9,20 @@ env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    container:
+      image: barichello/godot-ci:4.7.2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Smoke tests
+        run: godot --headless --path . res://scenes/tests.tscn
+      - name: Save round-trip test
+        run: godot --headless --path . --script res://tools/save_roundtrip_test.gd
+
   export:
+    needs: test
     runs-on: ubuntu-latest
     container:
       image: barichello/godot-ci:4.7.2
