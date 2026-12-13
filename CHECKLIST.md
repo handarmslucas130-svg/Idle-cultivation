@@ -1,0 +1,70 @@
+# Mission Checklist — Idle Cultivation (Studio)
+
+Data: 2026-12-13. Missão: gerar agentes de estúdio, implementar mecânicas funcionais, gerar e auditar imagens, buscar skills, testar antes de subir.
+
+## Regra
+Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Testar antes de subir para o GitHub.
+
+## Agentes do estúdio (skills)
+- [x] A1: Designer de Mecânicas (idle-cultivation-mechanics-designer)
+- [x] A2: Artista (idle-cultivation-artist)
+- [x] A3: Scout de Skills (idle-cultivation-skill-scout)
+- [x] A4: Game Designer (idle-cultivation-game-designer)
+- [x] A5: Revisor de Código (idle-cultivation-code-reviewer)
+- [x] A6: QA (idle-cultivation-qa)
+- [x] A7: Designer de Áudio (idle-cultivation-audio-designer)
+- [x] A8: Localização (idle-cultivation-localization)
+- [x] A9: Performance (idle-cultivation-performance)
+- [x] A10: Build/Release (idle-cultivation-build)
+- [x] A11: UX (idle-cultivation-ux)
+- [x] A12: Economia (idle-cultivation-economy)
+
+## Skills relevantes
+- [x] B1: Listar skills disponíveis
+- [x] B2: Identificar lacunas
+- [x] B3: Recomendar skills
+- [ ] B4: Instalar skills aprovadas
+
+## Mecânicas funcionais
+- [x] C1: Recompensa diária (streak de login)
+- [x] C2: Acerto crítico na cultivação
+- [x] C3: Sistema de combo (cliques consecutivos)
+- [x] C4: Recompensas de conquista (bônus permanente)
+- [x] C5: Pedras espirituais (moeda secundária)
+- [x] C6: Eventos aleatórios (bônus temporário)
+- [x] C7: Estatísticas do jogador (I7)
+- [x] C8: Tutorial/onboarding (I6)
+- [x] C9: Localização + split radial_menu.gd (tr/CSV, RadialLayout/RadialHud)
+- [x] C10: Zonas de cultivo (áreas com bônus) (I2)
+- [ ] C11: Árvore de habilidades (skill tree) (I1)
+- [ ] C12: Prestígio em tiers (cascata de moedas) (I3)
+- [ ] C13: Treinamento de feras (evolução) (I4)
+- [ ] C14: Tema escuro/claro (I5)
+- [ ] C15: Gráfico de progresso ao longo do tempo (I8)
+
+## Imagens (gerar + auditar)
+- [x] D1: Gerar ícones para mecânicas novas
+- [ ] D2: Gerar backgrounds para mecânicas novas
+- [x] D3: Auditar todas as imagens geradas
+- [x] D4: Registrar auditoria em docs/art_audit.md
+- [x] D5: Atualizar ICON_PATHS em game_data.gd
+
+## Testes e qualidade
+- [x] E1: Adicionar testes para cada mecânica
+- [x] E2: Rodar suíte completa (0 falhas)
+- [x] E3: Rodar layout_audit (0 falhas)
+- [x] E4: Rodar focus_check
+- [x] E5: Rodar offline_test
+- [x] E6: Rodar settings_test
+
+## Documentação
+- [x] F1: Atualizar docs/menu_options.md
+- [x] F2: Atualizar docs/coordinator_checklist.md
+- [x] F3: Atualizar docs/done_script.md
+- [x] F4: Atualizar docs/remaining_script.md
+- [x] F5: Atualizar docs/api-documentation.md
+
+## Commit e push
+- [x] G1: Commit com escopo separado
+- [x] G2: Push via cloud_git
+- [x] G3: Verificar push

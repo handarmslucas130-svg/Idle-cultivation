@@ -18,6 +18,7 @@
 | Explore Ruins | Explora ruínas |
 | Shop | Abre a loja |
 | Spiritual Stones | Abre a tela de pedras espirituais |
+| Cultivation Zones | Abre a tela de zonas de cultivo |
 | Pill Crafting | Abre a criação de pílulas |
 | Library | Abre a biblioteca |
 | Dungeon | Abre a masmorra |

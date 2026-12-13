@@ -47,6 +47,7 @@ var total_clicks: int = 0
 var total_qi_earned: float = 0.0
 var max_realm_reached: int = 0
 var tutorial_seen: bool = false
+var current_zone: String = "none"
 var best_qi: float = 0.0
 var best_realm: int = 0
 var beasts: Array = []

@@ -99,3 +99,14 @@ TUT_STEP_4,4. Buy upgrades in the Upgrades menu.,4. Compre melhorias no menu Mel
 TUT_STEP_5,5. Hire disciples for passive Qi.,5. Contrate discípulos para Qi passivo.
 TUT_STEP_6,6. Claim daily rewards for streak bonuses.,6. Resgate recompensas diárias para bônus de sequência.
 TUT_STEP_7,7. Watch for random events for bonuses.,7. Fique atento aos eventos aleatórios para bônus.
+SCREEN_ZONES,Cultivation Zones,Zonas de Cultivo
+ZONE_NONE,None,Nenhuma
+ZONE_NONE_DESC,No bonus.,Sem bônus.
+ZONE_SPRING,Qi Spring,Fonte de Qi
+ZONE_SPRING_DESC,Passive Qi x1.5.,Qi passivo x1.5.
+ZONE_PEAK,Sword Peak,Pico da Espada
+ZONE_PEAK_DESC,Click Qi x1.5.,Qi de clique x1.5.
+ZONE_FOREST,Beast Forest,Floresta das Feras
+ZONE_FOREST_DESC,Beast bonus x1.2.,Bônus de fera x1.2.
+BTN_SELECT,Select,Selecionar
+LABEL_SELECTED,Selected,Selecionado

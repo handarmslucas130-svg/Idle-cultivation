@@ -48,6 +48,7 @@ func _limpar_estado() -> void:
 	GameManager.event_timer = 0.0
 	GameManager.event_multiplier = 1.0
 	GameManager.achievement_bonus = 0.0
+	GameManager.current_zone = "none"
 	GameManager.total_clicks = 0
 	GameManager.total_qi_earned = 0.0
 	GameManager.max_realm_reached = 0
@@ -203,6 +204,7 @@ func _ready() -> void:
 	ok = _teste_combo() and ok
 	ok = _teste_pedras_espirituais() and ok
 	ok = _teste_eventos_aleatorios() and ok
+	ok = _teste_zonas() and ok
 
 	# cleanup
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH))
@@ -707,6 +709,55 @@ func _teste_eventos_aleatorios() -> bool:
 	GameManager.event_timer = 0.5
 	GameManager._auto.process(1.0)
 	ok = checar("evento expira e limpa", GameManager.event_name == "" and is_equal_approx(GameManager.event_multiplier, 1.0)) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_zonas() -> bool:
+	var ok := true
+	_limpar_estado()
+	GameManager.click_power = 10.0
+	GameManager.passive_rate = 2.0
+	GameManager.disciples = 1
+	GameManager.prestige_multiplier = 1.0
+	GameManager.sect_multiplier = 1.0
+	GameManager.achievement_multiplier = 1.0
+	GameManager.beast_bonus = 1.0
+	GameManager.guild_bonus = 1.0
+	GameManager.memory_multiplier = 1.0
+	GameManager.technique_click_bonus = 0.0
+	GameManager.combo_cap = 0
+	# default none: no bonus
+	GameManager.current_zone = "none"
+	var base_click := 10.0
+	GameManager.cultivate_click()
+	ok = checar("zona none nao altera clique", is_equal_approx(GameManager.qi, base_click)) and ok
+	_limpar_estado()
+	GameManager.click_power = 10.0
+	GameManager.passive_rate = 2.0
+	GameManager.disciples = 1
+	GameManager.prestige_multiplier = 1.0
+	GameManager.sect_multiplier = 1.0
+	GameManager.achievement_multiplier = 1.0
+	GameManager.beast_bonus = 1.0
+	GameManager.guild_bonus = 1.0
+	GameManager.memory_multiplier = 1.0
+	GameManager.technique_click_bonus = 0.0
+	GameManager.combo_cap = 0
+	GameManager.current_zone = "peak"
+	GameManager.cultivate_click()
+	ok = checar("zona peak dobra clique", is_equal_approx(GameManager.qi, base_click * 1.5)) and ok
+	_limpar_estado()
+	GameManager.passive_rate = 2.0
+	GameManager.disciples = 1
+	GameManager.prestige_multiplier = 1.0
+	GameManager.sect_multiplier = 1.0
+	GameManager.achievement_multiplier = 1.0
+	GameManager.beast_bonus = 1.0
+	GameManager.guild_bonus = 1.0
+	GameManager.memory_multiplier = 1.0
+	GameManager.current_zone = "spring"
+	var pps := GameManager.passive_per_second()
+	ok = checar("zona spring aumenta passivo", is_equal_approx(pps, (2.0 * 1.0) * 1.5)) and ok
 	_limpar_estado()
 	return ok
 
