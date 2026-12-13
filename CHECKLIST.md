@@ -95,6 +95,11 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] C49: Guerra de Seita (gasto de Qi para recompensa e multiplicador)
 - [x] C50: Evolução de Fera (gasto de Qi para multiplicador de feras)
 - [x] C51: Cenas jogáveis (memory, body, war, beast_evolution) + entradas no menu radial
+- [x] C52: Ressonância da Alma (gasto de Qi para multiplicador)
+- [x] C53: Compreensão do Dao (gasto de pedras para multiplicador)
+- [x] C54: Contribuição de Seita (gasto de Qi para multiplicador)
+- [x] C55: Fusão de Feras (gasto de Qi para multiplicador)
+- [x] C56: Cenas jogáveis (soul_resonance, dao_insight, sect_contribution, beast_fusion) + entradas no menu radial
 
 ## Imagens (gerar + auditar)
 - [x] D1: Gerar ícones para mecânicas novas
@@ -114,6 +119,7 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] E8: Suíte completa re-executada (262 passou, 0 falhou) após novas mecânicas
 - [x] E9: Suíte completa re-executada (278 passou, 0 falhou) após novas mecânicas
 - [x] E10: Suíte completa re-executada (296 passou, 0 falhou) após novas mecânicas
+- [x] E11: Suíte completa re-executada (313 passou, 0 falhou) após novas mecânicas
 
 ## Documentação
 - [x] F1: Atualizar docs/menu_options.md

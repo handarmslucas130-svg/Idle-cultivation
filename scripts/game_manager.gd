@@ -82,6 +82,10 @@ var memory_level: int = 0
 var body_level: int = 0
 var war_level: int = 0
 var beast_evolution_level: int = 0
+var soul_resonance_level: int = 0
+var dao_insight_level: int = 0
+var sect_contribution_level: int = 0
+var beast_fusion_level: int = 0
 var onboarding_step: int = 0
 var onboarding_done: bool = false
 var qi_history: Array = []
@@ -730,11 +734,62 @@ func sect_war() -> bool:
 func can_evolve_beast() -> bool:
 	return qi >= 250.0
 
-func evolve_beast() -> bool:
+func 	evolve_beast() -> bool:
 	if not can_evolve_beast():
 		return false
 	qi -= 250.0
 	beast_evolution_level += 1
+	_check_achievements()
+	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
+
+func can_cultivate_soul_resonance() -> bool:
+	return qi >= 140.0
+
+func cultivate_soul_resonance() -> bool:
+	if not can_cultivate_soul_resonance():
+		return false
+	qi -= 140.0
+	soul_resonance_level += 1
+	_check_achievements()
+	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
+
+func can_gain_dao_insight() -> bool:
+	return spiritual_stones >= 3
+
+func gain_dao_insight() -> bool:
+	if not can_gain_dao_insight():
+		return false
+	spend_spiritual_stones(3)
+	dao_insight_level += 1
+	_check_achievements()
+	mastery_changed.emit()
+	return true
+
+func can_contribute_sect() -> bool:
+	return qi >= 220.0
+
+func contribute_sect() -> bool:
+	if not can_contribute_sect():
+		return false
+	qi -= 220.0
+	sect_contribution_level += 1
+	_check_achievements()
+	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
+
+func can_fuse_beast() -> bool:
+	return qi >= 260.0
+
+func fuse_beast() -> bool:
+	if not can_fuse_beast():
+		return false
+	qi -= 260.0
+	beast_fusion_level += 1
 	_check_achievements()
 	qi_changed.emit(qi)
 	mastery_changed.emit()

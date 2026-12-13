@@ -122,6 +122,10 @@ const ICON_PATHS := {
 	"body": "res://assets/images/icon_body.png",
 	"war": "res://assets/images/icon_war.png",
 	"beast_evolution": "res://assets/images/icon_beast_evolution.png",
+	"soul_resonance": "res://assets/images/icon_soul_resonance.png",
+	"dao_insight": "res://assets/images/icon_dao_insight.png",
+	"sect_contribution": "res://assets/images/icon_sect_contribution.png",
+	"beast_fusion": "res://assets/images/icon_beast_fusion.png",
 }
 
 const PRESTIGE_TIERS := {

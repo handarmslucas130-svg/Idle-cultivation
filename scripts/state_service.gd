@@ -53,6 +53,10 @@ func capture_state() -> Dictionary:
 		"body_level": gm.body_level,
 		"war_level": gm.war_level,
 		"beast_evolution_level": gm.beast_evolution_level,
+		"soul_resonance_level": gm.soul_resonance_level,
+		"dao_insight_level": gm.dao_insight_level,
+		"sect_contribution_level": gm.sect_contribution_level,
+		"beast_fusion_level": gm.beast_fusion_level,
 		"high_contrast": gm.high_contrast,
 		"text_scale": gm.text_scale,
 		"colorblind_mode": gm.colorblind_mode,
@@ -154,6 +158,10 @@ func apply_state(data: Dictionary) -> void:
 	gm.body_level = int(data.get("body_level", 0))
 	gm.war_level = int(data.get("war_level", 0))
 	gm.beast_evolution_level = int(data.get("beast_evolution_level", 0))
+	gm.soul_resonance_level = int(data.get("soul_resonance_level", 0))
+	gm.dao_insight_level = int(data.get("dao_insight_level", 0))
+	gm.sect_contribution_level = int(data.get("sect_contribution_level", 0))
+	gm.beast_fusion_level = int(data.get("beast_fusion_level", 0))
 	gm.memory_multiplier = 1.0 + 0.1 * float(gm.memory_level)
 	gm.high_contrast = bool(data.get("high_contrast", false))
 	gm.text_scale = float(data.get("text_scale", 1.0))

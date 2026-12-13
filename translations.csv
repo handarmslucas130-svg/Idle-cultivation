@@ -197,3 +197,15 @@ BTN_WAR,Sect War,Guerra de Seita
 SCREEN_BEAST_EVOLUTION,Beast Evolution,Evolução de Fera
 LABEL_BEAST_EVOLUTION,Beast Evolution Level: %d (mult x%.2f),Nível de Evolução de Fera: %d (mult x%.2f)
 BTN_BEAST_EVOLUTION,Evolve Beast,Evoluir Fera
+SCREEN_SOUL_RESONANCE,Soul Resonance,Ressonância da Alma
+LABEL_SOUL_RESONANCE,Soul Resonance Level: %d (mult x%.2f),Nível de Ressonância da Alma: %d (mult x%.2f)
+BTN_SOUL_RESONANCE,Cultivate Soul Resonance,Cultivar Ressonância da Alma
+SCREEN_DAO_INSIGHT,Dao Insight,Compreensão do Dao
+LABEL_DAO_INSIGHT,Dao Insight Level: %d (mult x%.2f),Nível de Compreensão do Dao: %d (mult x%.2f)
+BTN_DAO_INSIGHT,Gain Dao Insight,Ganhar Compreensão do Dao
+SCREEN_SECT_CONTRIBUTION,Sect Contribution,Contribuição de Seita
+LABEL_SECT_CONTRIBUTION,Sect Contribution Level: %d (mult x%.2f),Nível de Contribuição de Seita: %d (mult x%.2f)
+BTN_SECT_CONTRIBUTION,Contribute Sect,Contribuir para Seita
+SCREEN_BEAST_FUSION,Beast Fusion,Fusão de Feras
+LABEL_BEAST_FUSION,Beast Fusion Level: %d (mult x%.2f),Nível de Fusão de Feras: %d (mult x%.2f)
+BTN_BEAST_FUSION,Fuse Beast,Fundir Fera

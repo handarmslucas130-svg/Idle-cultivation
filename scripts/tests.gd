@@ -85,6 +85,10 @@ func _limpar_estado() -> void:
 	GameManager.body_level = 0
 	GameManager.war_level = 0
 	GameManager.beast_evolution_level = 0
+	GameManager.soul_resonance_level = 0
+	GameManager.dao_insight_level = 0
+	GameManager.sect_contribution_level = 0
+	GameManager.beast_fusion_level = 0
 	GameManager.onboarding_step = 0
 	GameManager.onboarding_done = false
 	GameManager._event_cooldown = 100000.0
@@ -257,6 +261,10 @@ func _ready() -> void:
 	ok = _teste_body() and ok
 	ok = _teste_war() and ok
 	ok = _teste_beast_evolution() and ok
+	ok = _teste_soul_resonance() and ok
+	ok = _teste_dao_insight() and ok
+	ok = _teste_sect_contribution() and ok
+	ok = _teste_beast_fusion() and ok
 	ok = _teste_regressao_economia() and ok
 	ok = _teste_recompensa_diaria() and ok
 	ok = _teste_acerto_critico() and ok
@@ -1583,5 +1591,56 @@ func _teste_beast_evolution() -> bool:
 	var before := GameManager.beast_evolution_level
 	ok = checar("beast evolution ok", GameManager.evolve_beast()) and ok
 	ok = checar("beast evolution incrementa", GameManager.beast_evolution_level == before + 1) and ok
+	_limpar_estado()
+	return ok
+
+
+func _teste_soul_resonance() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao soul resonance sem qi", not GameManager.can_cultivate_soul_resonance()) and ok
+	GameManager.qi = 200.0
+	ok = checar("pode soul resonance", GameManager.can_cultivate_soul_resonance()) and ok
+	var before := GameManager.soul_resonance_level
+	ok = checar("soul resonance ok", GameManager.cultivate_soul_resonance()) and ok
+	ok = checar("soul resonance incrementa", GameManager.soul_resonance_level == before + 1) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_dao_insight() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao dao insight sem pedras", not GameManager.can_gain_dao_insight()) and ok
+	GameManager.spiritual_stones = 3
+	ok = checar("pode dao insight", GameManager.can_gain_dao_insight()) and ok
+	var before := GameManager.dao_insight_level
+	var stones_before := GameManager.spiritual_stones
+	ok = checar("dao insight ok", GameManager.gain_dao_insight()) and ok
+	ok = checar("dao insight incrementa", GameManager.dao_insight_level == before + 1) and ok
+	ok = checar("dao insight gasta pedras", GameManager.spiritual_stones == stones_before - 3) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_sect_contribution() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao sect contribution sem qi", not GameManager.can_contribute_sect()) and ok
+	GameManager.qi = 300.0
+	ok = checar("pode sect contribution", GameManager.can_contribute_sect()) and ok
+	var before := GameManager.sect_contribution_level
+	ok = checar("sect contribution ok", GameManager.contribute_sect()) and ok
+	ok = checar("sect contribution incrementa", GameManager.sect_contribution_level == before + 1) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_beast_fusion() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao beast fusion sem qi", not GameManager.can_fuse_beast()) and ok
+	GameManager.qi = 300.0
+	ok = checar("pode beast fusion", GameManager.can_fuse_beast()) and ok
+	var before := GameManager.beast_fusion_level
+	ok = checar("beast fusion ok", GameManager.fuse_beast()) and ok
+	ok = checar("beast fusion incrementa", GameManager.beast_fusion_level == before + 1) and ok
 	_limpar_estado()
 	return ok
