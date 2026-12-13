@@ -17,6 +17,19 @@ jobs:
       image: barichello/godot-ci:4.7.2
     steps:
       - uses: actions/checkout@v4
+      - name: Guard against imagens/
+        run: |
+          if [ -e imagens ]; then
+            echo "::error::imagens/ voltou. A arte fica em assets/images/ (D-014)."
+            exit 1
+          fi
+          hits=$(grep -rn "imagens/" --include="*.gd" --include="*.tscn" --include="*.tres" --include="*.godot" . || true)
+          if [ -n "$hits" ]; then
+            echo "::error::Codigo cita imagens/. Use assets/images/."
+            echo "$hits"
+            exit 1
+          fi
+          echo "OK: imagens/ nao existe e nenhum script cita o caminho."
       - name: Import assets
         run: godot --headless --import
       - name: Smoke tests
