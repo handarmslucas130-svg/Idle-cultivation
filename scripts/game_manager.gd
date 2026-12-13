@@ -515,6 +515,13 @@ func prestige() -> bool:
 	upgrades = {"click_power": 0, "passive_rate": 0, "sect_bonus": 0, "auto_clicker": 0, "offline_cap": 0, "tech_fireball": 0, "tech_sword_art": 0}
 	sect_multiplier = 1.0
 	max_offline_hours = 8.0
+	beasts = []
+	beast_bonus = 1.0
+	guild_level = 0
+	guild_bonus = 1.0
+	learned_techniques = []
+	technique_click_bonus = 0.0
+	technique_passive_bonus = 0.0
 	_passive_timer = 0.0
 	_check_achievements()
 	prestiged.emit()
