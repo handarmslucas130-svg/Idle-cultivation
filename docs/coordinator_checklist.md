@@ -154,6 +154,7 @@ O coordenador para quando:
 - [x] M13: Persistência de maestria/prestígio em save (v3 + migração) — save_manager.gd
 - [x] M14: Tela de Maestrias — mastery.tscn
 - [x] M15: Desconto de upgrade por prestígio (economia) — economy_service.gd
+- [x] M16: Maestria de feras (bônus passivo por treino) — helper_service.gd
 - [x] UI: tela de pedras espirituais + banner de evento no HUD
 - [x] 12 agentes de estúdio criados como skills
 - [x] Testes: 145 passam, 0 falham. Layout audit: 0 falhas.

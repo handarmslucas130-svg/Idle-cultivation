@@ -216,6 +216,7 @@ func _ready() -> void:
 	ok = await _teste_mastery_screen() and ok
 	ok = _teste_migracao_edge() and ok
 	ok = _teste_desconto_prestigio() and ok
+	ok = _teste_beast_mastery() and ok
 	ok = _teste_recompensa_diaria() and ok
 	ok = _teste_acerto_critico() and ok
 	ok = _teste_combo() and ok
@@ -447,6 +448,7 @@ func _teste_ganho_passivo() -> bool:
 	GameManager.achievement_multiplier = 1.1
 	GameManager.achievement_bonus = 0.0
 	GameManager.beast_bonus = 1.3
+	GameManager.beast_training = 0
 	GameManager.guild_bonus = 1.4
 	GameManager.memory_multiplier = 1.25
 	GameManager.event_multiplier = 1.0
@@ -1220,6 +1222,28 @@ func _teste_desconto_prestigio() -> bool:
 	var custo_com := GameManager.upgrade_cost("click_power")
 	ok = checar("prestigio reduz custo", custo_com < custo_sem) and ok
 	ok = checar("desconto max 50%", custo_com >= custo_sem * 0.5 - 0.001) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_beast_mastery() -> bool:
+	var ok := true
+	_limpar_estado()
+	GameManager.passive_rate = 1.0
+	GameManager.disciples = 1
+	GameManager.beast_training = 10
+	GameManager.beast_bonus = 1.0
+	GameManager.prestige_multiplier = 1.0
+	GameManager.sect_multiplier = 1.0
+	GameManager.achievement_multiplier = 1.0
+	GameManager.guild_bonus = 1.0
+	GameManager.memory_multiplier = 1.0
+	GameManager.event_multiplier = 1.0
+	GameManager.current_zone = "none"
+	GameManager.max_realm_reached = 0
+	GameManager.prestige_count = 0
+	GameManager.breakthrough_mastery = 0
+	var taxa := GameManager.passive_per_second()
+	ok = checar("beast mastery aumenta passivo", is_equal_approx(taxa, 1.0 * 1.0 * 1.05)) and ok
 	_limpar_estado()
 	return ok
 
