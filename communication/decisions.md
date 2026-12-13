@@ -166,6 +166,21 @@ Estado: `vigente`, `substituída por D-0NN`, `proposta`, `recusada`.
   exclusiva e nenhum `.gd` ou `.tscn` citava `imagens/`.
 - **Consequência:** 3,6 MB e 56 arquivos a menos no repositório. T-012 fechada.
 
+## D-019 — Botão arredondado e menu em grade na tela estreita
+
+- **Data:** 2026-12-13
+- **Estado:** vigente
+- **Fato:** `UIHelper.style_button()` usava `StyleBoxTexture`, que não arredonda canto. Os botões do
+  menu radial não chamavam essa função: raio 3 contra 20. Com 18 botões em dois anéis, havia 11
+  pares sobrepostos em 1080x1920. Em 720x1280, 18 botões de 88 px com fonte 28 não cabem em anel.
+- **Decisão:** `style_button()` passa a usar `StyleBoxFlat` com raio 20, borda 2 px e estilo de foco.
+  O menu radial usa a mesma função. Os anéis reservam vão de 1,7 altura e largura + 32, e o texto
+  encolhe até 28 px. Abaixo de 880 px de lado útil, o menu troca para grade rolável de 2 a 4
+  colunas, com botão de 88 px.
+- **Consequência:** 0 botões sobrepostos e 0 fora da tela nas 11 telas em 1080x1920, 1920x1080 e
+  720x1280. Auditoria com `TOTAL_FALHAS=0`; suíte segue 55. `CheckBox` de `settings.tscn` mantém o
+  tema nativo e não é arredondado por `style_button()`.
+
 ## D-013 — Fonte global vem de tema, não de chave inválida
 
 - **Data:** 2026-12-13

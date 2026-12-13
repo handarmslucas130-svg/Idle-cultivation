@@ -18,21 +18,30 @@ static func apply_safe_area(root: Control, container: Control) -> void:
 	container.offset_right -= int((win.end.x - inner.end.x) * to_ui.x)
 	container.offset_bottom -= int((win.end.y - inner.end.y) * to_ui.y)
 
+const CORNER_RADIUS := 20
+const CORNER_PAD := 16.0
+
+static func _rounded_style(bg: Color, border: Color) -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = bg
+	sb.border_color = border
+	sb.set_border_width_all(2)
+	sb.set_corner_radius_all(CORNER_RADIUS)
+	sb.content_margin_left = CORNER_PAD
+	sb.content_margin_right = CORNER_PAD
+	sb.content_margin_top = 8.0
+	sb.content_margin_bottom = 8.0
+	return sb
+
 static func style_button(b: Button) -> void:
-	var tex := GameManager.load_image_texture("res://assets/images/button_base.jpg")
-	if tex == null:
-		return
-	var normal := StyleBoxTexture.new()
-	normal.texture = tex
-	var hover := StyleBoxTexture.new()
-	hover.texture = tex
-	hover.modulate_color = Color(1.1, 1.1, 1.1)
-	var pressed := StyleBoxTexture.new()
-	pressed.texture = tex
-	pressed.modulate_color = Color(0.8, 0.8, 0.8)
-	b.add_theme_stylebox_override("normal", normal)
-	b.add_theme_stylebox_override("hover", hover)
-	b.add_theme_stylebox_override("pressed", pressed)
+	# StyleBoxTexture nao arredonda canto. StyleBoxFlat arredonda e aceita foco.
+	b.add_theme_stylebox_override("normal", _rounded_style(Color(0.08, 0.12, 0.25, 0.92), Color(0.1, 0.7, 1.0)))
+	b.add_theme_stylebox_override("hover", _rounded_style(Color(0.12, 0.18, 0.35, 0.96), Color(0.7, 0.2, 1.0)))
+	b.add_theme_stylebox_override("pressed", _rounded_style(Color(0.05, 0.08, 0.18, 0.96), Color(0.1, 0.7, 1.0)))
+	b.add_theme_stylebox_override("disabled", _rounded_style(Color(0.06, 0.08, 0.14, 0.8), Color(0.25, 0.3, 0.4)))
+	var foco := _rounded_style(Color(0.12, 0.18, 0.35, 0.96), Color(1.0, 0.85, 0.3))
+	foco.set_border_width_all(3)
+	b.add_theme_stylebox_override("focus", foco)
 
 static func focus_first_button(container: Node) -> void:
 	for no in container.get_children():

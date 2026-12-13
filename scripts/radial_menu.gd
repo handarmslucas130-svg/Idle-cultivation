@@ -12,6 +12,8 @@ signal option_pressed(id: StringName)
 var _entries: Array[Dictionary] = []
 var _buttons: Array[Button] = []
 var _rings: Array[Array] = []
+var _grade: ScrollContainer
+var _grade_box: GridContainer
 var _background: TextureRect
 var _character: TextureRect
 var _hud: PanelContainer
@@ -206,10 +208,12 @@ func _rebuild() -> void:
 		button.tooltip_text = String(item["tooltip"])
 		button.icon = item["icon"]
 		button.expand_icon = true
-		button.clip_text = false
-		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		button.clip_text = true
+		# Sem quebra: a altura fica fixa e o anel nao invade o vizinho.
+		button.autowrap_mode = TextServer.AUTOWRAP_OFF
 		button.focus_mode = Control.FOCUS_ALL
 		button.add_theme_font_size_override("font_size", label_font_size)
+		UIHelper.style_button(button)
 		button.pressed.connect(_activate.bind(item))
 		add_child(button)
 		_buttons.append(button)
@@ -222,6 +226,40 @@ func _rebuild() -> void:
 			button.focus_neighbor_right = next.get_path()
 			button.focus_neighbor_left = prev.get_path()
 	_layout()
+
+## Telas estreitas nao comportam 18 botoes de 88 px em anel. Usa grade rolavel.
+func _layout_grade(clearance: float) -> void:
+	_character.visible = false
+	if _grade == null:
+		_grade = ScrollContainer.new()
+		_grade.name = "Grade"
+		add_child(_grade)
+		_grade_box = GridContainer.new()
+		_grade_box.columns = clampi(int((size.x - 32.0) / 360.0), 2, 4)
+		_grade_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_grade_box.add_theme_constant_override("h_separation", 12)
+		_grade_box.add_theme_constant_override("v_separation", 12)
+		_grade.add_child(_grade_box)
+	_grade.visible = true
+	_grade_box.columns = clampi(int((size.x - 32.0) / 360.0), 2, 4)
+	_grade.position = Vector2(16.0, clearance)
+	_grade.size = Vector2(size.x - 32.0, size.y - clearance - 16.0)
+	for button in _buttons:
+		if button.get_parent() != _grade_box:
+			button.reparent(_grade_box)
+		button.add_theme_font_size_override("font_size", 28)
+		button.clip_text = true
+		button.autowrap_mode = TextServer.AUTOWRAP_OFF
+		button.custom_minimum_size = Vector2(0, 88)
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+
+func _fechar_grade() -> void:
+	_character.visible = true
+	if _grade != null:
+		_grade.visible = false
+	for button in _buttons:
+		if button.get_parent() != self:
+			button.reparent(self)
 
 func _split_rings() -> void:
 	if _buttons.is_empty():
@@ -248,27 +286,68 @@ func _layout() -> void:
 	var min_side := minf(size.x, play_height)
 	if min_side <= 0.0:
 		return
+	if min_side < 880.0:
+		_layout_grade(clearance)
+		return
+	_fechar_grade()
 	var character_side := clampf(min_side * character_scale, 180.0, 520.0)
 	_character.size = Vector2(character_side, character_side)
 	_character.position = center - _character.size * 0.5
-	var safe_width := minf(button_size.x, maxf(150.0, min_side * 0.22))
-	var safe_height := maxf(96.0, safe_width * 0.56)
-	var actual_size := Vector2(safe_width, safe_height)
-	var max_radius := min_side * 0.5 - safe_width * 0.5 - 8.0
-	var base_radius := character_side * 0.5 + safe_height * 0.62 + ring_gap
-	var radius_step := safe_height + ring_gap
+	var passo := 12.0
+	if _rings.is_empty():
+		return
+	var limite := min_side * 0.5 - 8.0
+	var larg := minf(button_size.x, maxf(150.0, min_side * 0.22))
+	var alt := maxf(96.0, larg * 0.56)
+	# Largura pela circunferencia, altura pela faixa livre entre o personagem e a borda.
+	# Nenhum anel encosta no vizinho nem no personagem.
+	for _tentativa in 8:
+		var faixa := limite - character_side * 0.5 - 8.0
+		var alt_max := (faixa - passo * float(_rings.size() - 1)) / float(_rings.size())
+		alt = minf(alt, maxf(48.0, alt_max))
+		larg = minf(larg, alt / 0.56)
+		var novo := larg
+		for r in _rings.size():
+			var raio := character_side * 0.5 + 8.0 + alt * 0.5 + (alt + passo) * float(r)
+			novo = minf(novo, (TAU * raio) / float(_rings[r].size()) - passo)
+		if novo <= 0.0:
+			break
+		larg = maxf(48.0, minf(larg, novo))
+		alt = larg * 0.56
+	var actual_size := Vector2(larg, alt)
+	# Cada anel precisa de raio para a circunferencia e para nao invadir o anterior.
+	# Se o anel de fora passa da borda, o botao encolhe ate caber.
+	var raios: Array[float] = []
+	for _tentativa in 20:
+		raios.clear()
+		var cursor := character_side * 0.5 + 8.0
+		# Vao minimo entre aneis: a caixa e mais larga que alta, entao nos lados
+		# o vaor radial precisa passar da largura, nao so da altura.
+		var vao := maxf(alt * 1.7, larg + 32.0)
+		for r in _rings.size():
+			var n := float(_rings[r].size())
+			var radius := maxf(cursor + alt * 0.5, n * (larg + passo) / TAU)
+			raios.append(radius)
+			cursor = radius + vao - alt * 0.5
+		if raios[raios.size() - 1] + alt * 0.5 <= limite or larg <= 96.0:
+			break
+		larg = maxf(96.0, larg - 4.0)
+		alt = maxf(96.0, larg * 0.56)
+		actual_size = Vector2(larg, alt)
 	for r in _rings.size():
 		var ring: Array = _rings[r]
-		var radius := base_radius + radius_step * r
-		radius = minf(radius, max_radius)
 		for i in ring.size():
 			var button: Button = ring[i]
-			var angle := start_angle + TAU * float(i) / float(ring.size())
-			button.size = actual_size
+			# Fonte menor para o texto caber: a largura minima do texto inflava o botao.
+			var fonte := label_font_size
+			var faces := button.get_theme_font("font")
+			while fonte > 28 and faces.get_string_size(button.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fonte).x > larg - 40.0:
+				fonte -= 1
+			button.add_theme_font_size_override("font_size", fonte)
 			button.custom_minimum_size = actual_size
-			button.position = center + Vector2(cos(angle), sin(angle)) * radius - actual_size * 0.5
-			button.position.x = clampf(button.position.x, 0.0, maxf(0.0, size.x - actual_size.x))
-			button.position.y = clampf(button.position.y, 0.0, maxf(0.0, size.y - actual_size.y))
+			button.size = actual_size
+			var angle := start_angle + TAU * float(i) / float(ring.size())
+			button.position = center + Vector2(cos(angle), sin(angle)) * raios[r] - actual_size * 0.5
 	if not _buttons.is_empty() and get_viewport().gui_get_focus_owner() == null:
 		_buttons[0].grab_focus()
 
