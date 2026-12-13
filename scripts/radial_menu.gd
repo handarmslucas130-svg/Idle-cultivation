@@ -26,6 +26,8 @@ var _chance_bar: ProgressBar
 var _progress_bar: ProgressBar
 var _progress_label: Label
 var _cooldown_label: Label
+var _stones_label: Label
+var _event_banner_label: Label
 var _result_label: Label
 var _result_serial := 0
 
@@ -85,6 +87,7 @@ func setup_main_menu(background: Texture2D = null, character: Texture2D = null) 
 		{"id": "tournament", "label": tr("MENU_TOURNAMENT"), "icon": _icon("tournament"), "callback": _run_tournament},
 		{"id": "ruins", "label": tr("MENU_RUINS"), "tooltip": "Explore ruins", "icon": _icon("ruins"), "callback": _run_ruins},
 		{"id": "shop", "label": tr("MENU_SHOP"), "icon": _icon("shop"), "callback": func(): ScreenStack.push("res://scenes/shop.tscn")},
+		{"id": "spiritual_stones", "label": "Stones", "icon": _icon("spiritual_stone"), "callback": func(): ScreenStack.push("res://scenes/spiritual_stones.tscn")},
 		{"id": "pill_craft", "label": tr("MENU_PILL"), "icon": _icon("pill"), "callback": func(): ScreenStack.push("res://scenes/pill_craft.tscn")},
 		{"id": "library", "label": tr("MENU_LIBRARY"), "icon": _icon("library"), "callback": func(): ScreenStack.push("res://scenes/library.tscn")},
 		{"id": "dungeon", "label": tr("MENU_DUNGEON"), "icon": _icon("dungeon"), "callback": func(): ScreenStack.push("res://scenes/dungeon.tscn")},
@@ -196,6 +199,11 @@ func _build_hud() -> void:
 	box.add_child(chance_row)
 	_cooldown_label = _make_hud_label("Tournament: ready")
 	box.add_child(_cooldown_label)
+	_stones_label = _make_hud_label("Stones: 0")
+	box.add_child(_stones_label)
+	_event_banner_label = _make_hud_label("")
+	_event_banner_label.custom_minimum_size = Vector2(0, 32)
+	box.add_child(_event_banner_label)
 	# Altura fixa: a linha de resultado nunca muda o tamanho do HUD nem move os botoes.
 	_result_label = _make_hud_label("")
 	_result_label.custom_minimum_size = Vector2(0, 40)
@@ -223,6 +231,7 @@ func _refresh_hud() -> void:
 	var chance := int(round(GameManager.breakthrough_chance * 100.0))
 	_chance_label.text = tr("HUD_CHANCE") % chance
 	_chance_bar.value = chance
+	_stones_label.text = "Stones: %d" % GameManager.spiritual_stones
 	var alvo := progress_target()
 	var fracao := 0.0 if alvo <= 0.0 else clampf(GameManager.qi / alvo, 0.0, 1.0)
 	_progress_bar.value = fracao * 100.0
@@ -353,7 +362,7 @@ func _layout() -> void:
 	for _tentativa in 8:
 		var faixa := limite - character_side * 0.5 - 8.0
 		var alt_max := (faixa - passo * float(_rings.size() - 1)) / float(_rings.size())
-		alt = minf(alt, maxf(48.0, alt_max))
+		alt = minf(alt, maxf(88.0, alt_max))
 		larg = minf(larg, alt / 0.56)
 		var novo := larg
 		for r in _rings.size():
@@ -361,7 +370,7 @@ func _layout() -> void:
 			novo = minf(novo, (TAU * raio) / float(_rings[r].size()) - passo)
 		if novo <= 0.0:
 			break
-		larg = maxf(48.0, minf(larg, novo))
+		larg = maxf(158.0, minf(larg, novo))
 		alt = larg * 0.56
 	var actual_size := Vector2(larg, alt)
 	# Cada anel precisa de raio para a circunferencia e para nao invadir o anterior.
@@ -378,10 +387,10 @@ func _layout() -> void:
 			var radius := maxf(cursor + alt * 0.5, n * (larg + passo) / TAU)
 			raios.append(radius)
 			cursor = radius + vao - alt * 0.5
-		if raios[raios.size() - 1] + alt * 0.5 <= limite or larg <= 96.0:
+		if raios[raios.size() - 1] + alt * 0.5 <= limite or larg <= 158.0:
 			break
-		larg = maxf(96.0, larg - 4.0)
-		alt = maxf(96.0, larg * 0.56)
+		larg = maxf(158.0, larg - 4.0)
+		alt = maxf(88.0, larg * 0.56)
 		actual_size = Vector2(larg, alt)
 	for r in _rings.size():
 		var ring: Array = _rings[r]
@@ -408,6 +417,18 @@ func _process(_delta: float) -> void:
 		texto = "Tournament: wait %d s" % int(ceil(GameManager.tournament_cooldown))
 	if _cooldown_label.text != texto:
 		_cooldown_label.text = texto
+		_layout()
+	_stones_label.text = "Stones: %d" % GameManager.spiritual_stones
+	# Banner de evento aleatorio com timer.
+	var banner := ""
+	if GameManager.event_name != "":
+		var nome := GameManager.event_name
+		if GameManager.event_timer > 0.0:
+			banner = "Event: %s (%d s)" % [nome, int(ceil(GameManager.event_timer))]
+		else:
+			banner = "Event: %s" % nome
+	if _event_banner_label.text != banner:
+		_event_banner_label.text = banner
 		_layout()
 
 func _show_result(texto: String, cor: Color) -> void:

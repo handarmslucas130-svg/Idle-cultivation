@@ -17,6 +17,7 @@
 | Tournament | Entra no torneio |
 | Explore Ruins | Explora ruínas |
 | Shop | Abre a loja |
+| Spiritual Stones | Abre a tela de pedras espirituais |
 | Pill Crafting | Abre a criação de pílulas |
 | Library | Abre a biblioteca |
 | Dungeon | Abre a masmorra |
