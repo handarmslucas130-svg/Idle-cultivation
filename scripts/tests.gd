@@ -1,5 +1,16 @@
 extends Node
 
+var passou := 0
+var falhou := 0
+
+func checar(nome: String, condicao: bool) -> bool:
+	if condicao:
+		passou += 1
+	else:
+		falhou += 1
+		print("  FALHOU: ", nome)
+	return condicao
+
 func _ready() -> void:
 	var ok := true
 	# Upgrade purchase
@@ -124,10 +135,126 @@ func _ready() -> void:
 	ok = ok and GameManager.MONSTER_RARITIES.has(rarity)
 	ok = ok and GameManager.captured_monsters.size() == before_monsters + 1
 
+	# T-003
+	ok = await _teste_rebind() and ok
+	ok = _teste_slots() and ok
+	ok = _teste_prestigio() and ok
+	ok = _teste_conquista() and ok
+	ok = await _teste_mentor() and ok
+
 	# cleanup
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH + ".bak"))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH + ".tmp"))
 
-	print("TESTS ", "ok" if ok else "FAIL")
-	get_tree().quit(0 if ok else 1)
+	checar("suite anterior", ok)
+	print("TESTS ", "ok" if (ok and falhou == 0) else "FAIL", " — ", passou, " passou, ", falhou, " falhou")
+	get_tree().quit(0 if (ok and falhou == 0) else 1)
+
+func _teste_rebind() -> bool:
+	var ok := true
+	InputManager._define_actions()
+
+	var antes := InputMap.action_get_events(&"cultivate")
+	var em_uso := InputEventKey.new()
+	em_uso.pressed = true
+	em_uso.physical_keycode = KEY_UP
+	ok = checar("rebind recusa tecla ja usada", not InputManager.rebind(&"cultivate", em_uso)) and ok
+	ok = checar("rebind recusado nao mexe na acao", InputMap.action_get_events(&"cultivate") == antes) and ok
+
+	var livre := InputEventKey.new()
+	livre.pressed = true
+	livre.physical_keycode = KEY_J
+	ok = checar("rebind aceita tecla livre", InputManager.rebind(&"cultivate", livre)) and ok
+	var tem_j := false
+	for ev in InputMap.action_get_events(&"cultivate"):
+		if ev is InputEventKey and ev.physical_keycode == KEY_J:
+			tem_j = true
+	ok = checar("acao guarda a tecla nova", tem_j) and ok
+
+	var voltar := InputEventKey.new()
+	voltar.pressed = true
+	voltar.physical_keycode = KEY_SPACE
+	InputManager.rebind(&"cultivate", voltar)
+	return ok
+
+func _teste_slots() -> bool:
+	var ok := true
+	var slot_original := GameManager.current_slot
+
+	GameManager.qi = 111.0
+	SaveManager.save_atomic(SaveManager.slot_path(0), GameManager.capture_state())
+	GameManager.qi = 222.0
+	SaveManager.save_atomic(SaveManager.slot_path(1), GameManager.capture_state())
+	GameManager.qi = 0.0
+
+	GameManager.apply_state(SaveManager.load_save(SaveManager.slot_path(1)))
+	ok = checar("slot 1 devolve o qi dele", is_equal_approx(GameManager.qi, 222.0)) and ok
+
+	GameManager.apply_state(SaveManager.load_save(SaveManager.slot_path(0)))
+	ok = checar("slot 0 continua com o qi dele", is_equal_approx(GameManager.qi, 111.0)) and ok
+
+	GameManager.current_slot = slot_original
+	for i in 2:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.slot_path(i)))
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.slot_path(i) + ".bak"))
+	return ok
+
+func _teste_prestigio() -> bool:
+	var ok := true
+	var ultimo := GameManager.REALMS.size() - 1
+	GameManager.realm_index = ultimo
+	GameManager.level = int(GameManager.REALMS[ultimo]["max_level"])
+	GameManager.qi = 500.0
+	GameManager.prestige_multiplier = 1.0
+	GameManager.prestige_count = 0
+	GameManager.disciples = 3
+
+	ok = checar("prestigio liberado no fim do caminho", GameManager.can_prestige()) and ok
+	ok = checar("prestigio roda", GameManager.prestige()) and ok
+	ok = checar("prestigio zera o qi", GameManager.qi == 0.0) and ok
+	ok = checar("prestigio volta ao reino 1 nivel 1", GameManager.realm_index == 0 and GameManager.level == 1) and ok
+	ok = checar("prestigio dobra o multiplicador", is_equal_approx(GameManager.prestige_multiplier, 2.0)) and ok
+	ok = checar("prestigio conta uma vez", GameManager.prestige_count == 1) and ok
+	ok = checar("prestigio zera os discipulos", GameManager.disciples == 0) and ok
+	ok = checar("prestigio recusado sem requisito", not GameManager.prestige()) and ok
+	return ok
+
+func _teste_conquista() -> bool:
+	var ok := true
+	GameManager.unlocked_achievements.clear()
+	GameManager.achievement_multiplier = 1.0
+	GameManager.qi = 0.0
+
+	GameManager.add_qi(100.0)
+	ok = checar("conquista de 100 qi abre", GameManager.unlocked_achievements.has("qi_100")) and ok
+	ok = checar("conquista de primeiro clique abre", GameManager.unlocked_achievements.has("first_click")) and ok
+	ok = checar("conquista soma multiplicador", GameManager.achievement_multiplier > 1.0) and ok
+
+	var antes := GameManager.achievement_multiplier
+	GameManager.add_qi(1.0)
+	ok = checar("conquista nao soma duas vezes", is_equal_approx(GameManager.achievement_multiplier, antes)) and ok
+	return ok
+
+func _teste_mentor() -> bool:
+	var ok := true
+	var cena: PackedScene = load("res://scenes/mentor.tscn")
+	if cena == null:
+		return checar("cena do mentor carrega", false)
+	var mentor := cena.instantiate()
+	add_child(mentor)
+	await get_tree().process_frame
+
+	mentor._enter_state(mentor.State.QUEST)
+	GameManager.qi = 10.0
+	mentor._on_action()
+	ok = checar("mentor nao paga antes da meta", mentor.state == mentor.State.QUEST) and ok
+
+	GameManager.qi = 150.0
+	mentor._on_action()
+	ok = checar("mentor entrega na meta", mentor.state == mentor.State.REWARD) and ok
+	ok = checar("mentor credita 50 de qi", is_equal_approx(GameManager.qi, 200.0)) and ok
+
+	mentor.queue_free()
+	await get_tree().process_frame
+	return ok
