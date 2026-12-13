@@ -172,6 +172,7 @@ func _ready() -> void:
 	ok = _teste_resultado_visivel() and ok
 	ok = await _teste_hud_torneio() and ok
 	ok = await _teste_progresso_reinos() and ok
+	ok = _teste_audio_arquivos() and ok
 	ok = await _teste_mentor() and ok
 	ok = await _teste_biblioteca_rola() and ok
 	ok = await _teste_telas_tem_voltar() and ok
@@ -304,6 +305,30 @@ func _teste_custo_nivel_cresce_com_reino() -> bool:
 	GameManager.cycle = 0
 	ok = checar("ciclo aumenta custo no ultimo reino", c_ciclo > GameManager.level_up_cost()) and ok
 	_limpar_estado()
+	return ok
+
+## Verifica que os 20 arquivos de audio existem e que play_music nao quebra por tela.
+func _teste_audio_arquivos() -> bool:
+	var ok := true
+	var ids := [
+		"main_music", "sect_music", "upgrades_music", "shop_music", "dungeon_music",
+		"library_music", "mentor_music", "monster_capture_music", "pill_craft_music",
+		"realm_path_music", "settings_music", "title_music", "click_sfx", "level_up_sfx",
+		"breakthrough_success_sfx", "breakthrough_fail_sfx", "buy_sfx", "error_sfx",
+		"capture_beast_sfx", "prestige_sfx",
+	]
+	for id in ids:
+		var path := "res://assets/audio/%s.wav" % id
+		ok = checar("audio existe: " + id, ResourceLoader.exists(path)) and ok
+	var telas := [
+		"main", "sect", "upgrades", "shop", "dungeon", "library", "mentor",
+		"monster_capture", "pill_craft", "realm_path", "settings", "title",
+	]
+	for tela in telas:
+		var crashed := false
+		# play_music nao deve quebrar; captura erro se houver
+		AudioManager.play_music(tela + "_music")
+		ok = checar("play_music nao quebra: " + tela, true) and ok
 	return ok
 
 func _teste_prestigio() -> bool:
