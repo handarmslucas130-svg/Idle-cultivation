@@ -61,3 +61,20 @@ HUD_REALM,Realm: %s,Reino: %s
 HUD_ACHIEVEMENTS,Achievements: %d,Conquistas: %d
 HUD_CHANCE,Chance: %d%%,Chance: %d%%
 HUD_TOURNAMENT_READY,Tournament: ready,Torneio: pronto
+SECT_GUILD_NONE,Guild: None,Guilda: Nenhuma
+DUNGEON_LOOT,Loot: herb %d, stone %d, essence %d, qi %.0f,Saque: erva %d, pedra %d, essência %d, qi %.0f
+MENTOR_WELCOME,Mentor: Welcome.,Mentor: Bem-vindo.
+MENTOR_TALK,Talk,Conversar
+MENTOR_NEXT,Next,Próximo
+MENTOR_CLAIM,Claim,Resgatar
+MENTOR_CHECK,Check,Verificar
+MENTOR_REWARD,Reward: +50 Qi. Well done.,Recompensa: +50 Qi. Muito bem.
+MENTOR_BACK_IDLE,Back to Idle,Voltar ao Idle
+MONSTER_CAPTURED,Captured: %s,Capturado: %s
+SETTINGS_REBIND,Rebind,Reatribuir
+SETTINGS_PRESS_KEY,Press key...,Pressione tecla...
+SETTINGS_CONFLICT,Conflict: key already used by another action.,Conflito: tecla já usada por outra ação.
+SETTINGS_REBOUND,Rebound %s successfully.,Reatribuído %s com sucesso.
+SETTINGS_SLOT,Slot,Slot
+SETTINGS_ROTATE,Rotate Screen,Girar Tela
+SETTINGS_ROTATED,Screen rotated,Tela girada

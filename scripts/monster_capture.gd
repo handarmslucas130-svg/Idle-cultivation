@@ -47,7 +47,7 @@ func _ready() -> void:
 
 func _capture() -> void:
 	var rarity := GameManager.capture_monster()
-	result_lbl.text = "Captured: " + rarity
+	result_lbl.text = tr("MONSTER_CAPTURED") % rarity
 	if _monster_icon:
 		_monster_icon.texture = GameManager.load_image_texture(GameManager.icon_path(rarity))
 	AudioManager.play_success()

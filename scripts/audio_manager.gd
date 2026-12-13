@@ -30,20 +30,24 @@ func _ready() -> void:
 	_load_stream("title_music")
 
 	click_player = AudioStreamPlayer.new()
+	click_player.bus = "UI"
 	click_player.stream = _stream_or("click_sfx", _make_tone(880.0, 0.08))
 	click_player.max_polyphony = 4
 	add_child(click_player)
 
 	success_player = AudioStreamPlayer.new()
+	success_player.bus = "SFX"
 	success_player.stream = _stream_or("level_up_sfx", _make_tone(660.0, 0.15))
 	add_child(success_player)
 
 	error_player = AudioStreamPlayer.new()
+	error_player.bus = "SFX"
 	error_player.stream = _stream_or("error_sfx", _make_tone(220.0, 0.2))
 	add_child(error_player)
 
 	music_player = AudioStreamPlayer.new()
-	music_player.volume_db = -12.0
+	music_player.bus = "Music"
+	music_player.volume_db = -6.0
 	music_player.stream = _stream_or("main_music", null)
 	add_child(music_player)
 
@@ -92,13 +96,27 @@ func play_music(id: String) -> void:
 	var stream: AudioStream = _stream_or(id, null)
 	if stream == null:
 		if music_player.playing:
-			music_player.stop()
+			_fade_out(music_player, 0.3)
 		return
 	if music_player.stream == stream and music_player.playing:
 		return
+	# Crossfade: fade out current, fade in new
+	if music_player.playing:
+		_fade_out(music_player, 0.3)
 	music_player.stream = stream
+	music_player.volume_db = -40.0
 	music_player.pitch_scale = 1.0 + GameManager.realm_index * 0.05 + GameManager.cycle * 0.05
 	music_player.play()
+	_fade_in(music_player, 0.5, -6.0)
+
+func _fade_out(player: AudioStreamPlayer, duration: float) -> void:
+	var tween := create_tween()
+	tween.tween_property(player, "volume_db", -40.0, duration)
+	tween.tween_callback(func(): player.stop())
+
+func _fade_in(player: AudioStreamPlayer, duration: float, target_db: float) -> void:
+	var tween := create_tween()
+	tween.tween_property(player, "volume_db", target_db, duration)
 
 func stop_music() -> void:
 	if music_player:

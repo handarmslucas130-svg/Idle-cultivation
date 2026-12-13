@@ -24,7 +24,7 @@ func _ready() -> void:
 
 func _run() -> void:
 	var loot := GameManager.run_dungeon()
-	result_lbl.text = "Loot: herb %d, stone %d, essence %d, qi %.0f" % [loot["herb"], loot["stone"], loot["essence"], loot["qi"]]
+	result_lbl.text = tr("DUNGEON_LOOT") % [loot["herb"], loot["stone"], loot["essence"], loot["qi"]]
 	AudioManager.play_success()
 	if OS.has_feature("mobile"):
 		Input.vibrate_handheld(50)

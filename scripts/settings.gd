@@ -27,10 +27,7 @@ func _ready() -> void:
 	UIHelper.style_button(back_button)
 
 func _setup_audio_buses() -> void:
-	for bus_name in ["Music", "SFX"]:
-		if AudioServer.get_bus_index(bus_name) == -1:
-			AudioServer.add_bus()
-			AudioServer.set_bus_name(AudioServer.bus_count - 1, bus_name)
+	SaveManager._ensure_audio_buses()
 
 func _build_audio_sliders() -> void:
 	for bus_name in ["Master", "Music", "SFX", "Ambience", "UI", "Voice"]:
@@ -45,7 +42,7 @@ func _build_audio_sliders() -> void:
 		slider.step = 0.01
 		var idx := AudioServer.get_bus_index(bus_name)
 		var db := AudioServer.get_bus_volume_db(idx)
-		slider.value = sqrt(db_to_linear(db))
+		slider.value = db_to_linear(db)
 		slider.value_changed.connect(func(v): _on_volume_changed(bus_name, v))
 		slider.custom_minimum_size.x = 280
 		hb.add_child(slider)
@@ -54,8 +51,8 @@ func _build_audio_sliders() -> void:
 func _on_volume_changed(bus_name: String, value: float) -> void:
 	var idx := AudioServer.get_bus_index(bus_name)
 	var gain := clampf(value, 0.0, 1.0)
-	AudioServer.set_bus_mute(idx, gain <= 0.0)
-	AudioServer.set_bus_volume_linear(idx, gain * gain)
+	AudioServer.set_bus_mute(idx, gain <= 0.001)
+	AudioServer.set_bus_volume_db(idx, linear_to_db(maxf(gain, 0.001)))
 	SaveManager.save_now()
 
 func _build_rebind_list() -> void:
@@ -73,7 +70,7 @@ func _build_rebind_list() -> void:
 		binding_lbl.custom_minimum_size.x = 220
 		hb.add_child(binding_lbl)
 		var btn := Button.new()
-		btn.text = "Rebind"
+		btn.text = tr("SETTINGS_REBIND")
 		btn.pressed.connect(func(): _start_rebind(action, binding_lbl, btn))
 		UIHelper.style_button(btn)
 		hb.add_child(btn)
@@ -88,7 +85,7 @@ func _current_binding_text(action: StringName) -> String:
 
 func _start_rebind(action: StringName, binding_lbl: Label, btn: Button) -> void:
 	_waiting_for = action
-	btn.text = "Press key..."
+	btn.text = tr("SETTINGS_PRESS_KEY")
 	btn.disabled = true
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -101,19 +98,20 @@ func _unhandled_input(event: InputEvent) -> void:
 	_waiting_for = &""
 	var ok := InputManager.rebind(action, event)
 	if not ok:
-		status_label.text = "Conflict: key already used by another action."
+		status_label.text = tr("SETTINGS_CONFLICT")
 	else:
-		status_label.text = "Rebound " + String(action) + " successfully."
+		status_label.text = tr("SETTINGS_REBOUND") % String(action)
 	SaveManager.save_now()
 	var row = _rebind_rows.get(action)
 	if row:
 		row["label"].text = _current_binding_text(action)
-		row["button"].text = "Rebind"
+		row["button"].text = tr("SETTINGS_REBIND")
 		row["button"].disabled = false
+
 func _build_slot_buttons() -> void:
 	var hb := HBoxContainer.new()
 	var lbl := Label.new()
-	lbl.text = "Slot"
+	lbl.text = tr("SETTINGS_SLOT")
 	lbl.custom_minimum_size.x = 160
 	hb.add_child(lbl)
 	for i in 3:
@@ -185,7 +183,7 @@ func _build_option_toggles() -> void:
 
 func _build_rotate_button() -> void:
 	var btn := Button.new()
-	btn.text = "Rotate Screen"
+	btn.text = tr("SETTINGS_ROTATE")
 	btn.custom_minimum_size = Vector2(0, 64)
 	btn.pressed.connect(_rotate_screen)
 	UIHelper.style_button(btn)
@@ -202,7 +200,7 @@ func _rotate_screen() -> void:
 	else:
 		var size := DisplayServer.window_get_size()
 		DisplayServer.window_set_size(Vector2i(size.y, size.x))
-	status_label.text = "Screen rotated"
+		status_label.text = tr("SETTINGS_ROTATED")
 
 func _on_option_toggled(key: String, value: bool) -> void:
 	GameManager.set(key, value)

@@ -31,22 +31,22 @@ func _enter_state(new_state: State) -> void:
 	_duck_music(state == State.TALKING)
 	match state:
 		State.IDLE:
-			label.text = "Mentor: Welcome."
-			action_button.text = "Talk"
+			label.text = tr("MENTOR_WELCOME")
+			action_button.text = tr("MENTOR_TALK")
 		State.TALKING:
 			if dialogue_index < dialogue_lines.size():
 				label.text = "Mentor: " + dialogue_lines[dialogue_index]
-				action_button.text = "Next"
+				action_button.text = tr("MENTOR_NEXT")
 			else:
 				dialogue_index = 0
 				_enter_state(State.QUEST)
 		State.QUEST:
 			label.text = "Quest: Reach " + str(int(quest_target)) + " Qi. Current: " + str(snapped(GameManager.qi, 0.01))
-			action_button.text = "Claim" if GameManager.qi >= quest_target else "Check"
+			action_button.text = tr("MENTOR_CLAIM") if GameManager.qi >= quest_target else tr("MENTOR_CHECK")
 		State.REWARD:
 			GameManager.add_qi(50.0)
-			label.text = "Reward: +50 Qi. Well done."
-			action_button.text = "Back to Idle"
+			label.text = tr("MENTOR_REWARD")
+			action_button.text = tr("MENTOR_BACK_IDLE")
 			action_button.pressed.disconnect(_on_action)
 			action_button.pressed.connect(func(): _enter_state(State.IDLE))
 
