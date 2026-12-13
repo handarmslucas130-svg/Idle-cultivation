@@ -59,43 +59,26 @@ func load_save(path: String) -> Dictionary:
 				data["version"] = int(data["version"])
 				if data["version"] > SAVE_VERSION:
 					return {}
-				# migrate
-				var v := int(data["version"])
-				while v < SAVE_VERSION:
-					if v == 1:
-						data["materials"] = {"herb": 0, "stone": 0, "essence": 0}
-						data["pills"] = {"qi_pill": 0, "breakthrough_pill": 0}
-						data["learned_techniques"] = []
-						data["captured_monsters"] = []
-						data["dungeon_loot"] = []
-					elif v == 2:
-						# migrate v2 -> v3: mastery fields
-						if not data.has("breakthrough_mastery"):
-							data["breakthrough_mastery"] = 0
-						if not data.has("prestige_count"):
-							data["prestige_count"] = 0
-						if not data.has("max_realm_reached"):
-							data["max_realm_reached"] = 0
-					elif v == 3:
-						# migrate v3 -> v4: reincarnation + meditation
-						if not data.has("reincarnation_count"):
-							data["reincarnation_count"] = 0
-						if not data.has("reincarnation_multiplier"):
-							data["reincarnation_multiplier"] = 1.0
-						if not data.has("meditation_level"):
-							data["meditation_level"] = 0
-						if not data.has("meditation_points"):
-							data["meditation_points"] = 0.0
-					elif v == 4:
-						# migrate v4 -> v5: spirit root + tribulation
-						if not data.has("spirit_root"):
-							data["spirit_root"] = "none"
-						if not data.has("tribulation_count"):
-							data["tribulation_count"] = 0
-						if not data.has("tribulation_multiplier"):
-							data["tribulation_multiplier"] = 1.0
-					v += 1
-					data["version"] = v
+				# consolidated migration to current SAVE_VERSION
+				var v := int(data.get("version", 1))
+				if v <= 1:
+					data["materials"] = data.get("materials", {"herb": 0, "stone": 0, "essence": 0})
+					data["pills"] = data.get("pills", {"qi_pill": 0, "breakthrough_pill": 0})
+					data["learned_techniques"] = data.get("learned_techniques", [])
+					data["captured_monsters"] = data.get("captured_monsters", [])
+					data["dungeon_loot"] = data.get("dungeon_loot", [])
+				# ensure all newer fields exist (v2 -> v5)
+				data["breakthrough_mastery"] = int(data.get("breakthrough_mastery", 0))
+				data["prestige_count"] = int(data.get("prestige_count", 0))
+				data["max_realm_reached"] = int(data.get("max_realm_reached", 0))
+				data["reincarnation_count"] = int(data.get("reincarnation_count", 0))
+				data["reincarnation_multiplier"] = float(data.get("reincarnation_multiplier", 1.0))
+				data["meditation_level"] = int(data.get("meditation_level", 0))
+				data["meditation_points"] = float(data.get("meditation_points", 0.0))
+				data["spirit_root"] = str(data.get("spirit_root", "none"))
+				data["tribulation_count"] = int(data.get("tribulation_count", 0))
+				data["tribulation_multiplier"] = float(data.get("tribulation_multiplier", 1.0))
+				data["version"] = SAVE_VERSION
 				return data
 	return {}
 

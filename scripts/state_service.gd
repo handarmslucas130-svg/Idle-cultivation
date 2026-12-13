@@ -7,7 +7,7 @@ func _init(game_manager: Node) -> void:
 
 func capture_state() -> Dictionary:
 	return {
-		"version": 2,
+		"version": SaveManager.SAVE_VERSION,
 		"qi": gm.qi,
 		"realm_index": gm.realm_index,
 		"level": gm.level,

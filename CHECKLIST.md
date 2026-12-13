@@ -75,6 +75,11 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] C29: Meditação (gasto de Qi para bônus passivo)
 - [x] C30: Raiz espiritual (escolha de elemento)
 - [x] C31: Tribulação (desafio com multiplicador)
+- [x] C32: Cena jogável de Reencarnação (reincarnation.tscn) + entrada no menu radial
+- [x] C33: Cena jogável de Meditação (meditation.tscn) + entrada no menu radial
+- [x] C34: Cena jogável de Raiz Espiritual (spirit_root.tscn) + entrada no menu radial
+- [x] C35: Cena jogável de Tribulação (tribulation.tscn) + entrada no menu radial
+- [x] C36: Consolidação das migrações de save (save_manager.gd) + capture_state v5
 
 ## Imagens (gerar + auditar)
 - [x] D1: Gerar ícones para mecânicas novas
@@ -90,6 +95,7 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] E4: Rodar focus_check
 - [x] E5: Rodar offline_test
 - [x] E6: Rodar settings_test
+- [x] E7: Suíte completa re-executada (245 passou, 0 falhou) após cenas/migração
 
 ## Documentação
 - [x] F1: Atualizar docs/menu_options.md

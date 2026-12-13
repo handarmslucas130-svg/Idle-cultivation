@@ -138,6 +138,23 @@ SETTINGS_COLORBLIND_DEUT,Deuteranopia,Deuteranopia
 SETTINGS_COLORBLIND_TRIT,Tritanopia,Tritanopia
 ACCESSIBILITY,Accessibility,Acessibilidade
 SCREEN_MASTERY,Mastery,Maestria
-LABEL_REALM_MASTERY,Realm Mastery: 0 (passive x0.00),Maestria de Reino: 0 (passivo x0.00)
-LABEL_BREAKTHROUGH_MASTERY,Breakthrough Mastery: 0 (click x0.00),Maestria de Avanço: 0 (clique x0.00)
-LABEL_PRESTIGE_MASTERY,Prestige Mastery: 0 (all x0.00),Maestria de Prestígio: 0 (tudo x0.00)
+LABEL_REALM_MASTERY,Realm Mastery: %d (passive x%.2f),Maestria de Reino: %d (passivo x%.2f)
+LABEL_BREAKTHROUGH_MASTERY,Breakthrough Mastery: %d (click x%.2f),Maestria de Avanço: %d (clique x%.2f)
+LABEL_PRESTIGE_MASTERY,Prestige Mastery: %d (all x%.2f),Maestria de Prestígio: %d (tudo x%.2f)
+SCREEN_REINCARNATION,Reincarnation,Reencarnação
+LABEL_REINCARNATION,Reincarnation: %d (mult x%.2f),Reencarnação: %d (mult x%.2f)
+BTN_REINCARNATE,Reincarnate,Reencarnar
+SCREEN_MEDITATION,Meditation,Meditação
+LABEL_MEDITATION,Meditation Level: %d (pts %.1f),Meditação Nível: %d (pts %.1f)
+BTN_MEDITATE,Meditate,Meditar
+SCREEN_SPIRIT_ROOT,Spirit Root,Raiz Espiritual
+LABEL_SPIRIT_ROOT_CURRENT,Spirit Root: %s,Raiz Espiritual: %s
+LABEL_SPIRIT_ROOT_CHOOSE,Choose a spirit root,Escolha uma raiz espiritual
+BTN_ROOT_WOOD,Wood,Madeira
+BTN_ROOT_FIRE,Fire,Fogo
+BTN_ROOT_WATER,Water,Água
+BTN_ROOT_EARTH,Earth,Terra
+BTN_ROOT_METAL,Metal,Metal
+SCREEN_TRIBULATION,Tribulation,Tribulação
+LABEL_TRIBULATION,Tribulation: %d (mult x%.2f),Tribulação: %d (mult x%.2f)
+BTN_TRIBULATION,Tribulation,Tribulação
