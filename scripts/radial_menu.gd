@@ -162,10 +162,10 @@ func _build_hud() -> void:
 	box.add_child(chance_row)
 	_cooldown_label = _make_hud_label("Tournament: ready")
 	box.add_child(_cooldown_label)
+	# Altura fixa: a linha de resultado nunca muda o tamanho do HUD nem move os botoes.
 	_result_label = _make_hud_label("")
-	_result_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_result_label.clip_text = false
-	_result_label.visible = false
+	_result_label.custom_minimum_size = Vector2(0, 40)
+	_result_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	box.add_child(_result_label)
 
 func _make_hud_label(text: String) -> Label:
@@ -284,12 +284,9 @@ func _show_result(texto: String, cor: Color) -> void:
 	var serial := _result_serial
 	_result_label.text = texto
 	_result_label.add_theme_color_override("font_color", cor)
-	_result_label.visible = true
-	_layout()
 	await get_tree().create_timer(4.0).timeout
 	if serial == _result_serial and _result_label != null:
-		_result_label.visible = false
-		_layout()
+		_result_label.text = ""
 
 func _run_tournament() -> void:
 	var preview := GameManager.tournament_preview()
