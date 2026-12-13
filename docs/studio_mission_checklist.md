@@ -74,6 +74,6 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [ ] I3: Prestígio em tiers (cascata de moedas)
 - [ ] I4: Treinamento de feras (evolução)
 - [ ] I5: Tema escuro/claro
-- [ ] I6: Onboarding/tutorial
+- [x] I6: Onboarding/tutorial
 - [x] I7: Estatísticas do jogador
 - [ ] I8: Gráfico de progresso ao longo do tempo
