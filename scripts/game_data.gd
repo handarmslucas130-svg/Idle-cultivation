@@ -105,6 +105,12 @@ const ICON_PATHS := {
 	"stats": "res://assets/images/icon_stats.png",
 }
 
+const PRESTIGE_TIERS := {
+	"tier_passive": {"name": "Tier Passive", "cost": 1, "effect": "passive", "value": 0.5},
+	"tier_click": {"name": "Tier Click", "cost": 1, "effect": "click", "value": 1.0},
+	"tier_crit": {"name": "Tier Crit", "cost": 2, "effect": "crit", "value": 0.05},
+}
+
 const ACHIEVEMENTS := {
 	"first_click": {"qi": 1.0},
 	"qi_100": {"qi": 100.0},

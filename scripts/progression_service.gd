@@ -67,6 +67,7 @@ func prestige() -> bool:
 	if not can_prestige():
 		return false
 	gm.prestige_count += 1
+	gm.ascension_points += 1
 	gm.prestige_multiplier *= 2.0
 	gm.memory_multiplier += 0.25
 	gm.qi = 0.0
@@ -87,6 +88,8 @@ func prestige() -> bool:
 	gm.technique_click_bonus = 0.0
 	gm.technique_passive_bonus = 0.0
 	gm._passive_timer = 0.0
+	for sk in gm.learned_skills:
+		gm._apply_skill(sk)
 	gm._check_achievements()
 	gm.prestiged.emit()
 	gm.qi_changed.emit(gm.qi)

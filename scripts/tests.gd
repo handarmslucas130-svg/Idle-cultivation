@@ -50,6 +50,8 @@ func _limpar_estado() -> void:
 	GameManager.achievement_bonus = 0.0
 	GameManager.current_zone = "none"
 	GameManager.learned_skills = []
+	GameManager.ascension_points = 0
+	GameManager.prestige_tiers = {}
 	GameManager.total_clicks = 0
 	GameManager.total_qi_earned = 0.0
 	GameManager.max_realm_reached = 0
@@ -207,6 +209,7 @@ func _ready() -> void:
 	ok = _teste_eventos_aleatorios() and ok
 	ok = _teste_zonas() and ok
 	ok = _teste_skill_tree() and ok
+	ok = _teste_prestige_tiers() and ok
 
 	# cleanup
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH))
@@ -782,6 +785,24 @@ func _teste_skill_tree() -> bool:
 	GameManager.spiritual_stones = 10
 	ok = checar("unlock crit skill com stones", GameManager.unlock_skill("sk_crit")) and ok
 	ok = checar("stones descontadas", GameManager.spiritual_stones == 5) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_prestige_tiers() -> bool:
+	var ok := true
+	_limpar_estado()
+	GameManager.click_power = 5.0
+	GameManager.passive_rate = 1.0
+	GameManager.critical_chance = 0.0
+	GameManager.ascension_points = 3
+	var before_cp := GameManager.click_power
+	ok = checar("compra tier click", GameManager.buy_prestige_tier("tier_click")) and ok
+	ok = checar("ponto gasto", GameManager.ascension_points == 2) and ok
+	ok = checar("click aumentou", is_equal_approx(GameManager.click_power, before_cp + 1.0)) and ok
+	ok = checar("contagem tier", GameManager.has_prestige_tier("tier_click") == 1) and ok
+	# insufficient points
+	GameManager.ascension_points = 0
+	ok = checar("pontos insuficientes falha", not GameManager.buy_prestige_tier("tier_crit")) and ok
 	_limpar_estado()
 	return ok
 

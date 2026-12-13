@@ -117,3 +117,9 @@ SKILL_SK_CRIT,Crit Boost,Impulso Crítico
 SKILL_SK_COMBO,Combo Boost,Impulso de Combo
 BTN_UNLOCK,Unlock,Desbloquear
 LABEL_LEARNED,Learned,Aprendido
+SCREEN_PRESTIGE_TIERS,Prestige Tiers,Tiers de Prestígio
+LABEL_ASCENSION_POINTS,Ascension Points: %d,Pontos de Ascensão: %d
+TIER_TIER_PASSIVE,Tier Passive,Tier Passivo
+TIER_TIER_CLICK,Tier Click,Tier Clique
+TIER_TIER_CRIT,Tier Crit,Tier Crítico
+BTN_BUY,Buy,Comprar

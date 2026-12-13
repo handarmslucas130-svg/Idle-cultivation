@@ -49,6 +49,8 @@ var max_realm_reached: int = 0
 var tutorial_seen: bool = false
 var current_zone: String = "none"
 var learned_skills: Array = []
+var ascension_points: int = 0
+var prestige_tiers: Dictionary = {}
 var best_qi: float = 0.0
 var best_realm: int = 0
 var beasts: Array = []
@@ -319,3 +321,25 @@ func apply_learned_skills() -> void:
 	for id in learned_skills:
 		# re-apply is avoided by resetting base; instead apply only if not already
 		pass
+
+func buy_prestige_tier(id: String) -> bool:
+	var def: Dictionary = GameData.PRESTIGE_TIERS.get(id, {})
+	if def.is_empty():
+		return false
+	var cost: int = int(def.get("cost", 1))
+	if ascension_points < cost:
+		return false
+	ascension_points -= cost
+	var count: int = int(prestige_tiers.get(id, 0)) + 1
+	prestige_tiers[id] = count
+	match String(def.get("effect", "")):
+		"passive":
+			passive_rate += float(def.get("value", 0.0))
+		"click":
+			click_power += float(def.get("value", 0.0))
+		"crit":
+			critical_chance += float(def.get("value", 0.0))
+	return true
+
+func has_prestige_tier(id: String) -> int:
+	return int(prestige_tiers.get(id, 0))
