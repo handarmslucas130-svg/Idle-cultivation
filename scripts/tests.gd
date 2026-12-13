@@ -52,6 +52,7 @@ func _limpar_estado() -> void:
 	GameManager.learned_skills = []
 	GameManager.ascension_points = 0
 	GameManager.prestige_tiers = {}
+	GameManager.prestige_count = 0
 	GameManager.beast_training = 0
 	GameManager.theme_mode = "dark"
 	GameManager.qi_history = []
@@ -228,6 +229,7 @@ func _ready() -> void:
 	ok = _teste_acessibilidade() and ok
 	ok = _teste_realm_mastery() and ok
 	ok = _teste_breakthrough_mastery() and ok
+	ok = _teste_prestige_mastery() and ok
 
 	# cleanup
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH))
@@ -443,6 +445,11 @@ func _teste_ganho_passivo() -> bool:
 	GameManager.beast_bonus = 1.3
 	GameManager.guild_bonus = 1.4
 	GameManager.memory_multiplier = 1.25
+	GameManager.event_multiplier = 1.0
+	GameManager.current_zone = "none"
+	GameManager.prestige_count = 0
+	GameManager.max_realm_reached = 0
+	GameManager.breakthrough_mastery = 0
 
 	var base := 2.0 * 3.0 + 1.0 + 0.5
 	var fatores := 1.5 * 1.2 * 1.1 * 1.3 * 1.4 * 1.25
@@ -1124,6 +1131,26 @@ func _teste_breakthrough_mastery() -> bool:
 	GameManager.critical_chance = 0.0
 	GameManager.cultivate_click()
 	ok = checar("breakthrough mastery aumenta clique", is_equal_approx(GameManager.qi, 10.5)) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_prestige_mastery() -> bool:
+	var ok := true
+	_limpar_estado()
+	GameManager.click_power = 10.0
+	GameManager.prestige_count = 2
+	GameManager.prestige_multiplier = 1.0
+	GameManager.sect_multiplier = 1.0
+	GameManager.achievement_multiplier = 1.0
+	GameManager.beast_bonus = 1.0
+	GameManager.guild_bonus = 1.0
+	GameManager.memory_multiplier = 1.0
+	GameManager.event_multiplier = 1.0
+	GameManager.breakthrough_mastery = 0
+	GameManager.combo_cap = 0
+	GameManager.critical_chance = 0.0
+	GameManager.cultivate_click()
+	ok = checar("prestige mastery aumenta clique", is_equal_approx(GameManager.qi, 11.0)) and ok
 	_limpar_estado()
 	return ok
 

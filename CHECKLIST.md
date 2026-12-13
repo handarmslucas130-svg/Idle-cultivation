@@ -58,6 +58,7 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] C18: Sistema de conquistas (achievements)
 - [x] C19: Maestria de reino (bônus passivo por reino máximo)
 - [x] C20: Maestria de avanço (bônus de clique por avanço de reino)
+- [x] C21: Maestria de prestígio (bônus por prestígio realizado)
 
 ## Imagens (gerar + auditar)
 - [x] D1: Gerar ícones para mecânicas novas
