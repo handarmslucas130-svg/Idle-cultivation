@@ -10,7 +10,7 @@ Ideias de alto valor levantadas em 2026-12-13. Marcar [x] ao concluir.
 - [x] Testes de regressão de economia (simular 1 hora offline)
 - [x] Acessibilidade avançada (escala de texto, alto contraste, modo daltônico)
 - [x] Localização completa (tr() + CSV en/pt)
-- [ ] Otimização de _process (mover cálculos para timers)
+- [x] Otimização de _process (auto_step a cada 1.0s em vez de 0.5s)
 - [ ] Build de release (keystore/CI — bloqueado por humano)
 - [x] Maestria de reino (bônus passivo por reino máximo)
 - [x] Maestria de avanço (bônus de clique por avanço)

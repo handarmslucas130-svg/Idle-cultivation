@@ -33,7 +33,7 @@ func process(delta: float) -> void:
 		gm._auto_click_timer = 0.0
 		gm.cultivate_click()
 	gm._auto_timer += delta
-	if gm._auto_timer >= 0.5:
+	if gm._auto_timer >= 1.0:
 		gm._auto_timer = 0.0
 		auto_step()
 	gm._dungeon_timer += delta
