@@ -3,6 +3,10 @@ extends SceneTree
 const KEYBOARD_ONLY := []
 
 func _initialize() -> void:
+	# Sem isso o InputMap pode estar vazio quando o script roda sozinho.
+	var im := get_root().get_node_or_null("InputManager")
+	if im != null:
+		im._define_actions()
 	var problems := PackedStringArray()
 	var actions := InputMap.get_actions().filter(func(a): return not String(a).begins_with("ui_"))
 	for i in actions.size():
