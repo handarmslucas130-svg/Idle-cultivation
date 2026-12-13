@@ -35,7 +35,7 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] B1: Listar skills disponíveis
 - [x] B2: Identificar lacunas
 - [x] B3: Recomendar skills
-- [ ] B4: Instalar skills aprovadas
+- [x] B4: Instalar skills aprovadas (godot-gdscript, godot-ui-control, godot-nodes-scenes, godot-resources, godot-animation)
 
 ## Mecânicas funcionais
 - [x] C1: Recompensa diária (streak de login)
