@@ -23,6 +23,7 @@ func _ready() -> void:
 	_build_option_toggles()
 	_build_rotate_button()
 	_build_theme_button()
+	_build_accessibility_section()
 	InputManager._define_actions()
 	back_button.grab_focus()
 	UIHelper.style_button(back_button)
@@ -214,6 +215,62 @@ func _rotate_screen() -> void:
 		var size := DisplayServer.window_get_size()
 		DisplayServer.window_set_size(Vector2i(size.y, size.x))
 		status_label.text = tr("SETTINGS_ROTATED")
+
+func _build_accessibility_section() -> void:
+	var lbl := Label.new()
+	lbl.text = "Accessibility"
+	$Scroll/VBox.add_child(lbl)
+	# high contrast toggle
+	var hb := HBoxContainer.new()
+	var l1 := Label.new()
+	l1.text = "High Contrast"
+	l1.custom_minimum_size.x = 220
+	hb.add_child(l1)
+	var cb := CheckBox.new()
+	cb.button_pressed = GameManager.high_contrast
+	cb.toggled.connect(func(v):
+		GameManager.high_contrast = v
+		GameManager.apply_accessibility()
+		SaveManager.save_now()
+		status_label.text = "Option updated")
+	hb.add_child(cb)
+	$Scroll/VBox.add_child(hb)
+	# text scale slider
+	var hb2 := HBoxContainer.new()
+	var l2 := Label.new()
+	l2.text = "Text Scale"
+	l2.custom_minimum_size.x = 220
+	hb2.add_child(l2)
+	var slider := HSlider.new()
+	slider.min_value = 0.8
+	slider.max_value = 1.6
+	slider.step = 0.1
+	slider.value = GameManager.text_scale
+	slider.custom_minimum_size.x = 280
+	slider.value_changed.connect(func(v):
+		GameManager.text_scale = float(v)
+		GameManager.apply_accessibility()
+		SaveManager.save_now())
+	hb2.add_child(slider)
+	$Scroll/VBox.add_child(hb2)
+	# colorblind mode buttons
+	var hb3 := HBoxContainer.new()
+	var l3 := Label.new()
+	l3.text = "Colorblind Mode"
+	l3.custom_minimum_size.x = 220
+	hb3.add_child(l3)
+	for mode in ["none", "protanopia", "deuteranopia", "tritanopia"]:
+		var btn := Button.new()
+		btn.text = mode
+		btn.custom_minimum_size = Vector2(120, 64)
+		btn.pressed.connect(func(m = mode):
+			GameManager.colorblind_mode = m
+			GameManager.apply_accessibility()
+			SaveManager.save_now()
+			status_label.text = "Option updated")
+		UIHelper.style_button(btn)
+		hb3.add_child(btn)
+	$Scroll/VBox.add_child(hb3)
 
 func _on_option_toggled(key: String, value: bool) -> void:
 	GameManager.set(key, value)

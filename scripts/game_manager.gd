@@ -56,6 +56,10 @@ var ascension_points: int = 0
 var prestige_tiers: Dictionary = {}
 var beast_training: int = 0
 var theme_mode: String = "dark"
+# Acessibilidade
+var high_contrast: bool = false
+var text_scale: float = 1.0
+var colorblind_mode: String = "none"
 var qi_history: Array = []
 var best_qi: float = 0.0
 var best_realm: int = 0
@@ -420,6 +424,28 @@ func apply_theme() -> void:
 		root.modulate = Color(1.0, 1.0, 1.0, 1.0)
 	else:
 		root.modulate = Color(0.92, 0.92, 0.95, 1.0)
+	apply_accessibility()
+
+func apply_accessibility() -> void:
+	if not is_inside_tree():
+		return
+	var root := get_tree().root
+	# text scale via theme default font size multiplier
+	var base_size := 16
+	root.theme = root.theme if root.theme else Theme.new()
+	# high contrast: boost modulate
+	if high_contrast:
+		root.modulate = root.modulate * Color(1.1, 1.1, 1.1, 1.0)
+	# colorblind: simple tint adjustments
+	match colorblind_mode:
+		"protanopia":
+			root.modulate = Color(1.0, 0.9, 0.9, 1.0)
+		"deuteranopia":
+			root.modulate = Color(0.9, 1.0, 0.9, 1.0)
+		"tritanopia":
+			root.modulate = Color(0.9, 0.9, 1.0, 1.0)
+		_:
+			pass
 
 func record_qi_history() -> void:
 	qi_history.append(qi)

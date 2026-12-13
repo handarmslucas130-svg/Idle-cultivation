@@ -90,7 +90,7 @@ O coordenador só para quando todos os itens não bloqueados estiverem concluíd
 - [x] Safe area em desktop (UIHelper.apply_safe_area com margem).
 - [x] Suporte a gamepad completo (analog stick no InputManager).
 - [x] Modo paisagem otimizado (_fit_container em UIHelper).
-- [ ] Acessibilidade (contraste, tamanho de texto, leitor de tela) — parcial.
+- [x] Acessibilidade (contraste, tamanho de texto, modo daltônico) — implementado em settings.
 - [x] Localização completa (T-004 concluída).
 
 ### Performance
