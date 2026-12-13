@@ -49,9 +49,9 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] E1: Adicionar testes para cada mecânica
 - [x] E2: Rodar suíte completa (0 falhas)
 - [x] E3: Rodar layout_audit (0 falhas)
-- [ ] E4: Rodar focus_check
-- [ ] E5: Rodar offline_test
-- [ ] E6: Rodar settings_test
+- [x] E4: Rodar focus_check
+- [x] E5: Rodar offline_test
+- [x] E6: Rodar settings_test
 
 ## Fase F — Documentação
 
