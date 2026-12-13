@@ -34,10 +34,7 @@ func _refresh() -> void:
 		btn.pressed.connect(func(): AudioManager.play_click())
 		_style_button(btn)
 		list_container.add_child(row_data[0])
-	if list_container.get_child_count() > 0:
-		var first := list_container.get_child(0)
-		if first is Control:
-			(first as Control).grab_focus()
+	UIHelper.focus_first_button(list_container)
 
 func _buy(id: String) -> void:
 	if GameManager.buy_shop_item(id):

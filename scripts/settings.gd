@@ -118,6 +118,7 @@ func _build_slot_buttons() -> void:
 	for i in 3:
 		var btn := Button.new()
 		btn.text = str(i)
+		btn.custom_minimum_size = Vector2(96, 96)
 		btn.icon = GameManager.load_image_texture(GameManager.icon_path("slot_icon"))
 		btn.pressed.connect(func(): _switch_slot(i))
 		_style_button(btn)
@@ -142,6 +143,7 @@ func _build_locale_buttons() -> void:
 	for loc in ["en", "pt"]:
 		var btn := Button.new()
 		btn.text = loc
+		btn.custom_minimum_size = Vector2(96, 96)
 		btn.pressed.connect(func(): _switch_locale(loc))
 		_style_button(btn)
 		hb.add_child(btn)

@@ -29,10 +29,7 @@ func _refresh() -> void:
 		)
 		_style_button(row_data[1])
 		list_container.add_child(row_data[0])
-	if list_container.get_child_count() > 0:
-		var first := list_container.get_child(0)
-		if first is Control:
-			(first as Control).grab_focus()
+	UIHelper.focus_first_button(list_container)
 
 func _learn(id: String) -> void:
 	GameManager.learn_technique(id)

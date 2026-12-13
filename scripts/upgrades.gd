@@ -12,10 +12,7 @@ func _ready() -> void:
 	back_button.grab_focus()
 	GameManager.qi_changed.connect(func(_q): _refresh())
 	_refresh()
-	if list_container.get_child_count() > 0:
-		var first := list_container.get_child(0)
-		if first is Control:
-			(first as Control).grab_focus()
+	UIHelper.focus_first_button(list_container)
 
 func _refresh() -> void:
 	for c in list_container.get_children():

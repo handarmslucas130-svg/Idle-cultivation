@@ -29,9 +29,7 @@ UIScale="*res://scripts/ui_autoscale.gd"
 
 [gui]
 
-theme/default_font_size=60
-theme/default_font_outline_size=5
-theme/default_font_outline_color=Color(0, 0, 0, 1)
+theme/custom="res://assets/theme.tres"
 
 [rendering]
 

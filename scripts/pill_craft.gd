@@ -1,15 +1,15 @@
 extends Control
 
 @onready var bg: TextureRect = $BG
-@onready var mats_lbl: Label = $VBox/Mats
-@onready var list_container: VBoxContainer = $VBox/List
-@onready var back_button: Button = $VBox/BackButton
+@onready var mats_lbl: Label = $Scroll/VBox/Mats
+@onready var list_container: VBoxContainer = $Scroll/VBox/List
+@onready var back_button: Button = $Scroll/VBox/BackButton
 
 var _mat_labels: Dictionary = {}
 
 func _ready() -> void:
 	bg.texture = GameManager.load_image_texture("res://assets/images/pill_craft_bg.jpg")
-	UIHelper.apply_safe_area(self, $VBox)
+	UIHelper.apply_safe_area(self, $Scroll)
 	modulate.a = 0.0
 	var tw := create_tween()
 	tw.tween_property(self, "modulate:a", 1.0, 0.25)
@@ -33,8 +33,8 @@ func _ready() -> void:
 		box.add_child(lbl)
 		_mat_labels[pair["key"]] = lbl
 		mats_row.add_child(box)
-	$VBox.add_child(mats_row)
-	$VBox.move_child(mats_row, 2)
+	$Scroll/VBox.add_child(mats_row)
+	$Scroll/VBox.move_child(mats_row, 2)
 	GameManager.qi_changed.connect(func(_q): _refresh())
 	_refresh()
 	back_button.grab_focus()
@@ -52,40 +52,47 @@ func _refresh() -> void:
 	for id in GameManager.PILL_RECIPES:
 		var recipe = GameManager.PILL_RECIPES[id]
 		var hb := HBoxContainer.new()
+		hb.add_theme_constant_override("separation", 16)
 		var icon := TextureRect.new()
-		icon.custom_minimum_size = Vector2(48, 48)
+		icon.custom_minimum_size = Vector2(96, 96)
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		icon.texture = GameManager.load_image_texture(GameManager.icon_path(id))
 		hb.add_child(icon)
+		var info := VBoxContainer.new()
+		info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var name_lbl := Label.new()
 		name_lbl.text = recipe["name"] + " (x%d)" % GameManager.pills.get(id,0)
-		name_lbl.custom_minimum_size.x = 200
-		hb.add_child(name_lbl)
+		name_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		name_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		info.add_child(name_lbl)
 		var mats: Dictionary = recipe["materials"]
 		var mat_lbl := Label.new()
 		var parts := []
 		for m in mats:
 			parts.append("%s:%d" % [m, mats[m]])
 		mat_lbl.text = "Needs: " + ", ".join(parts)
-		mat_lbl.custom_minimum_size.x = 200
-		hb.add_child(mat_lbl)
+		mat_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		mat_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		info.add_child(mat_lbl)
+		hb.add_child(info)
+		var actions := VBoxContainer.new()
+		actions.add_theme_constant_override("separation", 8)
 		var btn := Button.new()
 		btn.text = "Craft"
+		btn.custom_minimum_size = Vector2(200, 96)
 		btn.pressed.connect(func(): _craft(id))
 		_style_button(btn)
-		hb.add_child(btn)
+		actions.add_child(btn)
 		var use_btn := Button.new()
 		use_btn.text = "Use"
+		use_btn.custom_minimum_size = Vector2(200, 96)
 		use_btn.disabled = GameManager.pills.get(id,0) <= 0
 		use_btn.pressed.connect(func(): _use(id))
 		_style_button(use_btn)
-		hb.add_child(use_btn)
+		actions.add_child(use_btn)
+		hb.add_child(actions)
 		list_container.add_child(hb)
-	if list_container.get_child_count() > 0:
-		var first := list_container.get_child(0)
-		if first is Control:
-			(first as Control).grab_focus()
 
 func _craft(id: String) -> void:
 	if GameManager.craft_pill(id):

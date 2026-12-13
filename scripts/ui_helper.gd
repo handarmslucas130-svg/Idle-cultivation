@@ -18,6 +18,22 @@ static func apply_safe_area(root: Control, container: Control) -> void:
 	container.offset_right -= int((win.end.x - inner.end.x) * to_ui.x)
 	container.offset_bottom -= int((win.end.y - inner.end.y) * to_ui.y)
 
+static func focus_first_button(container: Node) -> void:
+	for no in container.get_children():
+		var achado := _first_button(no)
+		if achado != null:
+			achado.grab_focus()
+			return
+
+static func _first_button(no: Node) -> Button:
+	if no is Button:
+		return no
+	for filho in no.get_children():
+		var achado := _first_button(filho)
+		if achado != null:
+			return achado
+	return null
+
 static func build_row(icon_tex: Texture2D, title: String, subtitle: String, action_text: String, action: Callable, disabled: bool = false) -> Array:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)

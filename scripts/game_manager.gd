@@ -72,7 +72,9 @@ const ICON_PATHS := {
 	"sword_art": "res://assets/images/tech_sword_art.png",
 	"meditation": "res://assets/images/tech_meditation.png",
 	"click": "res://assets/images/up_click.png",
+	"click_power": "res://assets/images/up_click.png",
 	"passive": "res://assets/images/up_passive.png",
+	"passive_rate": "res://assets/images/up_passive.png",
 	"sect": "res://assets/images/up_sect.png",
 	"sect_bonus": "res://assets/images/up_sect.png",
 	"auto_clicker": "res://assets/images/up_auto.png",
@@ -167,8 +169,13 @@ var _passive_timer: float = 0.0
 
 var _texture_cache: Dictionary = {}
 func load_image_texture(path: String) -> Texture2D:
+	if path.is_empty():
+		return null
 	if _texture_cache.has(path):
 		return _texture_cache[path]
+	if not ResourceLoader.exists(path) and not FileAccess.file_exists(path):
+		push_warning("imagem nao encontrada: " + path)
+		return null
 	var res := load(path)
 	if res is Texture2D:
 		_texture_cache[path] = res
