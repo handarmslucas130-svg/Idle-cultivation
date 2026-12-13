@@ -129,3 +129,11 @@ BTN_TRAIN,Train,Treinar
 SETTINGS_THEME,Toggle Theme,Alternar Tema
 SCREEN_PROGRESS_CHART,Progress Chart,Gráfico de Progresso
 LABEL_NO_DATA,No data yet.,Sem dados ainda.
+SETTINGS_HIGH_CONTRAST,High Contrast,Alto Contraste
+SETTINGS_TEXT_SCALE,Text Scale,Escala de Texto
+SETTINGS_COLORBLIND,Colorblind Mode,Modo Daltônico
+SETTINGS_COLORBLIND_NONE,None,Nenhum
+SETTINGS_COLORBLIND_PROT,Protanopia,Protanopia
+SETTINGS_COLORBLIND_DEUT,Deuteranopia,Deuteranopia
+SETTINGS_COLORBLIND_TRIT,Tritanopia,Tritanopia
+ACCESSIBILITY,Accessibility,Acessibilidade

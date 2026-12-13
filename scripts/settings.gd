@@ -218,12 +218,12 @@ func _rotate_screen() -> void:
 
 func _build_accessibility_section() -> void:
 	var lbl := Label.new()
-	lbl.text = "Accessibility"
+	lbl.text = tr("ACCESSIBILITY")
 	$Scroll/VBox.add_child(lbl)
 	# high contrast toggle
 	var hb := HBoxContainer.new()
 	var l1 := Label.new()
-	l1.text = "High Contrast"
+	l1.text = tr("SETTINGS_HIGH_CONTRAST")
 	l1.custom_minimum_size.x = 220
 	hb.add_child(l1)
 	var cb := CheckBox.new()
@@ -238,7 +238,7 @@ func _build_accessibility_section() -> void:
 	# text scale slider
 	var hb2 := HBoxContainer.new()
 	var l2 := Label.new()
-	l2.text = "Text Scale"
+	l2.text = tr("SETTINGS_TEXT_SCALE")
 	l2.custom_minimum_size.x = 220
 	hb2.add_child(l2)
 	var slider := HSlider.new()
@@ -256,12 +256,13 @@ func _build_accessibility_section() -> void:
 	# colorblind mode buttons
 	var hb3 := HBoxContainer.new()
 	var l3 := Label.new()
-	l3.text = "Colorblind Mode"
+	l3.text = tr("SETTINGS_COLORBLIND")
 	l3.custom_minimum_size.x = 220
 	hb3.add_child(l3)
 	for mode in ["none", "protanopia", "deuteranopia", "tritanopia"]:
 		var btn := Button.new()
-		btn.text = mode
+		var key_map := {"none": "SETTINGS_COLORBLIND_NONE", "protanopia": "SETTINGS_COLORBLIND_PROT", "deuteranopia": "SETTINGS_COLORBLIND_DEUT", "tritanopia": "SETTINGS_COLORBLIND_TRIT"}
+		btn.text = tr(String(key_map[mode]))
 		btn.custom_minimum_size = Vector2(120, 64)
 		btn.pressed.connect(func(m = mode):
 			GameManager.colorblind_mode = m

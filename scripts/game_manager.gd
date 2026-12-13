@@ -419,33 +419,30 @@ func toggle_theme() -> void:
 func apply_theme() -> void:
 	if not is_inside_tree():
 		return
-	var root := get_tree().root
-	if theme_mode == "light":
-		root.modulate = Color(1.0, 1.0, 1.0, 1.0)
-	else:
-		root.modulate = Color(0.92, 0.92, 0.95, 1.0)
 	apply_accessibility()
 
 func apply_accessibility() -> void:
 	if not is_inside_tree():
 		return
 	var root := get_tree().root
-	# text scale via theme default font size multiplier
-	var base_size := 16
-	root.theme = root.theme if root.theme else Theme.new()
-	# high contrast: boost modulate
+	# base modulate from theme_mode
+	var mod := Color(0.92, 0.92, 0.95, 1.0) if theme_mode != "light" else Color(1.0, 1.0, 1.0, 1.0)
 	if high_contrast:
-		root.modulate = root.modulate * Color(1.1, 1.1, 1.1, 1.0)
-	# colorblind: simple tint adjustments
+		mod = mod * Color(1.15, 1.15, 1.15, 1.0)
 	match colorblind_mode:
 		"protanopia":
-			root.modulate = Color(1.0, 0.9, 0.9, 1.0)
+			mod = mod * Color(1.0, 0.85, 0.85, 1.0)
 		"deuteranopia":
-			root.modulate = Color(0.9, 1.0, 0.9, 1.0)
+			mod = mod * Color(0.85, 1.0, 0.85, 1.0)
 		"tritanopia":
-			root.modulate = Color(0.9, 0.9, 1.0, 1.0)
+			mod = mod * Color(0.85, 0.85, 1.0, 1.0)
 		_:
 			pass
+	root.modulate = mod
+	# text scale: apply to root theme default font size
+	if root.theme == null:
+		root.theme = Theme.new()
+	root.theme.default_font_size = int(round(16.0 * text_scale))
 
 func record_qi_history() -> void:
 	qi_history.append(qi)

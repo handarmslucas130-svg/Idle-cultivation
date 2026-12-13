@@ -224,6 +224,7 @@ func _ready() -> void:
 	ok = _teste_daily_quests() and ok
 	ok = _teste_equipment() and ok
 	ok = _teste_achievements() and ok
+	ok = _teste_acessibilidade() and ok
 
 	# cleanup
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH))
@@ -1067,6 +1068,21 @@ func _teste_achievements() -> bool:
 	GameManager.add_qi(50.0)
 	ok = checar("qi_100 desbloqueado", GameManager.unlocked_achievements.has("qi_100")) and ok
 	ok = checar("progresso qi_100 completo", is_equal_approx(GameManager.achievement_progress("qi_100"), 1.0)) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_acessibilidade() -> bool:
+	var ok := true
+	_limpar_estado()
+	GameManager.high_contrast = true
+	GameManager.text_scale = 1.3
+	GameManager.colorblind_mode = "deuteranopia"
+	var data := GameManager.capture_state()
+	_limpar_estado()
+	GameManager.apply_state(data)
+	ok = checar("high_contrast persiste", GameManager.high_contrast == true) and ok
+	ok = checar("text_scale persiste", is_equal_approx(GameManager.text_scale, 1.3)) and ok
+	ok = checar("colorblind_mode persiste", GameManager.colorblind_mode == "deuteranopia") and ok
 	_limpar_estado()
 	return ok
 
