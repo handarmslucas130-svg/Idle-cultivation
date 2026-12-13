@@ -212,6 +212,13 @@ func _teste_prestigio() -> bool:
 	GameManager.prestige_multiplier = 1.0
 	GameManager.prestige_count = 0
 	GameManager.disciples = 3
+	GameManager.beasts = ["ruin_beast", "beast_a"]
+	GameManager.beast_bonus = 1.1
+	GameManager.guild_level = 2
+	GameManager.guild_bonus = 1.2
+	GameManager.learned_techniques = ["meditation"]
+	GameManager.technique_click_bonus = 0.3
+	GameManager.technique_passive_bonus = 0.2
 
 	ok = checar("prestigio liberado no fim do caminho", GameManager.can_prestige()) and ok
 	ok = checar("prestigio roda", GameManager.prestige()) and ok
@@ -220,6 +227,9 @@ func _teste_prestigio() -> bool:
 	ok = checar("prestigio dobra o multiplicador", is_equal_approx(GameManager.prestige_multiplier, 2.0)) and ok
 	ok = checar("prestigio conta uma vez", GameManager.prestige_count == 1) and ok
 	ok = checar("prestigio zera os discipulos", GameManager.disciples == 0) and ok
+	ok = checar("prestigio zera as feras", GameManager.beasts.is_empty() and is_equal_approx(GameManager.beast_bonus, 1.0)) and ok
+	ok = checar("prestigio sai da guilda", GameManager.guild_level == 0 and is_equal_approx(GameManager.guild_bonus, 1.0)) and ok
+	ok = checar("prestigio esquece as tecnicas", GameManager.learned_techniques.is_empty() and GameManager.technique_click_bonus == 0.0 and GameManager.technique_passive_bonus == 0.0) and ok
 	ok = checar("prestigio recusado sem requisito", not GameManager.prestige()) and ok
 	return ok
 
