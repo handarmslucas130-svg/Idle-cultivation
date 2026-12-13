@@ -23,8 +23,10 @@ func build(entries: Array) -> void:
 		b.text = str(entry.get("label", "Action"))
 		b.custom_minimum_size = Vector2(220, 72)
 		b.icon = entry.get("icon", null)
-		b.pressed.connect(Callable(entry.get("callback", Callable())))
-		style_button(b)
+		var callback = entry.get("callback", Callable())
+		if typeof(callback) == TYPE_CALLABLE and callback.is_valid():
+			b.pressed.connect(callback)
+		UIHelper.style_button(b)
 		grid.add_child(b)
 
 func _apply_panel_style() -> void:
@@ -38,17 +40,5 @@ func _apply_panel_style() -> void:
 	add_theme_stylebox_override("panel", sb)
 
 func style_button(b: Button) -> void:
-	var normal := StyleBoxFlat.new()
-	normal.bg_color = Color(0.08, 0.12, 0.25, 0.9)
-	normal.border_color = NEON_BLUE
-	normal.set_border_width_all(2)
-	normal.set_corner_radius_all(10)
-	var hover := normal.duplicate()
-	hover.bg_color = Color(0.12, 0.18, 0.35, 0.95)
-	hover.border_color = NEON_PURPLE
-	var pressed := normal.duplicate()
-	pressed.bg_color = Color(0.05, 0.08, 0.18, 0.9)
-	b.add_theme_stylebox_override("normal", normal)
-	b.add_theme_stylebox_override("hover", hover)
-	b.add_theme_stylebox_override("pressed", pressed)
-		b.add_theme_color_override("font_color", Color(0.85, 0.95, 1.0))
+	UIHelper.style_button(b)
+	b.add_theme_color_override("font_color", Color(0.85, 0.95, 1.0))
