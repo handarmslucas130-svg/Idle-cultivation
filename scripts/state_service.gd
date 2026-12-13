@@ -1,0 +1,106 @@
+extends RefCounted
+
+var gm: Node
+
+func _init(game_manager: Node) -> void:
+	gm = game_manager
+
+func capture_state() -> Dictionary:
+	return {
+		"version": 2,
+		"qi": gm.qi,
+		"realm_index": gm.realm_index,
+		"level": gm.level,
+		"click_power": gm.click_power,
+		"passive_rate": gm.passive_rate,
+		"upgrades": gm.upgrades.duplicate(),
+		"disciples": gm.disciples,
+		"prestige_multiplier": gm.prestige_multiplier,
+		"sect_multiplier": gm.sect_multiplier,
+		"auto_click_rate": gm.auto_click_rate,
+		"max_offline_hours": gm.max_offline_hours,
+		"prestige_count": gm.prestige_count,
+		"achievement_multiplier": gm.achievement_multiplier,
+		"unlocked_achievements": gm.unlocked_achievements.duplicate(),
+		"best_qi": gm.best_qi,
+		"best_realm": gm.best_realm,
+		"beasts": gm.beasts.duplicate(),
+		"beast_bonus": gm.beast_bonus,
+		"guild_level": gm.guild_level,
+		"guild_bonus": gm.guild_bonus,
+		"memory_multiplier": gm.memory_multiplier,
+		"cycle": gm.cycle,
+		"technique_click_bonus": gm.technique_click_bonus,
+		"technique_passive_bonus": gm.technique_passive_bonus,
+		"tournament_cooldown": gm.tournament_cooldown,
+		"locale": gm.locale,
+		"current_slot": gm.current_slot,
+		"screen_shake_enabled": gm.screen_shake_enabled,
+		"haptics_enabled": gm.haptics_enabled,
+		"floating_text_enabled": gm.floating_text_enabled,
+		"reduce_motion": gm.reduce_motion,
+		"show_offline_gain": gm.show_offline_gain,
+		"auto_save_enabled": gm.auto_save_enabled,
+		"auto_mode_enabled": gm.auto_mode_enabled,
+		"auto_click_enabled": gm.auto_click_enabled,
+		"auto_upgrade_enabled": gm.auto_upgrade_enabled,
+		"auto_breakthrough_enabled": gm.auto_breakthrough_enabled,
+		"auto_prestige_enabled": gm.auto_prestige_enabled,
+		"auto_dungeon_enabled": gm.auto_dungeon_enabled,
+		"breakthrough_chance": gm.breakthrough_chance,
+		"materials": gm.materials.duplicate(),
+		"pills": gm.pills.duplicate(),
+		"learned_techniques": gm.learned_techniques.duplicate(),
+		"captured_monsters": gm.captured_monsters.duplicate(),
+		"dungeon_loot": gm.dungeon_loot.duplicate(),
+		"last_save_time": Time.get_unix_time_from_system(),
+	}
+
+func apply_state(data: Dictionary) -> void:
+	gm.qi = float(data.get("qi", 0.0))
+	gm.realm_index = clampi(int(data.get("realm_index", 0)), 0, gm.REALMS.size() - 1)
+	gm.level = clampi(int(data.get("level", 1)), 1, int(gm.REALMS[gm.realm_index]["max_level"]))
+	gm.click_power = float(data.get("click_power", 1.0))
+	gm.passive_rate = float(data.get("passive_rate", 0.0))
+	gm.upgrades = data.get("upgrades", {"click_power": 0, "passive_rate": 0, "sect_bonus": 0, "auto_clicker": 0, "offline_cap": 0, "tech_fireball": 0, "tech_sword_art": 0}).duplicate()
+	gm.disciples = int(data.get("disciples", 0))
+	gm.prestige_multiplier = float(data.get("prestige_multiplier", 1.0))
+	gm.sect_multiplier = float(data.get("sect_multiplier", 1.0))
+	gm.auto_click_rate = float(data.get("auto_click_rate", 0.0))
+	gm.max_offline_hours = float(data.get("max_offline_hours", 8.0))
+	gm.prestige_count = int(data.get("prestige_count", 0))
+	gm.achievement_multiplier = float(data.get("achievement_multiplier", 1.0))
+	gm.unlocked_achievements = data.get("unlocked_achievements", []).duplicate()
+	gm.best_qi = float(data.get("best_qi", 0.0))
+	gm.best_realm = int(data.get("best_realm", 0))
+	gm.beasts = data.get("beasts", []).duplicate()
+	gm.beast_bonus = float(data.get("beast_bonus", 1.0))
+	gm.guild_level = int(data.get("guild_level", 0))
+	gm.guild_bonus = float(data.get("guild_bonus", 1.0))
+	gm.memory_multiplier = float(data.get("memory_multiplier", 1.0))
+	gm.cycle = int(data.get("cycle", 0))
+	gm.technique_click_bonus = float(data.get("technique_click_bonus", 0.0))
+	gm.technique_passive_bonus = float(data.get("technique_passive_bonus", 0.0))
+	gm.tournament_cooldown = float(data.get("tournament_cooldown", 0.0))
+	gm.locale = str(data.get("locale", "en"))
+	gm.current_slot = int(data.get("current_slot", 0))
+	gm.screen_shake_enabled = bool(data.get("screen_shake_enabled", true))
+	gm.haptics_enabled = bool(data.get("haptics_enabled", true))
+	gm.floating_text_enabled = bool(data.get("floating_text_enabled", true))
+	gm.reduce_motion = bool(data.get("reduce_motion", false))
+	gm.show_offline_gain = bool(data.get("show_offline_gain", true))
+	gm.auto_save_enabled = bool(data.get("auto_save_enabled", true))
+	gm.auto_mode_enabled = bool(data.get("auto_mode_enabled", true))
+	gm.auto_click_enabled = bool(data.get("auto_click_enabled", true))
+	gm.auto_upgrade_enabled = bool(data.get("auto_upgrade_enabled", true))
+	gm.auto_breakthrough_enabled = bool(data.get("auto_breakthrough_enabled", true))
+	gm.auto_prestige_enabled = bool(data.get("auto_prestige_enabled", false))
+	gm.auto_dungeon_enabled = bool(data.get("auto_dungeon_enabled", true))
+	gm.breakthrough_chance = float(data.get("breakthrough_chance", 0.3))
+	gm.materials = data.get("materials", {"herb": 0, "stone": 0, "essence": 0}).duplicate()
+	gm.pills = data.get("pills", {"qi_pill": 0, "breakthrough_pill": 0}).duplicate()
+	gm.learned_techniques = data.get("learned_techniques", []).duplicate()
+	gm.captured_monsters = data.get("captured_monsters", []).duplicate()
+	gm.dungeon_loot = data.get("dungeon_loot", []).duplicate()
+	gm.qi_changed.emit(gm.qi)
+	gm.realm_changed.emit(gm.realm_index, gm.level)

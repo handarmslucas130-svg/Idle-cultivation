@@ -1,0 +1,55 @@
+extends RefCounted
+
+var gm: Node
+
+func _init(game_manager: Node) -> void:
+	gm = game_manager
+
+func icon_path(key: String) -> String:
+	if gm.ICON_PATHS.has(key):
+		return gm.ICON_PATHS[key]
+	return ""
+
+func load_image_texture(path: String) -> Texture2D:
+	if path.is_empty():
+		return null
+	if gm._texture_cache.has(path):
+		return gm._texture_cache[path]
+	if not ResourceLoader.exists(path) and not FileAccess.file_exists(path):
+		push_warning("imagem nao encontrada: " + path)
+		return null
+	var res := load(path)
+	if res is Texture2D:
+		gm._texture_cache[path] = res
+		return res
+	var img := Image.new()
+	if img.load(path) == OK:
+		var tex := ImageTexture.create_from_image(img)
+		gm._texture_cache[path] = tex
+		return tex
+	return null
+
+func passive_per_second() -> float:
+	return (gm.passive_rate * gm.disciples + gm.auto_click_rate + gm.technique_passive_bonus) \
+		* gm.prestige_multiplier * gm.sect_multiplier * gm.achievement_multiplier \
+		* gm.beast_bonus * gm.guild_bonus * gm.memory_multiplier
+
+func add_qi(amount: float) -> void:
+	gm.qi += amount
+	if gm.qi > gm.best_qi:
+		gm.best_qi = gm.qi
+		gm.best_realm = gm.realm_index
+	gm._check_achievements()
+	gm.qi_changed.emit(gm.qi)
+
+func cultivate_click() -> void:
+	gm.add_qi(gm.click_power * gm.prestige_multiplier * gm.sect_multiplier * gm.achievement_multiplier * (1.0 + gm.technique_click_bonus) * gm.beast_bonus * gm.guild_bonus * gm.memory_multiplier)
+
+func hire_disciple() -> void:
+	var cost := 50.0 * pow(1.4, gm.disciples)
+	if gm.qi >= cost:
+		gm.qi -= cost
+		gm.disciples += 1
+		gm._check_achievements()
+		gm.disciple_hired.emit("disciple")
+		gm.qi_changed.emit(gm.qi)
