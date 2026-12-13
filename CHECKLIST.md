@@ -40,7 +40,7 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] C12: Prestígio em tiers (cascata de moedas) (I3)
 - [x] C13: Treinamento de feras (evolução) (I4)
 - [x] C14: Tema escuro/claro (I5)
-- [ ] C15: Gráfico de progresso ao longo do tempo (I8)
+- [x] C15: Gráfico de progresso ao longo do tempo (I8)
 
 ## Imagens (gerar + auditar)
 - [x] D1: Gerar ícones para mecânicas novas

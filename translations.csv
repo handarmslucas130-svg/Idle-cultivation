@@ -127,3 +127,5 @@ SCREEN_BEAST_TRAINING,Beast Training,Treino de Feras
 LABEL_BEAST_TRAINING,Training: %d  (bonus x%s),Treino: %d  (bônus x%s)
 BTN_TRAIN,Train,Treinar
 SETTINGS_THEME,Toggle Theme,Alternar Tema
+SCREEN_PROGRESS_CHART,Progress Chart,Gráfico de Progresso
+LABEL_NO_DATA,No data yet.,Sem dados ainda.

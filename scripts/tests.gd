@@ -54,6 +54,7 @@ func _limpar_estado() -> void:
 	GameManager.prestige_tiers = {}
 	GameManager.beast_training = 0
 	GameManager.theme_mode = "dark"
+	GameManager.qi_history = []
 	GameManager.total_clicks = 0
 	GameManager.total_qi_earned = 0.0
 	GameManager.max_realm_reached = 0
@@ -214,6 +215,7 @@ func _ready() -> void:
 	ok = _teste_prestige_tiers() and ok
 	ok = _teste_beast_training() and ok
 	ok = _teste_theme() and ok
+	ok = _teste_progress_chart() and ok
 
 	# cleanup
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH))
@@ -835,6 +837,19 @@ func _teste_theme() -> bool:
 	ok = checar("toggle para light", GameManager.theme_mode == "light") and ok
 	GameManager.toggle_theme()
 	ok = checar("toggle de volta dark", GameManager.theme_mode == "dark") and ok
+	_limpar_estado()
+	return ok
+
+func _teste_progress_chart() -> bool:
+	var ok := true
+	_limpar_estado()
+	GameManager.qi = 0.0
+	GameManager.click_power = 10.0
+	GameManager.combo_cap = 0
+	GameManager.cultivate_click()
+	ok = checar("historico registra qi", GameManager.qi_history.size() == 1) and ok
+	GameManager.cultivate_click()
+	ok = checar("historico cresce", GameManager.qi_history.size() == 2) and ok
 	_limpar_estado()
 	return ok
 

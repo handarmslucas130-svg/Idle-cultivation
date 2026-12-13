@@ -76,4 +76,4 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] I5: Tema escuro/claro
 - [x] I6: Onboarding/tutorial
 - [x] I7: Estatísticas do jogador
-- [ ] I8: Gráfico de progresso ao longo do tempo
+- [x] I8: Gráfico de progresso ao longo do tempo

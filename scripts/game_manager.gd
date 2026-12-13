@@ -53,6 +53,7 @@ var ascension_points: int = 0
 var prestige_tiers: Dictionary = {}
 var beast_training: int = 0
 var theme_mode: String = "dark"
+var qi_history: Array = []
 var best_qi: float = 0.0
 var best_realm: int = 0
 var beasts: Array = []
@@ -367,3 +368,8 @@ func apply_theme() -> void:
 		root.modulate = Color(1.0, 1.0, 1.0, 1.0)
 	else:
 		root.modulate = Color(0.92, 0.92, 0.95, 1.0)
+
+func record_qi_history() -> void:
+	qi_history.append(qi)
+	if qi_history.size() > 20:
+		qi_history.pop_front()

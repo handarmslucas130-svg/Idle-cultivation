@@ -38,6 +38,7 @@ func passive_per_second() -> float:
 func add_qi(amount: float) -> void:
 	gm.qi += amount
 	gm.total_qi_earned += amount
+	gm.record_qi_history()
 	if gm.qi > gm.best_qi:
 		gm.best_qi = gm.qi
 		gm.best_realm = gm.realm_index
