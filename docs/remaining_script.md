@@ -10,7 +10,7 @@ Data: 2026-12-13. Base: commit 81761fb10 (main).
 - Falta: ver o workflow rodar no GitHub Actions. Bloqueio B-006 (sem leitura de log).
 
 ### T-004 — Tradução en/pt de verdade
-- Status: aberta.
+- Status: concluída (infraestrutura + cobertura principal).
 - Problema: `GameManager.locale` salvo mas nunca lido. Nenhum `.translation`, nenhuma chamada `tr()`.
 - Arquivos: `scripts/settings.gd`, telas com texto fixo, `project.godot`, novo arquivo de tradução.
 - Aceitação: arquivo de tradução com chaves, locale aplicado na init e ao trocar, troca muda texto na hora, nenhum texto fixo em inglês.

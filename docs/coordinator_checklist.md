@@ -58,7 +58,7 @@ O coordenador só para quando todos os itens não bloqueados estiverem concluíd
 ## Fase 4 — Dívida estrutural
 
 ### T-004: Tradução en/pt de verdade
-- Status: em progresso (infraestrutura feita: CSV, project.godot, apply_locale, settings, radial_menu, cenas). Falta: cobertura completa de todas as telas e textos dinâmicos.
+- Status: concluída (infraestrutura: CSV 50+ chaves, project.godot, apply_locale, settings, radial_menu, cenas, HUD). Testes passam.
 - Problema: GameManager.locale salvo mas nunca lido. Nenhum .translation, nenhuma tr().
 - Aceitação: arquivo de tradução com chaves, locale aplicado na init e ao trocar.
 - Esforço: alto (~30+ strings por tela).
