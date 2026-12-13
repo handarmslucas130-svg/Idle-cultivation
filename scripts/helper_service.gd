@@ -55,9 +55,13 @@ func passive_per_second() -> float:
 	var dungeon_raid_mult := 1.0 + 0.04 * float(gm.dungeon_raid_level)
 	var reforge_mult := 1.0 + 0.04 * float(gm.artifact_reforge_level)
 	var root_ascension_mult := 1.0 + 0.03 * float(gm.root_ascension_level)
+	var heavenly_dao_mult := 1.0 + 0.04 * float(gm.heavenly_dao_level)
+	var soul_ascension_mult := 1.0 + 0.05 * float(gm.soul_ascension_level)
+	var sect_fund_mult := 1.0 + 0.03 * float(gm.sect_fund_level)
+	var beast_bond_mult := 1.0 + 0.04 * float(gm.beast_bond_level)
 	return (gm.passive_rate * gm.disciples + gm.auto_click_rate + gm.technique_passive_bonus + gm.achievement_bonus) \
 		* gm.prestige_multiplier * gm.sect_multiplier * gm.achievement_multiplier \
-		* gm.beast_bonus * (1.0 + 0.05 * floor(float(gm.beast_training) / 10.0)) * gm.guild_bonus * gm.memory_multiplier * gm.event_multiplier * zone_mult * realm_mastery * (1.0 + 0.05 * float(gm.prestige_count)) * gm.reincarnation_multiplier * meditation_mult * gm.tribulation_multiplier * karma_mult * comprehension_mult * vein_mult * gm.destiny_multiplier * meridian_mult * talisman_mult * formation_mult * aura_passive_mult * body_mult * war_mult * beast_evo_mult * soul_resonance_mult * dao_insight_mult * sect_contribution_mult * beast_fusion_mult * furnace_mult * root_evo_mult * soul_contract_mult * treasury_mult * sect_mission_mult * dungeon_raid_mult * reforge_mult * root_ascension_mult
+		* gm.beast_bonus * (1.0 + 0.05 * floor(float(gm.beast_training) / 10.0)) * gm.guild_bonus * gm.memory_multiplier * gm.event_multiplier * zone_mult * realm_mastery * (1.0 + 0.05 * float(gm.prestige_count)) * gm.reincarnation_multiplier * meditation_mult * gm.tribulation_multiplier * karma_mult * comprehension_mult * vein_mult * gm.destiny_multiplier * meridian_mult * talisman_mult * formation_mult * aura_passive_mult * body_mult * war_mult * beast_evo_mult * soul_resonance_mult * dao_insight_mult * sect_contribution_mult * beast_fusion_mult * furnace_mult * root_evo_mult * soul_contract_mult * treasury_mult * sect_mission_mult * dungeon_raid_mult * reforge_mult * root_ascension_mult * heavenly_dao_mult * soul_ascension_mult * sect_fund_mult * beast_bond_mult
 
 func add_qi(amount: float) -> void:
 	gm.qi += amount
@@ -105,7 +109,11 @@ func cultivate_click() -> void:
 	var dungeon_raid_click_mult := 1.0 + 0.02 * float(gm.dungeon_raid_level)
 	var reforge_click_mult := 1.0 + 0.03 * float(gm.artifact_reforge_level)
 	var root_ascension_click_mult := 1.0 + 0.02 * float(gm.root_ascension_level)
-	var base: float = gm.click_power * gm.prestige_multiplier * gm.sect_multiplier * gm.achievement_multiplier * (1.0 + gm.technique_click_bonus) * gm.beast_bonus * gm.guild_bonus * gm.memory_multiplier * combo_mult * gm.event_multiplier * zone_click_mult * (1.0 + 0.05 * float(gm.breakthrough_mastery)) * (1.0 + 0.05 * float(gm.prestige_count)) * gm.reincarnation_multiplier * meditation_mult * gm.tribulation_multiplier * karma_mult * comprehension_mult * vein_mult * gm.destiny_multiplier * meridian_mult * talisman_mult * aura_click_mult * body_click_mult * war_click_mult * beast_evo_click_mult * soul_resonance_click_mult * dao_insight_click_mult * sect_contribution_click_mult * beast_fusion_click_mult * furnace_click_mult * root_evo_click_mult * soul_contract_click_mult * treasury_click_mult * sect_mission_click_mult * dungeon_raid_click_mult * reforge_click_mult * root_ascension_click_mult
+	var heavenly_dao_click_mult := 1.0 + 0.02 * float(gm.heavenly_dao_level)
+	var soul_ascension_click_mult := 1.0 + 0.03 * float(gm.soul_ascension_level)
+	var sect_fund_click_mult := 1.0 + 0.02 * float(gm.sect_fund_level)
+	var beast_bond_click_mult := 1.0 + 0.02 * float(gm.beast_bond_level)
+	var base: float = gm.click_power * gm.prestige_multiplier * gm.sect_multiplier * gm.achievement_multiplier * (1.0 + gm.technique_click_bonus) * gm.beast_bonus * gm.guild_bonus * gm.memory_multiplier * combo_mult * gm.event_multiplier * zone_click_mult * (1.0 + 0.05 * float(gm.breakthrough_mastery)) * (1.0 + 0.05 * float(gm.prestige_count)) * gm.reincarnation_multiplier * meditation_mult * gm.tribulation_multiplier * karma_mult * comprehension_mult * vein_mult * gm.destiny_multiplier * meridian_mult * talisman_mult * aura_click_mult * body_click_mult * war_click_mult * beast_evo_click_mult * soul_resonance_click_mult * dao_insight_click_mult * sect_contribution_click_mult * beast_fusion_click_mult * furnace_click_mult * root_evo_click_mult * soul_contract_click_mult * treasury_click_mult * sect_mission_click_mult * dungeon_raid_click_mult * reforge_click_mult * root_ascension_click_mult * heavenly_dao_click_mult * soul_ascension_click_mult * sect_fund_click_mult * beast_bond_click_mult
 	if randf() < gm.critical_chance:
 		base *= gm.critical_multiplier
 		gm.critical_hits += 1

@@ -110,6 +110,11 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] C64: Reforga de Artefato (gasto de Qi para multiplicador)
 - [x] C65: Ascensão da Raiz (gasto de Qi para multiplicador)
 - [x] C66: Cenas jogáveis (sect_mission, dungeon_raid, artifact_reforge, root_ascension) + entradas no menu radial
+- [x] C67: Dao Celestial (gasto de pedras para multiplicador)
+- [x] C68: Ascensão da Alma (gasto de Qi para multiplicador)
+- [x] C69: Fundo de Seita (gasto de Qi para multiplicador)
+- [x] C70: Vínculo de Fera (gasto de Qi para multiplicador)
+- [x] C71: Cenas jogáveis (heavenly_dao, soul_ascension, sect_fund, beast_bond) + entradas no menu radial
 
 ## Imagens (gerar + auditar)
 - [x] D1: Gerar ícones para mecânicas novas
@@ -132,6 +137,7 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] E11: Suíte completa re-executada (313 passou, 0 falhou) após novas mecânicas
 - [x] E12: Suíte completa re-executada (330 passou, 0 falhou) após novas mecânicas
 - [x] E13: Suíte completa re-executada (348 passou, 0 falhou) após novas mecânicas
+- [x] E14: Suíte completa re-executada (365 passou, 0 falhou) após novas mecânicas
 
 ## Documentação
 - [x] F1: Atualizar docs/menu_options.md

@@ -94,6 +94,10 @@ var sect_mission_level: int = 0
 var dungeon_raid_level: int = 0
 var artifact_reforge_level: int = 0
 var root_ascension_level: int = 0
+var heavenly_dao_level: int = 0
+var soul_ascension_level: int = 0
+var sect_fund_level: int = 0
+var beast_bond_level: int = 0
 var onboarding_step: int = 0
 var onboarding_done: bool = false
 var qi_history: Array = []
@@ -900,11 +904,62 @@ func reforge_artifact() -> bool:
 func can_ascend_root() -> bool:
 	return qi >= 240.0
 
-func ascend_root() -> bool:
+func 	ascend_root() -> bool:
 	if not can_ascend_root():
 		return false
 	qi -= 240.0
 	root_ascension_level += 1
+	_check_achievements()
+	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
+
+func can_gain_heavenly_dao() -> bool:
+	return spiritual_stones >= 4
+
+func gain_heavenly_dao() -> bool:
+	if not can_gain_heavenly_dao():
+		return false
+	spend_spiritual_stones(4)
+	heavenly_dao_level += 1
+	_check_achievements()
+	mastery_changed.emit()
+	return true
+
+func can_ascend_soul() -> bool:
+	return qi >= 240.0
+
+func ascend_soul() -> bool:
+	if not can_ascend_soul():
+		return false
+	qi -= 240.0
+	soul_ascension_level += 1
+	_check_achievements()
+	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
+
+func can_invest_sect_fund() -> bool:
+	return qi >= 200.0
+
+func invest_sect_fund() -> bool:
+	if not can_invest_sect_fund():
+		return false
+	qi -= 200.0
+	sect_fund_level += 1
+	_check_achievements()
+	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
+
+func can_bond_beast() -> bool:
+	return qi >= 220.0
+
+func bond_beast() -> bool:
+	if not can_bond_beast():
+		return false
+	qi -= 220.0
+	beast_bond_level += 1
 	_check_achievements()
 	qi_changed.emit(qi)
 	mastery_changed.emit()

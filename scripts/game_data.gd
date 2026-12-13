@@ -134,6 +134,10 @@ const ICON_PATHS := {
 	"dungeon_raid": "res://assets/images/icon_dungeon_raid.png",
 	"artifact_reforge": "res://assets/images/icon_artifact_reforge.png",
 	"root_ascension": "res://assets/images/icon_root_ascension.png",
+	"heavenly_dao": "res://assets/images/icon_heavenly_dao.png",
+	"soul_ascension": "res://assets/images/icon_soul_ascension.png",
+	"sect_fund": "res://assets/images/icon_sect_fund.png",
+	"beast_bond": "res://assets/images/icon_beast_bond.png",
 }
 
 const PRESTIGE_TIERS := {

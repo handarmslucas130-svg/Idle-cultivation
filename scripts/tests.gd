@@ -97,6 +97,10 @@ func _limpar_estado() -> void:
 	GameManager.dungeon_raid_level = 0
 	GameManager.artifact_reforge_level = 0
 	GameManager.root_ascension_level = 0
+	GameManager.heavenly_dao_level = 0
+	GameManager.soul_ascension_level = 0
+	GameManager.sect_fund_level = 0
+	GameManager.beast_bond_level = 0
 	GameManager.onboarding_step = 0
 	GameManager.onboarding_done = false
 	GameManager._event_cooldown = 100000.0
@@ -281,6 +285,10 @@ func _ready() -> void:
 	ok = _teste_dungeon_raid() and ok
 	ok = _teste_artifact_reforge() and ok
 	ok = _teste_root_ascension() and ok
+	ok = _teste_heavenly_dao() and ok
+	ok = _teste_soul_ascension() and ok
+	ok = _teste_sect_fund() and ok
+	ok = _teste_beast_bond() and ok
 	ok = _teste_regressao_economia() and ok
 	ok = _teste_recompensa_diaria() and ok
 	ok = _teste_acerto_critico() and ok
@@ -1762,5 +1770,56 @@ func _teste_root_ascension() -> bool:
 	var before := GameManager.root_ascension_level
 	ok = checar("root ascension ok", GameManager.ascend_root()) and ok
 	ok = checar("root ascension incrementa", GameManager.root_ascension_level == before + 1) and ok
+	_limpar_estado()
+	return ok
+
+
+func _teste_heavenly_dao() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao heavenly dao sem pedras", not GameManager.can_gain_heavenly_dao()) and ok
+	GameManager.spiritual_stones = 4
+	ok = checar("pode heavenly dao", GameManager.can_gain_heavenly_dao()) and ok
+	var before := GameManager.heavenly_dao_level
+	var stones_before := GameManager.spiritual_stones
+	ok = checar("heavenly dao ok", GameManager.gain_heavenly_dao()) and ok
+	ok = checar("heavenly dao incrementa", GameManager.heavenly_dao_level == before + 1) and ok
+	ok = checar("heavenly dao gasta pedras", GameManager.spiritual_stones == stones_before - 4) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_soul_ascension() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao soul ascension sem qi", not GameManager.can_ascend_soul()) and ok
+	GameManager.qi = 300.0
+	ok = checar("pode soul ascension", GameManager.can_ascend_soul()) and ok
+	var before := GameManager.soul_ascension_level
+	ok = checar("soul ascension ok", GameManager.ascend_soul()) and ok
+	ok = checar("soul ascension incrementa", GameManager.soul_ascension_level == before + 1) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_sect_fund() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao sect fund sem qi", not GameManager.can_invest_sect_fund()) and ok
+	GameManager.qi = 300.0
+	ok = checar("pode sect fund", GameManager.can_invest_sect_fund()) and ok
+	var before := GameManager.sect_fund_level
+	ok = checar("sect fund ok", GameManager.invest_sect_fund()) and ok
+	ok = checar("sect fund incrementa", GameManager.sect_fund_level == before + 1) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_beast_bond() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao beast bond sem qi", not GameManager.can_bond_beast()) and ok
+	GameManager.qi = 300.0
+	ok = checar("pode beast bond", GameManager.can_bond_beast()) and ok
+	var before := GameManager.beast_bond_level
+	ok = checar("beast bond ok", GameManager.bond_beast()) and ok
+	ok = checar("beast bond incrementa", GameManager.beast_bond_level == before + 1) and ok
 	_limpar_estado()
 	return ok
