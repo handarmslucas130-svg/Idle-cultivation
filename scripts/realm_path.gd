@@ -20,11 +20,21 @@ func _refresh() -> void:
 		var r = GameManager.REALMS[i]
 		var marker := ">> " if i == GameManager.realm_index else "   "
 		var stages: Array = r["stages"]
-		var detalhe := "Lv." + str(r["max_level"])
+		var item := VBoxContainer.new()
+		item.add_theme_constant_override("separation", 2)
+		var nome := Label.new()
+		nome.text = marker + r["name"]
+		nome.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		nome.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		item.add_child(nome)
+		var detalhe := Label.new()
+		var partes := ["Lv." + str(r["max_level"])]
 		if not stages.is_empty():
-			detalhe += " - " + "/".join(stages)
-		var lbl := Label.new()
-		lbl.text = marker + r["name"] + " (" + detalhe + ")\nBT: " + str(snapped(r["breakthrough_cost"], 0.01))
-		lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		list_container.add_child(lbl)
+			partes.append("/".join(stages))
+		partes.append("BT " + str(snapped(r["breakthrough_cost"], 0.01)))
+		detalhe.text = " - ".join(partes)
+		detalhe.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		detalhe.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		detalhe.add_theme_font_size_override("font_size", 48)
+		item.add_child(detalhe)
+		list_container.add_child(item)

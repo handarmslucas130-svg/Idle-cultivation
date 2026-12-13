@@ -139,12 +139,16 @@ func _build_hud() -> void:
 	var stats := HBoxContainer.new()
 	stats.add_theme_constant_override("separation", 24)
 	_qi_label = _make_hud_label("Qi: 0")
-	_realm_label = _make_hud_label("Realm: Qi Condensation")
 	_level_label = _make_hud_label("Level: 1 / 10")
 	stats.add_child(_qi_label)
-	stats.add_child(_realm_label)
 	stats.add_child(_level_label)
 	box.add_child(stats)
+	# O reino com a etapa nao cabe junto de Qi e nivel: ganha linha propria.
+	_realm_label = _make_hud_label("Realm: Qi Condensation")
+	_realm_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_realm_label.clip_text = false
+	_realm_label.custom_minimum_size = Vector2(0, 84)
+	box.add_child(_realm_label)
 	var chance_row := HBoxContainer.new()
 	chance_row.add_theme_constant_override("separation", 16)
 	_achievements_label = _make_hud_label("Achievements: 0")
