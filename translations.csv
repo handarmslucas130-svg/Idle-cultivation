@@ -55,3 +55,9 @@ SETTINGS_AUTO_MODE,Auto Mode,Modo Automático
 MSG_NO_QI,Not enough Qi,Qi insuficiente
 MSG_SUCCESS,Success,Sucesso
 MSG_FAILED,Failed,Falhou
+HUD_QI,Qi: %s,Qi: %s
+HUD_LEVEL,Level: %d / %d,Nível: %d / %d
+HUD_REALM,Realm: %s,Reino: %s
+HUD_ACHIEVEMENTS,Achievements: %d,Conquistas: %d
+HUD_CHANCE,Chance: %d%%,Chance: %d%%
+HUD_TOURNAMENT_READY,Tournament: ready,Torneio: pronto

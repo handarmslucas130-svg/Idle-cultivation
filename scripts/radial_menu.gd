@@ -214,14 +214,14 @@ func _make_hud_label(text: String) -> Label:
 func _refresh_hud() -> void:
 	if _qi_label == null:
 		return
-	_qi_label.text = "Qi: " + str(snapped(GameManager.qi, 0.01))
+	_qi_label.text = tr("HUD_QI") % str(snapped(GameManager.qi, 0.01))
 	var realm: Dictionary = GameManager.REALMS[GameManager.realm_index]
 	var etapa := GameManager.realm_stage_name()
-	_realm_label.text = "Realm: " + str(realm["name"]) + ((" - " + etapa) if etapa != "" else "")
-	_level_label.text = "Level: %d / %d" % [GameManager.level, int(realm["max_level"])]
-	_achievements_label.text = "Achievements: " + str(GameManager.unlocked_achievements.size())
+	_realm_label.text = tr("HUD_REALM") % (str(realm["name"]) + ((" - " + etapa) if etapa != "" else ""))
+	_level_label.text = tr("HUD_LEVEL") % [GameManager.level, int(realm["max_level"])]
+	_achievements_label.text = tr("HUD_ACHIEVEMENTS") % GameManager.unlocked_achievements.size()
 	var chance := int(round(GameManager.breakthrough_chance * 100.0))
-	_chance_label.text = "Chance: " + str(chance) + "%"
+	_chance_label.text = tr("HUD_CHANCE") % chance
 	_chance_bar.value = chance
 	var alvo := progress_target()
 	var fracao := 0.0 if alvo <= 0.0 else clampf(GameManager.qi / alvo, 0.0, 1.0)

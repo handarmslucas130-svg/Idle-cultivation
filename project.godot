@@ -33,7 +33,7 @@ theme/custom="res://assets/theme.tres"
 
 [internationalization]
 
-locale/translations=PackedStringArray("res://translations.csv")
+locale/translations=PackedStringArray("res://translations.en.translation", "res://translations.pt.translation")
 locale/fallback="en"
 
 [rendering]
