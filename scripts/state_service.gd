@@ -75,6 +75,8 @@ func capture_state() -> Dictionary:
 		"quest_day": gm.quest_day,
 		"quest_progress": gm.quest_progress.duplicate(),
 		"quest_claimed": gm.quest_claimed.duplicate(),
+		"crafted_equipment": gm.crafted_equipment.duplicate(),
+		"equipped": gm.equipped.duplicate(),
 		"event_name": gm.event_name,
 		"event_multiplier": gm.event_multiplier,
 		"last_save_time": Time.get_unix_time_from_system(),
@@ -149,6 +151,8 @@ func apply_state(data: Dictionary) -> void:
 	gm.quest_day = int(data.get("quest_day", 0))
 	gm.quest_progress = data.get("quest_progress", {}).duplicate()
 	gm.quest_claimed = data.get("quest_claimed", []).duplicate()
+	gm.crafted_equipment = data.get("crafted_equipment", {}).duplicate()
+	gm.equipped = data.get("equipped", {"weapon": "", "armor": "", "ring": "", "amulet": ""}).duplicate()
 	gm.event_name = str(data.get("event_name", ""))
 	gm.event_multiplier = float(data.get("event_multiplier", 1.0))
 	gm.qi_changed.emit(gm.qi)

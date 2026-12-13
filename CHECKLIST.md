@@ -23,6 +23,11 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] A15: Monetização (idle-cultivation-monetization-designer)
 - [x] A16: Backend (idle-cultivation-backend-engineer)
 - [x] A17: Acessibilidade (idle-cultivation-accessibility-specialist)
+- [x] A18: Mecânicas (idle-cultivation-mechanics-designer)
+- [x] A19: Otimizador de Imagens (idle-cultivation-image-optimizer)
+- [x] A20: Scout de Skills (idle-cultivation-skill-scout)
+- [x] A21: Programador de Gameplay (idle-cultivation-gameplay-programmer)
+- [x] A22: Designer de Sistemas (idle-cultivation-systems-designer)
 
 ## Skills relevantes
 - [x] B1: Listar skills disponíveis
@@ -47,6 +52,7 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] C14: Tema escuro/claro (I5)
 - [x] C15: Gráfico de progresso ao longo do tempo (I8)
 - [x] C16: Missões diárias (daily quests)
+- [x] C17: Sistema de equipamentos/artefatos (equipment)
 
 ## Imagens (gerar + auditar)
 - [x] D1: Gerar ícones para mecânicas novas

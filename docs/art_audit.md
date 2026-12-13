@@ -72,3 +72,8 @@ Data: 2026-12-13.
 - Arquivo: assets/images/icon_daily_quest.png
 - Formato: PNG, RGBA, 128x128, transparência OK (12514/16384 px transparentes).
 - Auditoria: dimensões adequadas, sem texto, estilo coerente.
+
+## Equipment — icon_equipment.png
+- Arquivo: assets/images/icon_equipment.png
+- Formato: PNG, RGBA, 128x128, transparência OK (13576/16384 px transparentes).
+- Auditoria: dimensões adequadas, sem texto, estilo coerente.

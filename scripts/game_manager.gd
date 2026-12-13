@@ -9,6 +9,7 @@ const AchievementService = preload("res://scripts/achievement_service.gd")
 const HelperService = preload("res://scripts/helper_service.gd")
 const DailyService = preload("res://scripts/daily_service.gd")
 const QuestService = preload("res://scripts/quest_service.gd")
+const EquipmentService = preload("res://scripts/equipment_service.gd")
 const GameData = preload("res://scripts/game_data.gd")
 
 signal qi_changed(qi: float)
@@ -27,6 +28,7 @@ const PILL_RECIPES = GameData.PILL_RECIPES
 const MONSTER_RARITIES = GameData.MONSTER_RARITIES
 const ICON_PATHS = GameData.ICON_PATHS
 const ACHIEVEMENTS = GameData.ACHIEVEMENTS
+const EQUIPMENT = GameData.EQUIPMENT
 
 var qi: float = 0.0
 var realm_index: int = 0
@@ -117,6 +119,10 @@ var quest_day: int = 0
 var quest_progress: Dictionary = {}
 var quest_claimed: Array = []
 
+# Equipment / artifacts
+var crafted_equipment: Dictionary = {}
+var equipped: Dictionary = {"weapon": "", "armor": "", "ring": "", "amulet": ""}
+
 var _passive_timer: float = 0.0
 
 var _economy: EconomyService
@@ -128,6 +134,7 @@ var _achievements: AchievementService
 var _helper: HelperService
 var _daily: DailyService
 var _quest: QuestService
+var _equipment: EquipmentService
 
 var _texture_cache: Dictionary = {}
 
@@ -141,6 +148,7 @@ func _ready() -> void:
 	_helper = HelperService.new(self)
 	_daily = DailyService.new(self)
 	_quest = QuestService.new(self)
+	_equipment = EquipmentService.new(self)
 	apply_locale()
 
 func icon_path(key: String) -> String:
@@ -309,6 +317,24 @@ func quest_claim(id: String) -> bool:
 
 func quest_add_progress(type: String, amount: int) -> void:
 	_quest.add_progress(type, amount)
+
+func equipment_craft(id: String) -> bool:
+	return _equipment.craft(id)
+
+func equipment_can_craft(id: String) -> bool:
+	return _equipment.can_craft(id)
+
+func equipment_equip(id: String) -> bool:
+	return _equipment.equip(id)
+
+func equipment_unequip(slot: String) -> bool:
+	return _equipment.unequip(slot)
+
+func equipment_equipped_in(slot: String) -> String:
+	return _equipment.equipped_in(slot)
+
+func equipment_crafted_count(id: String) -> int:
+	return _equipment.crafted_count(id)
 
 func unlock_skill(id: String) -> bool:
 	if learned_skills.has(id):

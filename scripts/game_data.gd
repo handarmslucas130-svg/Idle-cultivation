@@ -104,6 +104,7 @@ const ICON_PATHS := {
 	"random_event": "res://assets/images/icon_random_event.png",
 	"stats": "res://assets/images/icon_stats.png",
 	"daily_quest": "res://assets/images/icon_daily_quest.png",
+	"equipment": "res://assets/images/icon_equipment.png",
 }
 
 const PRESTIGE_TIERS := {
@@ -125,5 +126,12 @@ const SKILL_TREE := {
 	"sk_click": {"name": "Skill Click", "cost_qi": 100.0, "effect": "click", "value": 2.0},
 	"sk_passive": {"name": "Skill Passive", "cost_qi": 100.0, "effect": "passive", "value": 2.0},
 	"sk_crit": {"name": "Skill Crit", "cost_stones": 5, "effect": "crit", "value": 0.05},
-	"sk_combo": {"name": "Skill Combo", "cost_stones": 5, "effect": "combo", "value": 2},
+		"sk_combo": {"name": "Skill Combo", "cost_stones": 5, "effect": "combo", "value": 2},
+}
+
+const EQUIPMENT := {
+	"jade_sword": {"name": "Jade Sword", "slot": "weapon", "cost_qi": 200.0, "cost_stones": 2, "effect": "click", "value": 2.0},
+	"spirit_armor": {"name": "Spirit Armor", "slot": "armor", "cost_qi": 300.0, "cost_stones": 3, "effect": "passive", "value": 1.0},
+	"qi_ring": {"name": "Qi Ring", "slot": "ring", "cost_qi": 150.0, "cost_stones": 1, "effect": "multiplier", "value": 1.1},
+	"disciple_amulet": {"name": "Disciple Amulet", "slot": "amulet", "cost_qi": 400.0, "cost_stones": 5, "effect": "disciple", "value": 0.5},
 }

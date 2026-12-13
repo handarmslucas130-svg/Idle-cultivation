@@ -60,6 +60,8 @@ func _limpar_estado() -> void:
 	GameManager.quest_day = 0
 	GameManager.quest_progress = {}
 	GameManager.quest_claimed = []
+	GameManager.crafted_equipment = {}
+	GameManager.equipped = {"weapon": "", "armor": "", "ring": "", "amulet": ""}
 	GameManager.max_realm_reached = 0
 	GameManager._event_cooldown = 100000.0
 
@@ -220,6 +222,7 @@ func _ready() -> void:
 	ok = _teste_theme() and ok
 	ok = _teste_progress_chart() and ok
 	ok = _teste_daily_quests() and ok
+	ok = _teste_equipment() and ok
 
 	# cleanup
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH))
@@ -1009,6 +1012,43 @@ func _teste_daily_quests() -> bool:
 	GameManager.combo_cap = 0
 	GameManager.cultivate_click()
 	ok = checar("clique incrementa quest de clicks", GameManager.quest_progress_value(click_quest_id) >= 1) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_equipment() -> bool:
+	var ok := true
+	_limpar_estado()
+	GameManager.qi = 1000.0
+	GameManager.spiritual_stones = 20
+	# craft
+	ok = checar("craft jade_sword", GameManager.equipment_craft("jade_sword")) and ok
+	ok = checar("crafted count", GameManager.equipment_crafted_count("jade_sword") == 1) and ok
+	ok = checar("qi descontado", GameManager.qi < 1000.0) and ok
+	# insufficient resources fail
+	GameManager.qi = 0.0
+	GameManager.spiritual_stones = 0
+	ok = checar("craft sem recursos falha", not GameManager.equipment_craft("spirit_armor")) and ok
+	# equip applies bonus
+	GameManager.qi = 1000.0
+	GameManager.spiritual_stones = 20
+	GameManager.crafted_equipment = {}
+	GameManager.equipped = {"weapon": "", "armor": "", "ring": "", "amulet": ""}
+	GameManager.equipment_craft("jade_sword")
+	var before_cp := GameManager.click_power
+	ok = checar("equip jade_sword", GameManager.equipment_equip("jade_sword")) and ok
+	ok = checar("crafted decrementa", GameManager.equipment_crafted_count("jade_sword") == 0) and ok
+	ok = checar("click_power aumenta", is_equal_approx(GameManager.click_power, before_cp + 2.0)) and ok
+	ok = checar("slot preenchido", GameManager.equipment_equipped_in("weapon") == "jade_sword") and ok
+	# cannot equip without crafted
+	GameManager.crafted_equipment = {}
+	ok = checar("equip sem item falha", not GameManager.equipment_equip("jade_sword")) and ok
+	# unequip restores
+	# re-craft to test unequip path already equipped; crafted should be 0 now
+	var before_cp2 := GameManager.click_power
+	ok = checar("unequip weapon", GameManager.equipment_unequip("weapon")) and ok
+	ok = checar("slot vazio", GameManager.equipment_equipped_in("weapon") == "") and ok
+	ok = checar("click_power restaura", is_equal_approx(GameManager.click_power, before_cp2 - 2.0)) and ok
+	ok = checar("item volta ao inventario", GameManager.equipment_crafted_count("jade_sword") == 1) and ok
 	_limpar_estado()
 	return ok
 
