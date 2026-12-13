@@ -51,6 +51,7 @@ var current_zone: String = "none"
 var learned_skills: Array = []
 var ascension_points: int = 0
 var prestige_tiers: Dictionary = {}
+var beast_training: int = 0
 var best_qi: float = 0.0
 var best_realm: int = 0
 var beasts: Array = []
@@ -343,3 +344,12 @@ func buy_prestige_tier(id: String) -> bool:
 
 func has_prestige_tier(id: String) -> int:
 	return int(prestige_tiers.get(id, 0))
+
+func train_beast() -> bool:
+	var cost := 100.0
+	if qi < cost:
+		return false
+	qi -= cost
+	beast_training += 1
+	beast_bonus += 0.1
+	return true

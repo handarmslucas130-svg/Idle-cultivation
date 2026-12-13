@@ -123,3 +123,6 @@ TIER_TIER_PASSIVE,Tier Passive,Tier Passivo
 TIER_TIER_CLICK,Tier Click,Tier Clique
 TIER_TIER_CRIT,Tier Crit,Tier Crítico
 BTN_BUY,Buy,Comprar
+SCREEN_BEAST_TRAINING,Beast Training,Treino de Feras
+LABEL_BEAST_TRAINING,Training: %d  (bonus x%s),Treino: %d  (bônus x%s)
+BTN_TRAIN,Train,Treinar

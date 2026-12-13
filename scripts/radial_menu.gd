@@ -93,6 +93,7 @@ func setup_main_menu(background: Texture2D = null, character: Texture2D = null) 
 		{"id": "zones", "label": "Zones", "icon": _icon("realm_path"), "callback": func(): ScreenStack.push("res://scenes/zones.tscn")},
 		{"id": "skill_tree", "label": "Skills", "icon": _icon("library"), "callback": func(): ScreenStack.push("res://scenes/skill_tree.tscn")},
 		{"id": "prestige_tiers", "label": "Prestige Tiers", "icon": _icon("prestige"), "callback": func(): ScreenStack.push("res://scenes/prestige_tiers.tscn")},
+		{"id": "beast_training", "label": "Beast Training", "icon": _icon("common"), "callback": func(): ScreenStack.push("res://scenes/beast_training.tscn")},
 		{"id": "pill_craft", "label": tr("MENU_PILL"), "icon": _icon("pill"), "callback": func(): ScreenStack.push("res://scenes/pill_craft.tscn")},
 		{"id": "library", "label": tr("MENU_LIBRARY"), "icon": _icon("library"), "callback": func(): ScreenStack.push("res://scenes/library.tscn")},
 		{"id": "dungeon", "label": tr("MENU_DUNGEON"), "icon": _icon("dungeon"), "callback": func(): ScreenStack.push("res://scenes/dungeon.tscn")},

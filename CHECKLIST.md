@@ -38,7 +38,7 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] C10: Zonas de cultivo (áreas com bônus) (I2)
 - [x] C11: Árvore de habilidades (skill tree) (I1)
 - [x] C12: Prestígio em tiers (cascata de moedas) (I3)
-- [ ] C13: Treinamento de feras (evolução) (I4)
+- [x] C13: Treinamento de feras (evolução) (I4)
 - [ ] C14: Tema escuro/claro (I5)
 - [ ] C15: Gráfico de progresso ao longo do tempo (I8)
 

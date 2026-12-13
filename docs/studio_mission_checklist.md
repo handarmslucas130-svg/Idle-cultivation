@@ -72,7 +72,7 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] I1: Árvore de habilidades (skill tree)
 - [x] I2: Zonas de cultivo (áreas com bônus)
 - [x] I3: Prestígio em tiers (cascata de moedas)
-- [ ] I4: Treinamento de feras (evolução)
+- [x] I4: Treinamento de feras (evolução)
 - [ ] I5: Tema escuro/claro
 - [x] I6: Onboarding/tutorial
 - [x] I7: Estatísticas do jogador

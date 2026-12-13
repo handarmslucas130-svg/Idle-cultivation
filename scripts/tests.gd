@@ -52,6 +52,7 @@ func _limpar_estado() -> void:
 	GameManager.learned_skills = []
 	GameManager.ascension_points = 0
 	GameManager.prestige_tiers = {}
+	GameManager.beast_training = 0
 	GameManager.total_clicks = 0
 	GameManager.total_qi_earned = 0.0
 	GameManager.max_realm_reached = 0
@@ -210,6 +211,7 @@ func _ready() -> void:
 	ok = _teste_zonas() and ok
 	ok = _teste_skill_tree() and ok
 	ok = _teste_prestige_tiers() and ok
+	ok = _teste_beast_training() and ok
 
 	# cleanup
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH))
@@ -803,6 +805,22 @@ func _teste_prestige_tiers() -> bool:
 	# insufficient points
 	GameManager.ascension_points = 0
 	ok = checar("pontos insuficientes falha", not GameManager.buy_prestige_tier("tier_crit")) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_beast_training() -> bool:
+	var ok := true
+	_limpar_estado()
+	GameManager.qi = 200.0
+	GameManager.beast_bonus = 1.0
+	var before := GameManager.beast_bonus
+	ok = checar("treina fera com qi", GameManager.train_beast()) and ok
+	ok = checar("qi descontado", is_equal_approx(GameManager.qi, 100.0)) and ok
+	ok = checar("bonus aumentou", is_equal_approx(GameManager.beast_bonus, before + 0.1)) and ok
+	ok = checar("contador treino", GameManager.beast_training == 1) and ok
+	# insufficient qi
+	GameManager.qi = 10.0
+	ok = checar("qi insuficiente falha", not GameManager.train_beast()) and ok
 	_limpar_estado()
 	return ok
 
