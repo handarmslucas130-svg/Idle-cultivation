@@ -114,6 +114,10 @@ const ICON_PATHS := {
 	"comprehension": "res://assets/images/icon_comprehension.png",
 	"spirit_vein": "res://assets/images/icon_spirit_vein.png",
 	"destiny": "res://assets/images/icon_destiny.png",
+	"meridian": "res://assets/images/icon_meridian.png",
+	"talisman": "res://assets/images/icon_talisman.png",
+	"formation": "res://assets/images/icon_formation.png",
+	"aura": "res://assets/images/icon_aura.png",
 }
 
 const PRESTIGE_TIERS := {

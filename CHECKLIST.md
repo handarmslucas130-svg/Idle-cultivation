@@ -85,6 +85,11 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] C39: Veia espiritual (escolha de elemento com bônus)
 - [x] C40: Destino (desafio aleatório com multiplicador)
 - [x] C41: Cenas jogáveis (karma, comprehension, spirit_vein, destiny) + entradas no menu radial
+- [x] C42: Meridiano (abertura de meridianos com multiplicador)
+- [x] C43: Talismã (criação de talismã com poder)
+- [x] C44: Formação (implantação de formação com multiplicador)
+- [x] C45: Aura (cultivo de aura com multiplicador)
+- [x] C46: Cenas jogáveis (meridian, talisman, formation, aura) + entradas no menu radial
 
 ## Imagens (gerar + auditar)
 - [x] D1: Gerar ícones para mecânicas novas
@@ -102,6 +107,7 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] E6: Rodar settings_test
 - [x] E7: Suíte completa re-executada (245 passou, 0 falhou) após cenas/migração
 - [x] E8: Suíte completa re-executada (262 passou, 0 falhou) após novas mecânicas
+- [x] E9: Suíte completa re-executada (278 passou, 0 falhou) após novas mecânicas
 
 ## Documentação
 - [x] F1: Atualizar docs/menu_options.md

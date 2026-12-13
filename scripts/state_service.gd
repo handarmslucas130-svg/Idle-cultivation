@@ -45,6 +45,10 @@ func capture_state() -> Dictionary:
 		"comprehension_level": gm.comprehension_level,
 		"spirit_vein": gm.spirit_vein,
 		"destiny_multiplier": gm.destiny_multiplier,
+		"meridian_level": gm.meridian_level,
+		"talisman_power": gm.talisman_power,
+		"formation_level": gm.formation_level,
+		"aura_level": gm.aura_level,
 		"high_contrast": gm.high_contrast,
 		"text_scale": gm.text_scale,
 		"colorblind_mode": gm.colorblind_mode,
@@ -138,6 +142,10 @@ func apply_state(data: Dictionary) -> void:
 	gm.comprehension_level = int(data.get("comprehension_level", 0))
 	gm.spirit_vein = str(data.get("spirit_vein", "none"))
 	gm.destiny_multiplier = float(data.get("destiny_multiplier", 1.0))
+	gm.meridian_level = int(data.get("meridian_level", 0))
+	gm.talisman_power = float(data.get("talisman_power", 0.0))
+	gm.formation_level = int(data.get("formation_level", 0))
+	gm.aura_level = int(data.get("aura_level", 0))
 	gm.high_contrast = bool(data.get("high_contrast", false))
 	gm.text_scale = float(data.get("text_scale", 1.0))
 	gm.colorblind_mode = str(data.get("colorblind_mode", "none"))

@@ -77,6 +77,10 @@ func _limpar_estado() -> void:
 	GameManager.comprehension_level = 0
 	GameManager.spirit_vein = "none"
 	GameManager.destiny_multiplier = 1.0
+	GameManager.meridian_level = 0
+	GameManager.talisman_power = 0.0
+	GameManager.formation_level = 0
+	GameManager.aura_level = 0
 	GameManager.onboarding_step = 0
 	GameManager.onboarding_done = false
 	GameManager._event_cooldown = 100000.0
@@ -241,6 +245,10 @@ func _ready() -> void:
 	ok = _teste_comprehension() and ok
 	ok = _teste_spirit_vein() and ok
 	ok = _teste_destiny() and ok
+	ok = _teste_meridian() and ok
+	ok = _teste_talisman() and ok
+	ok = _teste_formation() and ok
+	ok = _teste_aura() and ok
 	ok = _teste_regressao_economia() and ok
 	ok = _teste_recompensa_diaria() and ok
 	ok = _teste_acerto_critico() and ok
@@ -787,6 +795,7 @@ func _teste_zonas() -> bool:
 	GameManager.memory_multiplier = 1.0
 	GameManager.technique_click_bonus = 0.0
 	GameManager.combo_cap = 0
+	GameManager.critical_chance = 0.0
 	# default none: no bonus
 	GameManager.current_zone = "none"
 	var base_click := 10.0
@@ -1464,5 +1473,54 @@ func _teste_destiny() -> bool:
 	var mult_before := GameManager.destiny_multiplier
 	ok = checar("destiny ok", GameManager.destiny()) and ok
 	ok = checar("multiplicador aumentou", GameManager.destiny_multiplier > mult_before) and ok
+	_limpar_estado()
+	return ok
+
+
+func _teste_meridian() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao meridian sem qi", not GameManager.can_open_meridian()) and ok
+	GameManager.qi = 200.0
+	ok = checar("pode meridian", GameManager.can_open_meridian()) and ok
+	var before := GameManager.meridian_level
+	ok = checar("meridian ok", GameManager.open_meridian()) and ok
+	ok = checar("meridian incrementa", GameManager.meridian_level == before + 1) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_talisman() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao talisman sem qi", not GameManager.can_craft_talisman()) and ok
+	GameManager.qi = 200.0
+	ok = checar("pode talisman", GameManager.can_craft_talisman()) and ok
+	var before := GameManager.talisman_power
+	ok = checar("talisman ok", GameManager.craft_talisman()) and ok
+	ok = checar("talisman aumenta poder", GameManager.talisman_power > before) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_formation() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao formation sem qi", not GameManager.can_deploy_formation()) and ok
+	GameManager.qi = 300.0
+	ok = checar("pode formation", GameManager.can_deploy_formation()) and ok
+	var before := GameManager.formation_level
+	ok = checar("formation ok", GameManager.deploy_formation()) and ok
+	ok = checar("formation incrementa", GameManager.formation_level == before + 1) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_aura() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao aura sem qi", not GameManager.can_cultivate_aura()) and ok
+	GameManager.qi = 150.0
+	ok = checar("pode aura", GameManager.can_cultivate_aura()) and ok
+	var before := GameManager.aura_level
+	ok = checar("aura ok", GameManager.cultivate_aura()) and ok
+	ok = checar("aura incrementa", GameManager.aura_level == before + 1) and ok
 	_limpar_estado()
 	return ok

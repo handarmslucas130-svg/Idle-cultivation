@@ -173,3 +173,15 @@ BTN_VEIN_VALLEY,Valley,Vale
 SCREEN_DESTINY,Destiny,Destino
 LABEL_DESTINY,Destiny Multiplier: x%.2f,Multiplicador de Destino: x%.2f
 BTN_DESTINY,Seek Destiny,Buscar Destino
+SCREEN_MERIDIAN,Meridian,Meridiano
+LABEL_MERIDIAN,Meridian Level: %d (mult x%.2f),Meridiano Nível: %d (mult x%.2f)
+BTN_MERIDIAN,Open Meridian,Abrir Meridiano
+SCREEN_TALISMAN,Talisman,Talismã
+LABEL_TALISMAN,Talisman Power: x%.2f,Poder do Talismã: x%.2f
+BTN_TALISMAN,Craft Talisman,Criar Talismã
+SCREEN_FORMATION,Formation,Formação
+LABEL_FORMATION,Formation Level: %d (mult x%.2f),Formação Nível: %d (mult x%.2f)
+BTN_FORMATION,Deploy Formation,Implantar Formação
+SCREEN_AURA,Aura,Aura
+LABEL_AURA,Aura Level: %d (mult x%.2f),Aura Nível: %d (mult x%.2f)
+BTN_AURA,Cultivate Aura,Cultivar Aura

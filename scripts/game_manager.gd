@@ -74,6 +74,10 @@ var comprehension_points: float = 0.0
 var comprehension_level: int = 0
 var spirit_vein: String = "none"
 var destiny_multiplier: float = 1.0
+var meridian_level: int = 0
+var talisman_power: float = 0.0
+var formation_level: int = 0
+var aura_level: int = 0
 var onboarding_step: int = 0
 var onboarding_done: bool = false
 var qi_history: Array = []
@@ -621,6 +625,58 @@ func destiny() -> bool:
 		destiny_multiplier += 0.35
 	else:
 		destiny_multiplier += 0.5
+	_check_achievements()
+	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
+
+func can_open_meridian() -> bool:
+	return qi >= 150.0
+
+func open_meridian() -> bool:
+	if not can_open_meridian():
+		return false
+	qi -= 150.0
+	meridian_level += 1
+	_check_achievements()
+	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
+
+func can_craft_talisman() -> bool:
+	return qi >= 120.0
+
+func craft_talisman() -> bool:
+	if not can_craft_talisman():
+		return false
+	qi -= 120.0
+	talisman_power += 0.1
+	_check_achievements()
+	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
+
+func can_deploy_formation() -> bool:
+	return qi >= 250.0
+
+func deploy_formation() -> bool:
+	if not can_deploy_formation():
+		return false
+	qi -= 250.0
+	formation_level += 1
+	_check_achievements()
+	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
+
+func can_cultivate_aura() -> bool:
+	return qi >= 100.0
+
+func cultivate_aura() -> bool:
+	if not can_cultivate_aura():
+		return false
+	qi -= 100.0
+	aura_level += 1
 	_check_achievements()
 	qi_changed.emit(qi)
 	mastery_changed.emit()
