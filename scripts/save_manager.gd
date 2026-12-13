@@ -142,6 +142,7 @@ func apply_settings(s: Dictionary) -> void:
 	GameManager.reduce_motion = bool(app.get("reduce_motion", GameManager.reduce_motion))
 	GameManager.show_offline_gain = bool(app.get("show_offline_gain", GameManager.show_offline_gain))
 	GameManager.auto_save_enabled = bool(app.get("auto_save_enabled", GameManager.auto_save_enabled))
+	GameManager.theme_mode = str(app.get("theme_mode", GameManager.theme_mode))
 	GameManager.auto_mode_enabled = bool(app.get("auto_mode_enabled", GameManager.auto_mode_enabled))
 	GameManager.auto_click_enabled = bool(app.get("auto_click_enabled", GameManager.auto_click_enabled))
 	GameManager.auto_upgrade_enabled = bool(app.get("auto_upgrade_enabled", GameManager.auto_upgrade_enabled))

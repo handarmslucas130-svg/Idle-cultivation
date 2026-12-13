@@ -53,6 +53,7 @@ func _limpar_estado() -> void:
 	GameManager.ascension_points = 0
 	GameManager.prestige_tiers = {}
 	GameManager.beast_training = 0
+	GameManager.theme_mode = "dark"
 	GameManager.total_clicks = 0
 	GameManager.total_qi_earned = 0.0
 	GameManager.max_realm_reached = 0
@@ -212,6 +213,7 @@ func _ready() -> void:
 	ok = _teste_skill_tree() and ok
 	ok = _teste_prestige_tiers() and ok
 	ok = _teste_beast_training() and ok
+	ok = _teste_theme() and ok
 
 	# cleanup
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH))
@@ -821,6 +823,18 @@ func _teste_beast_training() -> bool:
 	# insufficient qi
 	GameManager.qi = 10.0
 	ok = checar("qi insuficiente falha", not GameManager.train_beast()) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_theme() -> bool:
+	var ok := true
+	_limpar_estado()
+	GameManager.theme_mode = "dark"
+	ok = checar("modo inicial dark", GameManager.theme_mode == "dark") and ok
+	GameManager.toggle_theme()
+	ok = checar("toggle para light", GameManager.theme_mode == "light") and ok
+	GameManager.toggle_theme()
+	ok = checar("toggle de volta dark", GameManager.theme_mode == "dark") and ok
 	_limpar_estado()
 	return ok
 

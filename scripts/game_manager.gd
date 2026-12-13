@@ -52,6 +52,7 @@ var learned_skills: Array = []
 var ascension_points: int = 0
 var prestige_tiers: Dictionary = {}
 var beast_training: int = 0
+var theme_mode: String = "dark"
 var best_qi: float = 0.0
 var best_realm: int = 0
 var beasts: Array = []
@@ -353,3 +354,16 @@ func train_beast() -> bool:
 	beast_training += 1
 	beast_bonus += 0.1
 	return true
+
+func toggle_theme() -> void:
+	theme_mode = "light" if theme_mode == "dark" else "dark"
+	apply_theme()
+
+func apply_theme() -> void:
+	if not is_inside_tree():
+		return
+	var root := get_tree().root
+	if theme_mode == "light":
+		root.modulate = Color(1.0, 1.0, 1.0, 1.0)
+	else:
+		root.modulate = Color(0.92, 0.92, 0.95, 1.0)

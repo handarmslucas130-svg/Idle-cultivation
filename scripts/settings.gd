@@ -22,6 +22,7 @@ func _ready() -> void:
 	_build_locale_buttons()
 	_build_option_toggles()
 	_build_rotate_button()
+	_build_theme_button()
 	InputManager._define_actions()
 	back_button.grab_focus()
 	UIHelper.style_button(back_button)
@@ -180,6 +181,18 @@ func _build_option_toggles() -> void:
 		cb.toggled.connect(func(v): _on_option_toggled(String(opt["key"]), v))
 		hb.add_child(cb)
 		options_box.add_child(hb)
+
+func _build_theme_button() -> void:
+	var btn := Button.new()
+	btn.text = tr("SETTINGS_THEME")
+	btn.custom_minimum_size = Vector2(0, 64)
+	btn.pressed.connect(func():
+		GameManager.toggle_theme()
+		SaveManager.save_now()
+		status_label.text = tr("MSG_SUCCESS"))
+	UIHelper.style_button(btn)
+	$Scroll/VBox.add_child(btn)
+	$Scroll/VBox.move_child(btn, back_button.get_index())
 
 func _build_rotate_button() -> void:
 	var btn := Button.new()

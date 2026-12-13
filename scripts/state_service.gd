@@ -31,6 +31,7 @@ func capture_state() -> Dictionary:
 		"ascension_points": gm.ascension_points,
 		"prestige_tiers": gm.prestige_tiers,
 		"beast_training": gm.beast_training,
+		"theme_mode": gm.theme_mode,
 		"unlocked_achievements": gm.unlocked_achievements.duplicate(),
 		"best_qi": gm.best_qi,
 		"best_realm": gm.best_realm,
@@ -99,6 +100,7 @@ func apply_state(data: Dictionary) -> void:
 	gm.ascension_points = int(data.get("ascension_points", 0))
 	gm.prestige_tiers = data.get("prestige_tiers", {}).duplicate()
 	gm.beast_training = int(data.get("beast_training", 0))
+	gm.theme_mode = str(data.get("theme_mode", "dark"))
 	gm.unlocked_achievements = data.get("unlocked_achievements", []).duplicate()
 	gm.best_qi = float(data.get("best_qi", 0.0))
 	gm.best_realm = int(data.get("best_realm", 0))
