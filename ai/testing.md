@@ -11,8 +11,10 @@ Provar que a mudança funciona, ou dizer que não provou.
 - `tools/frame_stats.gd` — tempo de quadro.
 - `tools/scan_video.py` — tela preta e travamento num vídeo de gravação.
 - `tools/layout_audit.gd` — enquadramento das telas em 1080x1920, sem GPU.
-- `tools/offline_test.gd`, `scripts/offline_test.gd`, `scripts/settings_test.gd`,
-  `scripts/focus_check.gd`, `scripts/audit_runner.gd`.
+- `scripts/offline_test.gd` (cena `scenes/offline_test.tscn`), `scripts/settings_test.gd`,
+  `scripts/focus_check.gd` e `scripts/audit_runner.gd`, cada um com uma cena em `scenes/`.
+- O duplicado `tools/offline_test.gd` saiu em 2026-12-13: não compilava e repetia
+  `scripts/offline_test.gd`.
 
 ## Cobertura medida em 2026-12-13 (Godot 4.7.2, headless)
 
