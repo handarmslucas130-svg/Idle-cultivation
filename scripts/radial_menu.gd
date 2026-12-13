@@ -21,6 +21,9 @@ var _level_label: Label
 var _achievements_label: Label
 var _chance_label: Label
 var _chance_bar: ProgressBar
+var _cooldown_label: Label
+var _result_label: Label
+var _result_serial := 0
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_PASS
@@ -75,8 +78,8 @@ func setup_main_menu(background: Texture2D = null, character: Texture2D = null) 
 		{"id": "sect", "label": "Sect", "icon": _icon("sect"), "callback": func(): ScreenStack.push("res://scenes/sect.tscn")},
 		{"id": "mentor", "label": "Mentor", "icon": _icon("meditation"), "callback": func(): ScreenStack.push("res://scenes/mentor.tscn")},
 		{"id": "realm_path", "label": "Realm Path", "icon": _icon("realm_path"), "callback": func(): ScreenStack.push("res://scenes/realm_path.tscn")},
-		{"id": "tournament", "label": "Tournament", "icon": _icon("tournament"), "callback": Callable(GameManager, "tournament")},
-		{"id": "ruins", "label": "Ruins", "tooltip": "Explore ruins", "icon": _icon("ruins"), "callback": Callable(GameManager, "explore_ruins")},
+		{"id": "tournament", "label": "Tournament", "icon": _icon("tournament"), "callback": _run_tournament},
+		{"id": "ruins", "label": "Ruins", "tooltip": "Explore ruins", "icon": _icon("ruins"), "callback": _run_ruins},
 		{"id": "shop", "label": "Shop", "icon": _icon("shop"), "callback": func(): ScreenStack.push("res://scenes/shop.tscn")},
 		{"id": "pill_craft", "label": "Pill Craft", "icon": _icon("pill"), "callback": func(): ScreenStack.push("res://scenes/pill_craft.tscn")},
 		{"id": "library", "label": "Library", "icon": _icon("library"), "callback": func(): ScreenStack.push("res://scenes/library.tscn")},
@@ -157,11 +160,18 @@ func _build_hud() -> void:
 	chance_row.add_child(_chance_label)
 	chance_row.add_child(_chance_bar)
 	box.add_child(chance_row)
+	_cooldown_label = _make_hud_label("Tournament: ready")
+	box.add_child(_cooldown_label)
+	_result_label = _make_hud_label("")
+	_result_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_result_label.clip_text = false
+	_result_label.visible = false
+	box.add_child(_result_label)
 
 func _make_hud_label(text: String) -> Label:
 	var label := Label.new()
 	label.text = text
-	label.add_theme_font_size_override("font_size", 30)
+	label.add_theme_font_size_override("font_size", label_font_size)
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	label.clip_text = true
 	label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -256,6 +266,60 @@ func _layout() -> void:
 			button.position.y = clampf(button.position.y, 0.0, maxf(0.0, size.y - actual_size.y))
 	if not _buttons.is_empty() and get_viewport().gui_get_focus_owner() == null:
 		_buttons[0].grab_focus()
+
+func _process(_delta: float) -> void:
+	if _cooldown_label == null:
+		return
+	var texto := "Tournament: ready"
+	if GameManager.tournament_cooldown > 0.0:
+		texto = "Tournament: wait %d s" % int(ceil(GameManager.tournament_cooldown))
+	if _cooldown_label.text != texto:
+		_cooldown_label.text = texto
+		_layout()
+
+func _show_result(texto: String, cor: Color) -> void:
+	if _result_label == null:
+		return
+	_result_serial += 1
+	var serial := _result_serial
+	_result_label.text = texto
+	_result_label.add_theme_color_override("font_color", cor)
+	_result_label.visible = true
+	_layout()
+	await get_tree().create_timer(4.0).timeout
+	if serial == _result_serial and _result_label != null:
+		_result_label.visible = false
+		_layout()
+
+func _run_tournament() -> void:
+	var preview := GameManager.tournament_preview()
+	if not preview["ok"]:
+		if preview["reason"] == "cooldown":
+			_show_result("Tournament: wait %d s before the next bout" % int(ceil(float(preview["seconds"]))), Color(1.0, 0.8, 0.3))
+		else:
+			_show_result("Tournament: needs %d Qi" % int(preview["cost"]), Color(1.0, 0.5, 0.5))
+		return
+	_show_result("Tournament win: +%d Qi" % int(preview["reward"]), Color(0.5, 1.0, 0.6))
+	await get_tree().create_timer(0.8).timeout
+	if GameManager.tournament():
+		AudioManager.play_success()
+	else:
+		AudioManager.play_error()
+	_refresh_hud()
+
+func _run_ruins() -> void:
+	var roll := randf()
+	var preview := GameManager.ruins_preview(roll)
+	if not preview["ok"]:
+		_show_result("Ruins: needs %d Qi" % int(preview["cost"]), Color(1.0, 0.5, 0.5))
+		return
+	_show_result(String(preview["text"]), Color(0.8, 0.95, 1.0))
+	await get_tree().create_timer(0.8).timeout
+	if GameManager.explore_ruins(roll):
+		AudioManager.play_success()
+	else:
+		AudioManager.play_error()
+	_refresh_hud()
 
 func _activate(item: Dictionary) -> void:
 	var callback = item.get("callback", Callable())

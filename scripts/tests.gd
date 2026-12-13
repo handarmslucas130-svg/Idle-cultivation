@@ -141,6 +141,7 @@ func _ready() -> void:
 	ok = _teste_prestigio() and ok
 	ok = _teste_conquista() and ok
 	ok = _teste_ganho_passivo() and ok
+	ok = _teste_resultado_visivel() and ok
 	ok = await _teste_mentor() and ok
 
 	# cleanup
@@ -264,6 +265,31 @@ func _teste_ganho_passivo() -> bool:
 	SaveManager._ready()
 	ok = checar("offline de 1 h rende a taxa vezes o tempo", absf(GameManager.qi - taxa * hora) < 1.0) and ok
 	ok = checar("offline guarda o ganho mostrado", absf(GameManager.last_offline_gain - taxa * hora) < 1.0) and ok
+	return ok
+
+func _teste_resultado_visivel() -> bool:
+	var ok := true
+	GameManager.qi = 2000.0
+	GameManager.tournament_cooldown = 0.0
+
+	var previa := GameManager.tournament_preview()
+	ok = checar("torneio anuncia a recompensa", previa["ok"] and is_equal_approx(float(previa["reward"]), 500.0)) and ok
+	ok = checar("previa do torneio nao mexe no Qi", is_equal_approx(GameManager.qi, 2000.0)) and ok
+	ok = checar("torneio paga o que anunciou", GameManager.tournament() and is_equal_approx(GameManager.qi, 2500.0)) and ok
+
+	var recarga := GameManager.tournament_preview()
+	ok = checar("recarga do torneio mostra 60 s", not recarga["ok"] and String(recarga["reason"]) == "cooldown" and is_equal_approx(float(recarga["seconds"]), 60.0)) and ok
+
+	GameManager.qi = 1000.0
+	var ruina := GameManager.ruins_preview(0.1)
+	ok = checar("ruina de Qi anuncia o achado", ruina["ok"] and String(ruina["outcome"]) == "qi" and String(ruina["text"]).contains("300")) and ok
+	ok = checar("previa da ruina nao mexe no Qi", is_equal_approx(GameManager.qi, 1000.0)) and ok
+	ok = checar("ruina paga o que anunciou", GameManager.explore_ruins(0.1) and is_equal_approx(GameManager.qi, 1200.0)) and ok
+	ok = checar("ruina de fera anuncia o bonus", String(GameManager.ruins_preview(0.5)["outcome"]) == "beast") and ok
+
+	GameManager.qi = 50.0
+	var sem_qi := GameManager.ruins_preview(0.1)
+	ok = checar("ruina sem Qi mostra o custo", not sem_qi["ok"] and String(sem_qi["reason"]) == "qi") and ok
 	return ok
 
 func _teste_mentor() -> bool:

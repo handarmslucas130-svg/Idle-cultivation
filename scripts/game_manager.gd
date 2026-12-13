@@ -387,12 +387,18 @@ func can_capture_beast() -> bool:
 	var cost := 200.0 * pow(1.5, beasts.size())
 	return qi >= cost
 
-func tournament() -> bool:
+func tournament_preview() -> Dictionary:
 	if tournament_cooldown > 0.0:
-		return false
+		return {"ok": false, "reason": "cooldown", "seconds": tournament_cooldown}
 	if qi < 1000.0:
+		return {"ok": false, "reason": "qi", "cost": 1000.0}
+	return {"ok": true, "reward": 500.0}
+
+func tournament() -> bool:
+	var preview := tournament_preview()
+	if not preview["ok"]:
 		return false
-	qi += 500.0
+	qi += float(preview["reward"])
 	tournament_cooldown = 60.0
 	qi_changed.emit(qi)
 	return true
@@ -429,19 +435,30 @@ func can_upgrade_guild() -> bool:
 	var cost: float = 1000.0 * pow(1.5, guild_level)
 	return qi >= cost
 
-func explore_ruins() -> bool:
+func ruins_preview(roll: float) -> Dictionary:
 	if qi < 100.0:
+		return {"ok": false, "reason": "qi", "cost": 100.0}
+	if roll < 0.4:
+		return {"ok": true, "outcome": "qi", "reward": 300.0, "text": "Ruins: +300 Qi"}
+	if roll < 0.7:
+		return {"ok": true, "outcome": "beast", "reward": 0.0, "text": "Ruins: ruin beast, passive x1.05"}
+	return {"ok": true, "outcome": "tech", "reward": 0.0, "text": "Ruins: Fireball tech +1"}
+
+func explore_ruins(roll: float = -1.0) -> bool:
+	var chance := randf() if roll < 0.0 else roll
+	var preview := ruins_preview(chance)
+	if not preview["ok"]:
 		return false
 	qi -= 100.0
-	var roll := randf()
-	if roll < 0.4:
-		qi += 300.0
-	elif roll < 0.7:
-		beasts.append("ruin_beast")
-		beast_bonus *= 1.05
-	else:
-		upgrades["tech_fireball"] += 1
-		_apply_upgrade("tech_fireball")
+	match String(preview["outcome"]):
+		"qi":
+			qi += 300.0
+		"beast":
+			beasts.append("ruin_beast")
+			beast_bonus *= 1.05
+		"tech":
+			upgrades["tech_fireball"] += 1
+			_apply_upgrade("tech_fireball")
 	qi_changed.emit(qi)
 	return true
 
