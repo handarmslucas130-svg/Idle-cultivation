@@ -1,7 +1,8 @@
 extends Node
 
 const MIN_BUTTON_HEIGHT := 96.0
-const ICON_MAX_WIDTH := 64
+## Único dono do tamanho do ícone. Nenhuma tela define icon_max_width.
+const ICON_MAX_WIDTH := 48
 
 func _ready() -> void:
 	get_tree().node_added.connect(_on_node_added)

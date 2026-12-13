@@ -195,7 +195,6 @@ func _rebuild() -> void:
 		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		button.focus_mode = Control.FOCUS_ALL
 		button.add_theme_font_size_override("font_size", label_font_size)
-		button.add_theme_constant_override("icon_max_width", 52)
 		button.pressed.connect(_activate.bind(item))
 		add_child(button)
 		_buttons.append(button)

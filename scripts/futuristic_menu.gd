@@ -51,5 +51,4 @@ func style_button(b: Button) -> void:
 	b.add_theme_stylebox_override("normal", normal)
 	b.add_theme_stylebox_override("hover", hover)
 	b.add_theme_stylebox_override("pressed", pressed)
-	b.add_theme_color_override("font_color", Color(0.85, 0.95, 1.0))
-	b.add_theme_constant_override("icon_max_width", 60)
+		b.add_theme_color_override("font_color", Color(0.85, 0.95, 1.0))
