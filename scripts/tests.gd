@@ -11,8 +11,33 @@ func checar(nome: String, condicao: bool) -> bool:
 		print("  FALHOU: ", nome)
 	return condicao
 
+func _limpar_estado() -> void:
+	# O SaveManager carrega `user://` no boot. Sem isto, um autosave antigo muda o teste.
+	GameManager.qi = 0.0
+	GameManager.best_qi = 0.0
+	GameManager.realm_index = 0
+	GameManager.level = 1
+	GameManager.click_power = 1.0
+	GameManager.passive_rate = 0.0
+	GameManager.auto_click_rate = 0.0
+	GameManager.disciples = 0
+	GameManager.upgrades = {"click_power": 0, "passive_rate": 0, "sect_bonus": 0, "auto_clicker": 0, "offline_cap": 0, "tech_fireball": 0, "tech_sword_art": 0}
+	GameManager.beasts = []
+	GameManager.beast_bonus = 1.0
+	GameManager.guild_level = 0
+	GameManager.guild_bonus = 1.0
+	GameManager.learned_techniques = []
+	GameManager.technique_click_bonus = 0.0
+	GameManager.technique_passive_bonus = 0.0
+	GameManager.sect_multiplier = 1.0
+	GameManager.tournament_cooldown = 0.0
+	GameManager.materials = {"herb": 0, "stone": 0, "essence": 0}
+	GameManager.pills = {"qi_pill": 0, "breakthrough_pill": 0}
+	GameManager.auto_mode_enabled = false
+
 func _ready() -> void:
 	var ok := true
+	_limpar_estado()
 	# Upgrade purchase
 	GameManager.qi = 1000.0
 	GameManager.qi_changed.emit(GameManager.qi)
@@ -84,6 +109,7 @@ func _ready() -> void:
 
 	# Tournament cooldown test
 	GameManager.qi = 2000.0
+	GameManager.tournament_cooldown = 0.0
 	GameManager.qi_changed.emit(GameManager.qi)
 	var before_qi := GameManager.qi
 	ok = ok and GameManager.tournament()
@@ -144,6 +170,7 @@ func _ready() -> void:
 	ok = _teste_resultado_visivel() and ok
 	ok = await _teste_hud_torneio() and ok
 	ok = await _teste_mentor() and ok
+	ok = await _teste_biblioteca_rola() and ok
 
 	# cleanup
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH))
@@ -345,6 +372,23 @@ func _teste_hud_torneio() -> bool:
 	ok = checar("HUD nao muda de altura com texto longo", is_equal_approx(menu._hud.size.y, altura)) and ok
 
 	tela.queue_free()
+	await get_tree().process_frame
+	return ok
+
+func _teste_biblioteca_rola() -> bool:
+	var cena: PackedScene = load("res://scenes/library.tscn")
+	if cena == null:
+		return checar("cena da biblioteca carrega", false)
+	var antes: Array = GameManager.learned_techniques.duplicate()
+	GameManager.learned_techniques = GameManager.TECHNIQUES.keys()
+	var tela: Control = cena.instantiate()
+	add_child(tela)
+	await get_tree().process_frame
+	var scroll: Node = tela.get_node_or_null("Scroll")
+	var ok := checar("biblioteca rola o conteudo", scroll is ScrollContainer)
+	ok = checar("botao voltar fica dentro da rolagem", scroll != null and tela.get_node_or_null("Scroll/VBox/BackButton") != null) and ok
+	tela.queue_free()
+	GameManager.learned_techniques = antes
 	await get_tree().process_frame
 	return ok
 
