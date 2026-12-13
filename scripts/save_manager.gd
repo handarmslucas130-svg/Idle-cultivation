@@ -78,6 +78,11 @@ func load_save(path: String) -> Dictionary:
 				data["spirit_root"] = str(data.get("spirit_root", "none"))
 				data["tribulation_count"] = int(data.get("tribulation_count", 0))
 				data["tribulation_multiplier"] = float(data.get("tribulation_multiplier", 1.0))
+				data["karma"] = int(data.get("karma", 0))
+				data["comprehension_points"] = float(data.get("comprehension_points", 0.0))
+				data["comprehension_level"] = int(data.get("comprehension_level", 0))
+				data["spirit_vein"] = str(data.get("spirit_vein", "none"))
+				data["destiny_multiplier"] = float(data.get("destiny_multiplier", 1.0))
 				data["version"] = SAVE_VERSION
 				return data
 	return {}

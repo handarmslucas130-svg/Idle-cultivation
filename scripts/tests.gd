@@ -72,6 +72,11 @@ func _limpar_estado() -> void:
 	GameManager.spirit_root = "none"
 	GameManager.tribulation_count = 0
 	GameManager.tribulation_multiplier = 1.0
+	GameManager.karma = 0
+	GameManager.comprehension_points = 0.0
+	GameManager.comprehension_level = 0
+	GameManager.spirit_vein = "none"
+	GameManager.destiny_multiplier = 1.0
 	GameManager.onboarding_step = 0
 	GameManager.onboarding_done = false
 	GameManager._event_cooldown = 100000.0
@@ -232,6 +237,10 @@ func _ready() -> void:
 	ok = _teste_meditation() and ok
 	ok = _teste_spirit_root() and ok
 	ok = _teste_tribulation() and ok
+	ok = _teste_karma() and ok
+	ok = _teste_comprehension() and ok
+	ok = _teste_spirit_vein() and ok
+	ok = _teste_destiny() and ok
 	ok = _teste_regressao_economia() and ok
 	ok = _teste_recompensa_diaria() and ok
 	ok = _teste_acerto_critico() and ok
@@ -1408,4 +1417,52 @@ func _teste_save_versao_futura() -> bool:
 	# cleanup
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH + ".bak"))
+	return ok
+
+
+func _teste_karma() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao karma sem qi", not GameManager.can_do_karma()) and ok
+	GameManager.qi = 200.0
+	ok = checar("pode karma", GameManager.can_do_karma()) and ok
+	var before := GameManager.karma
+	ok = checar("karma ok", GameManager.do_karma()) and ok
+	ok = checar("karma incrementa", GameManager.karma == before + 1) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_comprehension() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao comprehend sem qi", not GameManager.can_comprehend()) and ok
+	GameManager.qi = 100.0
+	ok = checar("pode comprehend", GameManager.can_comprehend()) and ok
+	var pts_before := GameManager.comprehension_points
+	ok = checar("comprehend ok", GameManager.comprehend()) and ok
+	ok = checar("pontos aumentaram", GameManager.comprehension_points > pts_before) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_spirit_vein() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("vein inicial none", GameManager.spirit_vein == "none") and ok
+	ok = checar("escolhe vein valido", GameManager.choose_spirit_vein("peak")) and ok
+	ok = checar("vein definido", GameManager.spirit_vein == "peak") and ok
+	ok = checar("nao troca vein", not GameManager.choose_spirit_vein("spring")) and ok
+	ok = checar("vein invalido", not GameManager.choose_spirit_vein("invalid")) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_destiny() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao destiny sem qi", not GameManager.can_destiny()) and ok
+	GameManager.qi = 300.0
+	ok = checar("pode destiny", GameManager.can_destiny()) and ok
+	var mult_before := GameManager.destiny_multiplier
+	ok = checar("destiny ok", GameManager.destiny()) and ok
+	ok = checar("multiplicador aumentou", GameManager.destiny_multiplier > mult_before) and ok
+	_limpar_estado()
 	return ok

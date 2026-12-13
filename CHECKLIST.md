@@ -80,6 +80,11 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] C34: Cena jogável de Raiz Espiritual (spirit_root.tscn) + entrada no menu radial
 - [x] C35: Cena jogável de Tribulação (tribulation.tscn) + entrada no menu radial
 - [x] C36: Consolidação das migrações de save (save_manager.gd) + capture_state v5
+- [x] C37: Karma (boa ação com multiplicador permanente)
+- [x] C38: Compreensão (gasto de Qi para bônus passivo/clique)
+- [x] C39: Veia espiritual (escolha de elemento com bônus)
+- [x] C40: Destino (desafio aleatório com multiplicador)
+- [x] C41: Cenas jogáveis (karma, comprehension, spirit_vein, destiny) + entradas no menu radial
 
 ## Imagens (gerar + auditar)
 - [x] D1: Gerar ícones para mecânicas novas
@@ -96,6 +101,7 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] E5: Rodar offline_test
 - [x] E6: Rodar settings_test
 - [x] E7: Suíte completa re-executada (245 passou, 0 falhou) após cenas/migração
+- [x] E8: Suíte completa re-executada (262 passou, 0 falhou) após novas mecânicas
 
 ## Documentação
 - [x] F1: Atualizar docs/menu_options.md

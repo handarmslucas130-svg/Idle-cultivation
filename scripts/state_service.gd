@@ -40,6 +40,11 @@ func capture_state() -> Dictionary:
 		"spirit_root": gm.spirit_root,
 		"tribulation_count": gm.tribulation_count,
 		"tribulation_multiplier": gm.tribulation_multiplier,
+		"karma": gm.karma,
+		"comprehension_points": gm.comprehension_points,
+		"comprehension_level": gm.comprehension_level,
+		"spirit_vein": gm.spirit_vein,
+		"destiny_multiplier": gm.destiny_multiplier,
 		"high_contrast": gm.high_contrast,
 		"text_scale": gm.text_scale,
 		"colorblind_mode": gm.colorblind_mode,
@@ -128,6 +133,11 @@ func apply_state(data: Dictionary) -> void:
 	gm.spirit_root = str(data.get("spirit_root", "none"))
 	gm.tribulation_count = int(data.get("tribulation_count", 0))
 	gm.tribulation_multiplier = float(data.get("tribulation_multiplier", 1.0))
+	gm.karma = int(data.get("karma", 0))
+	gm.comprehension_points = float(data.get("comprehension_points", 0.0))
+	gm.comprehension_level = int(data.get("comprehension_level", 0))
+	gm.spirit_vein = str(data.get("spirit_vein", "none"))
+	gm.destiny_multiplier = float(data.get("destiny_multiplier", 1.0))
 	gm.high_contrast = bool(data.get("high_contrast", false))
 	gm.text_scale = float(data.get("text_scale", 1.0))
 	gm.colorblind_mode = str(data.get("colorblind_mode", "none"))

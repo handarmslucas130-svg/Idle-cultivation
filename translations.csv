@@ -158,3 +158,18 @@ BTN_ROOT_METAL,Metal,Metal
 SCREEN_TRIBULATION,Tribulation,Tribulação
 LABEL_TRIBULATION,Tribulation: %d (mult x%.2f),Tribulação: %d (mult x%.2f)
 BTN_TRIBULATION,Tribulation,Tribulação
+SCREEN_KARMA,Karma,Karma
+LABEL_KARMA,Karma: %d (mult x%.2f),Karma: %d (mult x%.2f)
+BTN_KARMA,Do Good Deed,Fazer Boa Ação
+SCREEN_COMPREHENSION,Comprehension,Compreensão
+LABEL_COMPREHENSION,Comprehension Level: %d (pts %.1f),Compreensão Nível: %d (pts %.1f)
+BTN_COMPREHEND,Comprehend,Compreender
+SCREEN_SPIRIT_VEIN,Spirit Vein,Veia Espiritual
+LABEL_SPIRIT_VEIN_CURRENT,Spirit Vein: %s,Veia Espiritual: %s
+LABEL_SPIRIT_VEIN_CHOOSE,Choose a spirit vein,Escolha uma veia espiritual
+BTN_VEIN_SPRING,Spring,Primavera
+BTN_VEIN_PEAK,Peak,Pico
+BTN_VEIN_VALLEY,Valley,Vale
+SCREEN_DESTINY,Destiny,Destino
+LABEL_DESTINY,Destiny Multiplier: x%.2f,Multiplicador de Destino: x%.2f
+BTN_DESTINY,Seek Destiny,Buscar Destino

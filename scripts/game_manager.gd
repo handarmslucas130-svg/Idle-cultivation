@@ -69,6 +69,11 @@ var meditation_points: float = 0.0
 var spirit_root: String = "none"
 var tribulation_count: int = 0
 var tribulation_multiplier: float = 1.0
+var karma: int = 0
+var comprehension_points: float = 0.0
+var comprehension_level: int = 0
+var spirit_vein: String = "none"
+var destiny_multiplier: float = 1.0
 var onboarding_step: int = 0
 var onboarding_done: bool = false
 var qi_history: Array = []
@@ -564,6 +569,62 @@ func tribulation() -> bool:
 	_check_achievements()
 	qi_changed.emit(qi)
 	return false
+
+func can_do_karma() -> bool:
+	return qi >= 100.0
+
+func do_karma() -> bool:
+	if not can_do_karma():
+		return false
+	qi -= 100.0
+	karma += 1
+	_check_achievements()
+	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
+
+func can_comprehend() -> bool:
+	return qi >= 75.0
+
+func comprehend() -> bool:
+	if not can_comprehend():
+		return false
+	qi -= 75.0
+	comprehension_points += 1.0
+	comprehension_level = int(comprehension_points / 5.0)
+	_check_achievements()
+	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
+
+func choose_spirit_vein(vein_id: String) -> bool:
+	if spirit_vein != "none":
+		return false
+	var veins := ["spring", "peak", "valley"]
+	if not veins.has(vein_id):
+		return false
+	spirit_vein = vein_id
+	mastery_changed.emit()
+	return true
+
+func can_destiny() -> bool:
+	return qi >= 200.0
+
+func destiny() -> bool:
+	if not can_destiny():
+		return false
+	qi -= 200.0
+	var roll := randf()
+	if roll < 0.33:
+		destiny_multiplier += 0.2
+	elif roll < 0.66:
+		destiny_multiplier += 0.35
+	else:
+		destiny_multiplier += 0.5
+	_check_achievements()
+	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
 
 func toggle_theme() -> void:
 	theme_mode = "light" if theme_mode == "dark" else "dark"

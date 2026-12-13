@@ -110,6 +110,10 @@ const ICON_PATHS := {
 	"meditate": "res://assets/images/icon_meditation.png",
 	"spirit_root": "res://assets/images/icon_spirit_root.png",
 	"tribulation": "res://assets/images/icon_tribulation.png",
+	"karma": "res://assets/images/icon_karma.png",
+	"comprehension": "res://assets/images/icon_comprehension.png",
+	"spirit_vein": "res://assets/images/icon_spirit_vein.png",
+	"destiny": "res://assets/images/icon_destiny.png",
 }
 
 const PRESTIGE_TIERS := {

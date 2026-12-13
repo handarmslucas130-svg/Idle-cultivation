@@ -33,9 +33,12 @@ func passive_per_second() -> float:
 	var zone_mult := 1.5 if gm.current_zone == "spring" else 1.0
 	var realm_mastery := 1.0 + 0.05 * float(gm.max_realm_reached)
 	var meditation_mult := 1.0 + 0.05 * float(gm.meditation_level)
+	var karma_mult := 1.0 + 0.02 * float(gm.karma)
+	var comprehension_mult := 1.0 + 0.03 * float(gm.comprehension_level)
+	var vein_mult := 1.1 if gm.spirit_vein != "none" else 1.0
 	return (gm.passive_rate * gm.disciples + gm.auto_click_rate + gm.technique_passive_bonus + gm.achievement_bonus) \
 		* gm.prestige_multiplier * gm.sect_multiplier * gm.achievement_multiplier \
-		* gm.beast_bonus * (1.0 + 0.05 * floor(float(gm.beast_training) / 10.0)) * gm.guild_bonus * gm.memory_multiplier * gm.event_multiplier * zone_mult * realm_mastery * (1.0 + 0.05 * float(gm.prestige_count)) * gm.reincarnation_multiplier * meditation_mult * gm.tribulation_multiplier
+		* gm.beast_bonus * (1.0 + 0.05 * floor(float(gm.beast_training) / 10.0)) * gm.guild_bonus * gm.memory_multiplier * gm.event_multiplier * zone_mult * realm_mastery * (1.0 + 0.05 * float(gm.prestige_count)) * gm.reincarnation_multiplier * meditation_mult * gm.tribulation_multiplier * karma_mult * comprehension_mult * vein_mult * gm.destiny_multiplier
 
 func add_qi(amount: float) -> void:
 	gm.qi += amount
@@ -62,7 +65,10 @@ func cultivate_click() -> void:
 		combo_mult = 3.0
 	var zone_click_mult := 1.5 if gm.current_zone == "peak" else 1.0
 	var meditation_mult := 1.0 + 0.05 * float(gm.meditation_level)
-	var base: float = gm.click_power * gm.prestige_multiplier * gm.sect_multiplier * gm.achievement_multiplier * (1.0 + gm.technique_click_bonus) * gm.beast_bonus * gm.guild_bonus * gm.memory_multiplier * combo_mult * gm.event_multiplier * zone_click_mult * (1.0 + 0.05 * float(gm.breakthrough_mastery)) * (1.0 + 0.05 * float(gm.prestige_count)) * gm.reincarnation_multiplier * meditation_mult * gm.tribulation_multiplier
+	var karma_mult := 1.0 + 0.02 * float(gm.karma)
+	var comprehension_mult := 1.0 + 0.03 * float(gm.comprehension_level)
+	var vein_mult := 1.1 if gm.spirit_vein != "none" else 1.0
+	var base: float = gm.click_power * gm.prestige_multiplier * gm.sect_multiplier * gm.achievement_multiplier * (1.0 + gm.technique_click_bonus) * gm.beast_bonus * gm.guild_bonus * gm.memory_multiplier * combo_mult * gm.event_multiplier * zone_click_mult * (1.0 + 0.05 * float(gm.breakthrough_mastery)) * (1.0 + 0.05 * float(gm.prestige_count)) * gm.reincarnation_multiplier * meditation_mult * gm.tribulation_multiplier * karma_mult * comprehension_mult * vein_mult * gm.destiny_multiplier
 	if randf() < gm.critical_chance:
 		base *= gm.critical_multiplier
 		gm.critical_hits += 1
