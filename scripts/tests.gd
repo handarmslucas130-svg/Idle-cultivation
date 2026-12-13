@@ -142,6 +142,7 @@ func _ready() -> void:
 	ok = _teste_conquista() and ok
 	ok = _teste_ganho_passivo() and ok
 	ok = _teste_resultado_visivel() and ok
+	ok = await _teste_hud_torneio() and ok
 	ok = await _teste_mentor() and ok
 
 	# cleanup
@@ -290,6 +291,51 @@ func _teste_resultado_visivel() -> bool:
 	GameManager.qi = 50.0
 	var sem_qi := GameManager.ruins_preview(0.1)
 	ok = checar("ruina sem Qi mostra o custo", not sem_qi["ok"] and String(sem_qi["reason"]) == "qi") and ok
+	return ok
+
+func _teste_hud_torneio() -> bool:
+	var ok := true
+	var cena: PackedScene = load("res://scenes/main.tscn")
+	if cena == null:
+		return checar("cena principal carrega", false)
+	var tela: Control = cena.instantiate()
+	add_child(tela)
+	await get_tree().process_frame
+	await get_tree().process_frame
+
+	GameManager.auto_mode_enabled = false
+	GameManager.passive_rate = 0.0
+	GameManager.disciples = 0
+	GameManager.auto_click_rate = 0.0
+	GameManager.technique_passive_bonus = 0.0
+	GameManager.qi = 2000.0
+	GameManager.tournament_cooldown = 0.0
+	GameManager.qi_changed.emit(GameManager.qi)
+	await get_tree().process_frame
+
+	var menu: Control = tela.radial_menu
+	ok = checar("menu principal monta com HUD", menu != null and menu._result_label != null and menu._cooldown_label != null) and ok
+	if menu == null or menu._result_label == null:
+		tela.queue_free()
+		return ok
+
+	var antes := GameManager.qi
+	menu._run_tournament()
+	await get_tree().process_frame
+	ok = checar("HUD mostra a recompensa antes de pagar", menu._result_label.text.contains("+500") and is_equal_approx(GameManager.qi, antes)) and ok
+
+	await get_tree().create_timer(1.2).timeout
+	ok = checar("Qi sobe depois do texto", absf(GameManager.qi - (antes + 500.0)) < 2.0) and ok
+	ok = checar("linha de recarga diz 60 s", menu._cooldown_label.text.contains("60")) and ok
+
+	var altura: float = menu._hud.size.y
+	menu._result_label.text = "Ruins: ruin beast, passive x1.05 com texto bem comprido para testar a largura"
+	menu._layout()
+	await get_tree().process_frame
+	ok = checar("HUD nao muda de altura com texto longo", is_equal_approx(menu._hud.size.y, altura)) and ok
+
+	tela.queue_free()
+	await get_tree().process_frame
 	return ok
 
 func _teste_mentor() -> bool:
