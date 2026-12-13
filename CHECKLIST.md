@@ -44,7 +44,7 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 
 ## Imagens (gerar + auditar)
 - [x] D1: Gerar ícones para mecânicas novas
-- [ ] D2: Gerar backgrounds para mecânicas novas
+- [x] D2: Gerar backgrounds para mecânicas novas
 - [x] D3: Auditar todas as imagens geradas
 - [x] D4: Registrar auditoria em docs/art_audit.md
 - [x] D5: Atualizar ICON_PATHS em game_data.gd

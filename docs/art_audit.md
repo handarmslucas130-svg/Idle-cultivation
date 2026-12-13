@@ -61,3 +61,9 @@ Data: 2026-12-13.
 - Artefatos visíveis: não.
 - Estilo consistente: sim.
 - Status: APROVADA.
+
+## D2 — Backgrounds para mecânicas novas
+- Arquivo: assets/images/bg_mechanics.png
+- Formato: PNG, RGB, 1392x752, sem transparência (OK para background).
+- Aplicado em: zones, skill_tree, prestige_tiers, beast_training, progress_chart, spiritual_stones, stats, tutorial.
+- Auditoria: dimensões adequadas para 16:9, sem texto, sem personagens, estilo coerente.

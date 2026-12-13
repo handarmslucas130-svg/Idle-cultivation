@@ -7,7 +7,7 @@ extends Control
 @onready var back_button: Button = $Scroll/VBox/BackButton
 
 func _ready() -> void:
-	bg.texture = GameManager.load_image_texture("res://assets/images/bg_main.jpg")
+	bg.texture = GameManager.load_image_texture("res://assets/images/bg_mechanics.png")
 	title_lbl.text = tr("SCREEN_SPIRITUAL_STONES")
 	UIHelper.apply_safe_area(self, $Scroll)
 	modulate.a = 0.0
