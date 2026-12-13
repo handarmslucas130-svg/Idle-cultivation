@@ -48,6 +48,9 @@ func _limpar_estado() -> void:
 	GameManager.event_timer = 0.0
 	GameManager.event_multiplier = 1.0
 	GameManager.achievement_bonus = 0.0
+	GameManager.total_clicks = 0
+	GameManager.total_qi_earned = 0.0
+	GameManager.max_realm_reached = 0
 	GameManager._event_cooldown = 100000.0
 
 func _ready() -> void:

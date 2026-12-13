@@ -88,6 +88,7 @@ func setup_main_menu(background: Texture2D = null, character: Texture2D = null) 
 		{"id": "ruins", "label": tr("MENU_RUINS"), "tooltip": "Explore ruins", "icon": _icon("ruins"), "callback": _run_ruins},
 		{"id": "shop", "label": tr("MENU_SHOP"), "icon": _icon("shop"), "callback": func(): ScreenStack.push("res://scenes/shop.tscn")},
 		{"id": "spiritual_stones", "label": "Stones", "icon": _icon("spiritual_stone"), "callback": func(): ScreenStack.push("res://scenes/spiritual_stones.tscn")},
+		{"id": "stats", "label": "Stats", "icon": _icon("stats"), "callback": func(): ScreenStack.push("res://scenes/stats.tscn")},
 		{"id": "pill_craft", "label": tr("MENU_PILL"), "icon": _icon("pill"), "callback": func(): ScreenStack.push("res://scenes/pill_craft.tscn")},
 		{"id": "library", "label": tr("MENU_LIBRARY"), "icon": _icon("library"), "callback": func(): ScreenStack.push("res://scenes/library.tscn")},
 		{"id": "dungeon", "label": tr("MENU_DUNGEON"), "icon": _icon("dungeon"), "callback": func(): ScreenStack.push("res://scenes/dungeon.tscn")},

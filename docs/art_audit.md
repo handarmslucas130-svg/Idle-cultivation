@@ -51,3 +51,13 @@ Data: 2026-12-13.
 - Artefatos visíveis: não.
 - Estilo consistente: sim.
 - Status: APROVADA.
+
+### icon_stats.png
+- Mecânica: Estatísticas do jogador.
+- Formato: PNG, RGBA.
+- Dimensões: 128x128.
+- Tamanho: ~6 KB.
+- Transparência: sim.
+- Artefatos visíveis: não.
+- Estilo consistente: sim.
+- Status: APROVADA.

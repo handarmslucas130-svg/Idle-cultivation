@@ -102,6 +102,7 @@ const ICON_PATHS := {
 	"critical_hit": "res://assets/images/icon_critical_hit.png",
 	"spiritual_stone": "res://assets/images/icon_spiritual_stone.png",
 	"random_event": "res://assets/images/icon_random_event.png",
+	"stats": "res://assets/images/icon_stats.png",
 }
 
 const ACHIEVEMENTS := {

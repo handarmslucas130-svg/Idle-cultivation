@@ -42,6 +42,10 @@ var prestige_count: int = 0
 var achievement_multiplier: float = 1.0
 var achievement_bonus: float = 0.0
 var unlocked_achievements: Array = []
+# Estatisticas do jogador
+var total_clicks: int = 0
+var total_qi_earned: float = 0.0
+var max_realm_reached: int = 0
 var best_qi: float = 0.0
 var best_realm: int = 0
 var beasts: Array = []

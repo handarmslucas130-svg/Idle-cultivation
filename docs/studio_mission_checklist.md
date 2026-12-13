@@ -75,5 +75,5 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [ ] I4: Treinamento de feras (evolução)
 - [ ] I5: Tema escuro/claro
 - [ ] I6: Onboarding/tutorial
-- [ ] I7: Estatísticas do jogador
+- [x] I7: Estatísticas do jogador
 - [ ] I8: Gráfico de progresso ao longo do tempo

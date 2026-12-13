@@ -22,6 +22,9 @@ func capture_state() -> Dictionary:
 		"prestige_count": gm.prestige_count,
 		"achievement_multiplier": gm.achievement_multiplier,
 		"achievement_bonus": gm.achievement_bonus,
+		"total_clicks": gm.total_clicks,
+		"total_qi_earned": gm.total_qi_earned,
+		"max_realm_reached": gm.max_realm_reached,
 		"unlocked_achievements": gm.unlocked_achievements.duplicate(),
 		"best_qi": gm.best_qi,
 		"best_realm": gm.best_realm,
@@ -81,6 +84,9 @@ func apply_state(data: Dictionary) -> void:
 	gm.prestige_count = int(data.get("prestige_count", 0))
 	gm.achievement_multiplier = float(data.get("achievement_multiplier", 1.0))
 	gm.achievement_bonus = float(data.get("achievement_bonus", 0.0))
+	gm.total_clicks = int(data.get("total_clicks", 0))
+	gm.total_qi_earned = float(data.get("total_qi_earned", 0.0))
+	gm.max_realm_reached = int(data.get("max_realm_reached", 0))
 	gm.unlocked_achievements = data.get("unlocked_achievements", []).duplicate()
 	gm.best_qi = float(data.get("best_qi", 0.0))
 	gm.best_realm = int(data.get("best_realm", 0))
