@@ -164,6 +164,7 @@ func _ready() -> void:
 	# T-003
 	ok = await _teste_rebind() and ok
 	ok = _teste_slots() and ok
+	ok = _teste_reinos() and ok
 	ok = _teste_prestigio() and ok
 	ok = _teste_conquista() and ok
 	ok = _teste_ganho_passivo() and ok
@@ -228,6 +229,37 @@ func _teste_slots() -> bool:
 	for i in 2:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.slot_path(i)))
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.slot_path(i) + ".bak"))
+	return ok
+
+func _teste_reinos() -> bool:
+	var ok := true
+	ok = checar("14 reinos", GameManager.REALMS.size() == 14) and ok
+	ok = checar("condensacao de qi tem 13 niveis sem sub-reino", GameManager.REALMS[0]["name"] == "Qi Condensation" and int(GameManager.REALMS[0]["max_level"]) == 13 and GameManager.REALMS[0]["stages"].is_empty()) and ok
+
+	var com_tres := [1, 2, 3, 4, 5, 6, 7, 10, 11, 12]
+	var tres_ok := true
+	for i in com_tres:
+		var stages: Array = GameManager.REALMS[i]["stages"]
+		if int(GameManager.REALMS[i]["max_level"]) != 3 or stages.size() != 3:
+			tres_ok = false
+	ok = checar("dez reinos com inicial, intermediario e final", tres_ok) and ok
+
+	ok = checar("imortal verdadeiro tem auge", int(GameManager.REALMS[9]["max_level"]) == 4 and GameManager.REALMS[9]["stages"].size() == 4) and ok
+	ok = checar("tribulacao e ancestral do dao sem sub-reino", int(GameManager.REALMS[8]["max_level"]) == 1 and GameManager.REALMS[8]["stages"].is_empty() and int(GameManager.REALMS[13]["max_level"]) == 1 and GameManager.REALMS[13]["stages"].is_empty()) and ok
+	ok = checar("ultimo reino e ancestral do dao", GameManager.REALMS[13]["name"] == "Dao Ancestor") and ok
+
+	var antes_indice := GameManager.realm_index
+	var antes_nivel := GameManager.level
+	GameManager.realm_index = 1
+	GameManager.level = 1
+	ok = checar("nivel 1 da fundacao e inicial", GameManager.realm_stage_name() == "Initial") and ok
+	GameManager.level = 3
+	ok = checar("nivel 3 da fundacao e final", GameManager.realm_stage_name() == "Final") and ok
+	GameManager.realm_index = 0
+	GameManager.level = 7
+	ok = checar("reino sem sub-reino nao mostra etapa", GameManager.realm_stage_name() == "") and ok
+	GameManager.realm_index = antes_indice
+	GameManager.level = antes_nivel
 	return ok
 
 func _teste_prestigio() -> bool:
