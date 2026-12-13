@@ -149,6 +149,7 @@ O coordenador para quando:
 - [x] M8: Sistema de equipamentos/artefatos — equipment_service.gd
 - [x] M9: Sistema de conquistas — achievement_service.gd
 - [x] M10: Maestria de reino (bônus passivo por reino máximo) — helper_service.gd
+- [x] M11: Maestria de avanço (bônus de clique por avanço de reino) — progression_service.gd + helper_service.gd
 - [x] UI: tela de pedras espirituais + banner de evento no HUD
 - [x] 12 agentes de estúdio criados como skills
 - [x] Testes: 145 passam, 0 falham. Layout audit: 0 falhas.

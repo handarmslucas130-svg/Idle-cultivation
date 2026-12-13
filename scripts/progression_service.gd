@@ -52,6 +52,7 @@ func breakthrough() -> bool:
 		gm.cycle += 1
 		gm.prestige_multiplier *= 1.5
 	gm.level = 1
+	gm.breakthrough_mastery += 1
 	gm.breakthrough_chance = 0.3
 	gm._check_achievements()
 	gm.realm_changed.emit(gm.realm_index, gm.level)

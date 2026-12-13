@@ -60,6 +60,7 @@ var theme_mode: String = "dark"
 var high_contrast: bool = false
 var text_scale: float = 1.0
 var colorblind_mode: String = "none"
+var breakthrough_mastery: int = 0
 var qi_history: Array = []
 var best_qi: float = 0.0
 var best_realm: int = 0

@@ -59,7 +59,7 @@ func cultivate_click() -> void:
 	if combo_mult > 3.0:
 		combo_mult = 3.0
 	var zone_click_mult := 1.5 if gm.current_zone == "peak" else 1.0
-	var base: float = gm.click_power * gm.prestige_multiplier * gm.sect_multiplier * gm.achievement_multiplier * (1.0 + gm.technique_click_bonus) * gm.beast_bonus * gm.guild_bonus * gm.memory_multiplier * combo_mult * gm.event_multiplier * zone_click_mult
+	var base: float = gm.click_power * gm.prestige_multiplier * gm.sect_multiplier * gm.achievement_multiplier * (1.0 + gm.technique_click_bonus) * gm.beast_bonus * gm.guild_bonus * gm.memory_multiplier * combo_mult * gm.event_multiplier * zone_click_mult * (1.0 + 0.05 * float(gm.breakthrough_mastery))
 	if randf() < gm.critical_chance:
 		base *= gm.critical_multiplier
 		gm.critical_hits += 1

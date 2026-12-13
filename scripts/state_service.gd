@@ -32,6 +32,7 @@ func capture_state() -> Dictionary:
 		"prestige_tiers": gm.prestige_tiers,
 		"beast_training": gm.beast_training,
 		"theme_mode": gm.theme_mode,
+		"breakthrough_mastery": gm.breakthrough_mastery,
 		"high_contrast": gm.high_contrast,
 		"text_scale": gm.text_scale,
 		"colorblind_mode": gm.colorblind_mode,
@@ -110,6 +111,7 @@ func apply_state(data: Dictionary) -> void:
 	gm.prestige_tiers = data.get("prestige_tiers", {}).duplicate()
 	gm.beast_training = int(data.get("beast_training", 0))
 	gm.theme_mode = str(data.get("theme_mode", "dark"))
+	gm.breakthrough_mastery = int(data.get("breakthrough_mastery", 0))
 	gm.high_contrast = bool(data.get("high_contrast", false))
 	gm.text_scale = float(data.get("text_scale", 1.0))
 	gm.colorblind_mode = str(data.get("colorblind_mode", "none"))

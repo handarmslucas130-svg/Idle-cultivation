@@ -63,6 +63,7 @@ func _limpar_estado() -> void:
 	GameManager.crafted_equipment = {}
 	GameManager.equipped = {"weapon": "", "armor": "", "ring": "", "amulet": ""}
 	GameManager.max_realm_reached = 0
+	GameManager.breakthrough_mastery = 0
 	GameManager._event_cooldown = 100000.0
 
 func _ready() -> void:
@@ -226,6 +227,7 @@ func _ready() -> void:
 	ok = _teste_achievements() and ok
 	ok = _teste_acessibilidade() and ok
 	ok = _teste_realm_mastery() and ok
+	ok = _teste_breakthrough_mastery() and ok
 
 	# cleanup
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH))
@@ -1103,6 +1105,25 @@ func _teste_realm_mastery() -> bool:
 	GameManager.current_zone = "none"
 	var expected := (1.0 * 1 + 0.0) * 1.1
 	ok = checar("realm mastery aumenta passivo", is_equal_approx(GameManager.passive_per_second(), expected)) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_breakthrough_mastery() -> bool:
+	var ok := true
+	_limpar_estado()
+	GameManager.click_power = 10.0
+	GameManager.breakthrough_mastery = 1
+	GameManager.prestige_multiplier = 1.0
+	GameManager.sect_multiplier = 1.0
+	GameManager.achievement_multiplier = 1.0
+	GameManager.beast_bonus = 1.0
+	GameManager.guild_bonus = 1.0
+	GameManager.memory_multiplier = 1.0
+	GameManager.event_multiplier = 1.0
+	GameManager.combo_cap = 0
+	GameManager.critical_chance = 0.0
+	GameManager.cultivate_click()
+	ok = checar("breakthrough mastery aumenta clique", is_equal_approx(GameManager.qi, 10.5)) and ok
 	_limpar_estado()
 	return ok
 
