@@ -16,7 +16,7 @@ Fonte única do trabalho. Base: estado real do repositório em 2026-12-13.
 
 | ID | Tarefa | Papel | Status |
 |---|---|---|---|
-| T-001 | README de instalação, controle e build | 09 | aberta |
+| T-001 | README de instalação, controle e build | 09 | concluída |
 | T-002 | CI roda testes antes do export | 08 | aguarda CI |
 | T-003 | Cobrir rebind, slot, prestígio, conquista e mentor | 06 | concluída |
 | T-004 | Tradução en/pt de verdade | 03 | aberta |
@@ -69,6 +69,11 @@ Fonte única do trabalho. Base: estado real do repositório em 2026-12-13.
   4. Como rodar teste headless e como buildar Android.
   5. Caminho real de cada arquivo citado.
 - **Depende de:** nada.
+- **Feito em 2026-12-13:** README reescrito com o que é o jogo, como abrir, tabela de controle
+  (ação definida em `scripts/input_manager.gd`), os três comandos de teste com o resultado
+  esperado, build Android com o preset `Android` de `export_presets.cfg` e a tabela de estrutura.
+- **Prova:** conferi a existência de cada um dos 23 caminhos citados; nenhum faltando. Nome do
+  preset e pasta de saída do APK saíram de `export_presets.cfg`, não de memória.
 
 ## T-002 — CI roda testes antes do export
 
