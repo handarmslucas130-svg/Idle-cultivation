@@ -600,8 +600,9 @@ func capture_state() -> Dictionary:
 
 func apply_state(data: Dictionary) -> void:
 	qi = float(data.get("qi", 0.0))
-	realm_index = int(data.get("realm_index", 0))
-	level = int(data.get("level", 1))
+	# Save antigo pode ter reino ou nivel fora da tabela nova. Limita para nao quebrar a tela.
+	realm_index = clampi(int(data.get("realm_index", 0)), 0, REALMS.size() - 1)
+	level = clampi(int(data.get("level", 1)), 1, int(REALMS[realm_index]["max_level"]))
 	click_power = float(data.get("click_power", 1.0))
 	passive_rate = float(data.get("passive_rate", 0.0))
 	upgrades = data.get("upgrades", {"click_power": 0, "passive_rate": 0, "sect_bonus": 0, "auto_clicker": 0, "offline_cap": 0, "tech_fireball": 0, "tech_sword_art": 0}).duplicate()
