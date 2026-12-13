@@ -7,14 +7,26 @@ signal disciple_hired(disciple_id: String)
 signal achievement_unlocked(achievement_id: String)
 signal prestiged
 
+const STAGES_3 := ["Initial", "Intermediate", "Final"]
+
 const REALMS := [
-	{"name": "Qi Condensation", "max_level": 10, "breakthrough_cost": 100.0, "multiplier": 2.0},
-	{"name": "Foundation Establishment", "max_level": 10, "breakthrough_cost": 1000.0, "multiplier": 3.0},
-	{"name": "Core Formation", "max_level": 10, "breakthrough_cost": 10000.0, "multiplier": 5.0},
-	{"name": "Nascent Soul", "max_level": 10, "breakthrough_cost": 100000.0, "multiplier": 8.0},
-	{"name": "Spirit Severing", "max_level": 10, "breakthrough_cost": 1000000.0, "multiplier": 12.0},
-	{"name": "Dao Seeking", "max_level": 10, "breakthrough_cost": 10000000.0, "multiplier": 20.0},
-	{"name": "Immortal Ascension", "max_level": 10, "breakthrough_cost": 100000000.0, "multiplier": 50.0},
+	# 1. Qi Condensation: 13 niveis, sem sub-reino
+	{"name": "Qi Condensation", "max_level": 13, "breakthrough_cost": 100.0, "multiplier": 2.0, "stages": []},
+	{"name": "Foundation Establishment", "max_level": 3, "breakthrough_cost": 1000.0, "multiplier": 3.0, "stages": STAGES_3},
+	{"name": "Core Formation", "max_level": 3, "breakthrough_cost": 10000.0, "multiplier": 5.0, "stages": STAGES_3},
+	{"name": "Nascent Soul", "max_level": 3, "breakthrough_cost": 100000.0, "multiplier": 8.0, "stages": STAGES_3},
+	{"name": "Divine Transformation", "max_level": 3, "breakthrough_cost": 1000000.0, "multiplier": 12.0, "stages": STAGES_3},
+	{"name": "Void Refinement", "max_level": 3, "breakthrough_cost": 10000000.0, "multiplier": 20.0, "stages": STAGES_3},
+	{"name": "Body Integration", "max_level": 3, "breakthrough_cost": 100000000.0, "multiplier": 35.0, "stages": STAGES_3},
+	{"name": "Grand Ascension", "max_level": 3, "breakthrough_cost": 1000000000.0, "multiplier": 50.0, "stages": STAGES_3},
+	# 9. Tribulation Transcendence: sem sub-reino
+	{"name": "Tribulation Transcendence", "max_level": 1, "breakthrough_cost": 10000000000.0, "multiplier": 80.0, "stages": []},
+	{"name": "True Immortal", "max_level": 4, "breakthrough_cost": 100000000000.0, "multiplier": 120.0, "stages": ["Initial", "Intermediate", "Final", "Peak"]},
+	{"name": "Golden Immortal", "max_level": 3, "breakthrough_cost": 1000000000000.0, "multiplier": 180.0, "stages": STAGES_3},
+	{"name": "Taiyi Jade Immortal", "max_level": 3, "breakthrough_cost": 10000000000000.0, "multiplier": 250.0, "stages": STAGES_3},
+	{"name": "Great Luo", "max_level": 3, "breakthrough_cost": 100000000000000.0, "multiplier": 350.0, "stages": STAGES_3},
+	# 14. Dao Ancestor: sem sub-reino
+	{"name": "Dao Ancestor", "max_level": 1, "breakthrough_cost": 1000000000000000.0, "multiplier": 500.0, "stages": []},
 ]
 
 const UPGRADES := {
@@ -288,6 +300,12 @@ func add_qi(amount: float) -> void:
 
 func cultivate_click() -> void:
 	add_qi(click_power * prestige_multiplier * sect_multiplier * achievement_multiplier * (1.0 + technique_click_bonus) * beast_bonus * guild_bonus * memory_multiplier)
+
+func realm_stage_name() -> String:
+	var stages: Array = REALMS[realm_index]["stages"]
+	if stages.is_empty():
+		return ""
+	return str(stages[clampi(level - 1, 0, stages.size() - 1)])
 
 func level_up_cost() -> float:
 	return 10.0 * pow(1.3, level - 1)

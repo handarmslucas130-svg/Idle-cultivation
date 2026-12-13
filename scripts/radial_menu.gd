@@ -182,7 +182,8 @@ func _refresh_hud() -> void:
 		return
 	_qi_label.text = "Qi: " + str(snapped(GameManager.qi, 0.01))
 	var realm: Dictionary = GameManager.REALMS[GameManager.realm_index]
-	_realm_label.text = "Realm: " + str(realm["name"])
+	var etapa := GameManager.realm_stage_name()
+	_realm_label.text = "Realm: " + str(realm["name"]) + ((" - " + etapa) if etapa != "" else "")
 	_level_label.text = "Level: %d / %d" % [GameManager.level, int(realm["max_level"])]
 	_achievements_label.text = "Achievements: " + str(GameManager.unlocked_achievements.size())
 	var chance := int(round(GameManager.breakthrough_chance * 100.0))

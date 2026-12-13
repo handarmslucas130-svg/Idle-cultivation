@@ -18,16 +18,13 @@ func _refresh() -> void:
 		c.queue_free()
 	for i in GameManager.REALMS.size():
 		var r = GameManager.REALMS[i]
-		var hb := HBoxContainer.new()
-		hb.add_theme_constant_override("separation", 16)
-		var lbl := Label.new()
 		var marker := ">> " if i == GameManager.realm_index else "   "
-		lbl.text = marker + r["name"] + " (Lv." + str(r["max_level"]) + ")"
+		var stages: Array = r["stages"]
+		var detalhe := "Lv." + str(r["max_level"])
+		if not stages.is_empty():
+			detalhe += " - " + "/".join(stages)
+		var lbl := Label.new()
+		lbl.text = marker + r["name"] + " (" + detalhe + ")\nBT: " + str(snapped(r["breakthrough_cost"], 0.01))
 		lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		hb.add_child(lbl)
-		var cost_lbl := Label.new()
-		cost_lbl.text = "BT: " + str(snapped(r["breakthrough_cost"], 0.01))
-		cost_lbl.size_flags_horizontal = Control.SIZE_SHRINK_END
-		hb.add_child(cost_lbl)
-		list_container.add_child(hb)
+		list_container.add_child(lbl)
