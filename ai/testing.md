@@ -4,7 +4,7 @@
 Provar que a mudança funciona, ou dizer que não provou.
 
 ## Ferramentas que já existem
-- `scenes/tests.tscn` + `scripts/tests.gd` — teste de fumaça e de regra: 34 checagens,
+- `scenes/tests.tscn` + `scripts/tests.gd` — teste de fumaça e de regra: 39 checagens,
   incluindo taxa passiva única e offline igual ao online.
 - `tools/save_roundtrip_test.gd` — ida e volta do save.
 - `tools/audit_bindings.gd` — ação de InputMap sem uso.
@@ -28,6 +28,12 @@ código 1.
 
 A T-005 somou 9 checagens: a prévia de torneio e de ruína anuncia recompensa, não mexe no Qi,
 o torneio paga exatamente o que anunciou, a recarga diz 60 s, e ruína sem Qi diz o motivo.
+
+O HUD ganhou 5 checagens que instanciam `scenes/main.tscn` de verdade, desligam o modo
+automático e disparam o torneio: o texto da recompensa aparece com o Qi parado, o Qi só sobe
+depois, a linha de recarga contém "60", e a altura do HUD não muda com um texto longo.
+Prova de mutação: tirar a espera de 0,8 s quebra 3 checagens; tirar o número da linha de
+recarga quebra 2.
 
 `tools/save_roundtrip_test.gd` cobre: escrita atômica, `.bak` e queda para o `.bak` com JSON
 quebrado.

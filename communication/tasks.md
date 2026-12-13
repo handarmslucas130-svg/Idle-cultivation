@@ -149,6 +149,10 @@ Fonte única do trabalho. Base: estado real do repositório em 2026-12-13.
   mostra "wait 60 s before the next bout". Ruins mostra "ruin beast, passive x1.05" antes do
   Qi sair de 1000 para 900.
 - **Limite:** o headless não desenha. A cor e o lugar da linha só se confirmam na tela.
+- **Teste permanente (2026-12-13):** `_teste_hud_torneio()` instancia `scenes/main.tscn`, desliga
+  o modo automático, zera a taxa passiva e dispara `_run_tournament()`. Ele exige o texto
+  "+500" com o Qi parado, Qi +500 depois de 1,2 s, "60" na linha de recarga e altura do HUD
+  igual com texto longo. Mutação: sem a espera de 0,8 s, 3 falhas; sem o número, 2 falhas.
 
 ## T-006 — Corrigir ganho offline inconsistente
 

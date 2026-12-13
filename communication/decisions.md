@@ -97,6 +97,21 @@ Estado: `vigente`, `substituída por D-0NN`, `proposta`, `recusada`.
   SQL ou conta de usuário sem pedido.
 - **Motivo:** o design doc define single-player como escopo.
 
+## D-016 — Ícone de botão só onde o botão tem ícone
+
+- **Data:** 2026-12-13
+- **Estado:** vigente
+- **Decisão:** `UIScale.ICON_MAX_WIDTH = 48` vale para botão que recebe textura em `icon`. Hoje
+  isso acontece só no menu radial. `sect` e `upgrades` ficam com botões só de texto. O ícone da
+  linha dessas telas é um `TextureRect` de 64 em `UIHelper.build_row()`, governado ali.
+- **Motivo:** em `upgrades`, cada linha já mostra o ícone do upgrade. Botar o mesmo ícone no
+  Buy repete a imagem e come largura. Em `sect`, os botões são largos e de texto; dar ícone
+  exigiria arte nova (Back, Join, Upgrade Guild) que não existe em `assets/images/`.
+- **Prova da medição:** em `sect`, 6 botões e 0 com textura; em `upgrades`, 9 botões e 0 com
+  textura; o `TextureRect` de cada linha mede 64. No menu radial, `Option_cultivate` responde 48.
+- **Consequência:** nenhum código muda. A regra do 48 continua num dono só, e o teste visual
+  dela se faz no menu radial. `sect` e `upgrades` se aprovam pelo ícone da linha, não do botão.
+
 ## D-015 — Resultado primeiro, cobrança depois
 
 - **Data:** 2026-12-13

@@ -17,6 +17,9 @@ Fazer o jogador entender o estado do jogo e agir sem pensar.
 - Todo controle alcançável por controle e teclado. `grab_focus()` na entrada da cena.
 - Tamanho do ícone de botão tem um dono só: `UIScale.ICON_MAX_WIDTH`, hoje 48. Tela, menu ou
   helper não define `icon_max_width`. Precisa de outro tamanho? Mude a constante, não a tela.
+- O 48 vale só onde o botão tem textura em `icon`. Hoje isso é o menu radial. `sect` e
+  `upgrades` usam botão só com texto; o ícone da linha é um `TextureRect` de 64 em
+  `UIHelper.build_row()`, fora da regra do botão. Ver D-016.
 - `UIHelper.apply_safe_area()` em toda cena com conteúdo no topo ou na base.
 - Texto de botão curto. Usar ícone quando existir em `GameManager.icon_path()`.
 
