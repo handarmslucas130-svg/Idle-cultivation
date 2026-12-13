@@ -217,6 +217,7 @@ func _ready() -> void:
 	ok = _teste_migracao_edge() and ok
 	ok = _teste_desconto_prestigio() and ok
 	ok = _teste_beast_mastery() and ok
+	ok = _teste_regressao_economia() and ok
 	ok = _teste_recompensa_diaria() and ok
 	ok = _teste_acerto_critico() and ok
 	ok = _teste_combo() and ok
@@ -1244,6 +1245,52 @@ func _teste_beast_mastery() -> bool:
 	GameManager.breakthrough_mastery = 0
 	var taxa := GameManager.passive_per_second()
 	ok = checar("beast mastery aumenta passivo", is_equal_approx(taxa, 1.0 * 1.0 * 1.05)) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_regressao_economia() -> bool:
+	var ok := true
+	_limpar_estado()
+	GameManager.passive_rate = 2.0
+	GameManager.disciples = 3
+	GameManager.prestige_multiplier = 1.0
+	GameManager.sect_multiplier = 1.0
+	GameManager.achievement_multiplier = 1.0
+	GameManager.beast_bonus = 1.0
+	GameManager.guild_bonus = 1.0
+	GameManager.memory_multiplier = 1.0
+	GameManager.event_multiplier = 1.0
+	GameManager.current_zone = "none"
+	GameManager.max_realm_reached = 0
+	GameManager.prestige_count = 0
+	GameManager.breakthrough_mastery = 0
+	GameManager.beast_training = 0
+	var taxa := GameManager.passive_per_second()
+	var hora := 3600.0
+	var data := GameManager.capture_state()
+	data["qi"] = 0.0
+	data["last_save_time"] = Time.get_unix_time_from_system() - hora
+	SaveManager.save_atomic(SaveManager.SAVE_PATH, data)
+	var loaded := SaveManager.load_save(SaveManager.SAVE_PATH)
+	ok = checar("regressao economia save carrega", not loaded.is_empty()) and ok
+	# simulate apply
+	GameManager.apply_state(loaded)
+	SaveManager.apply_settings(loaded.get("settings", {}))
+	var last_save := float(loaded.get("last_save_time", 0.0))
+	if last_save > 0.0:
+		var now := Time.get_unix_time_from_system()
+		var elapsed := now - last_save
+		var cap := GameManager.max_offline_hours * 3600.0
+		if elapsed > cap:
+			elapsed = cap
+		var gain := GameManager.passive_per_second() * elapsed
+		GameManager.last_offline_gain = gain
+		GameManager.add_qi(gain)
+	ok = checar("regressao economia ganho ~ taxa*hora", absf(GameManager.last_offline_gain - taxa * hora) < taxa * 5.0) and ok
+	# cleanup
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH + ".bak"))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH + ".tmp"))
 	_limpar_estado()
 	return ok
 
