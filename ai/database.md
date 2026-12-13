@@ -10,9 +10,9 @@ Nenhum jogador perde progresso. Isso vale mais que recurso novo.
 - Leitura tenta o arquivo e depois o `.bak`.
 - Migração só de `v1` para `v2`. Versão futura é recusada e devolve vazio.
 - Autosave a cada 60 s quando `auto_save_enabled`.
-- Ganho offline com teto de 8 h. A fórmula do offline em `save_manager.gd` **não** inclui
-  `technique_passive_bonus`, `beast_bonus`, `guild_bonus` e `memory_multiplier`, mas a do
-  `_process` inclui. Os dois caminhos calculam ganho de forma diferente. Ver T-006.
+- Ganho offline com teto de 8 h (`max_offline_hours`, que sobe com o upgrade `offline_cap`).
+  O offline usa `GameManager.passive_per_second()`, a mesma função do `_process` e do rótulo
+  de `sect`. Não há segunda fórmula. Ver T-006 e D-008.
 
 ## Regras
 - Qualquer campo novo no save exige aumento de `SAVE_VERSION` e bloco de migração.

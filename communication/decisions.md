@@ -72,9 +72,14 @@ Estado: `vigente`, `substituída por D-0NN`, `proposta`, `recusada`.
 ## D-008 — Ganho passivo em uma função só
 
 - **Data:** 2026-12-13
-- **Estado:** proposta
-- **Decisão:** cálculo online e offline usam a mesma função de taxa. Hoje divergem. Ver T-006.
-- **Pendência:** mudar fórmula muda economia. Registrar número antes e depois na mesma decisão.
+- **Estado:** vigente desde a T-006
+- **Decisão:** cálculo online, offline e o rótulo de `sect` usam `GameManager.passive_per_second()`.
+  Não existe segunda fórmula.
+- **Antes:** offline = `(passive_rate*disciples + auto_click_rate) * prestígio * seita * conquista`,
+  sem técnica, fera, guilda e memória.
+- **Depois, no estado do teste:** 13,86 Qi/s viram 33,78 Qi/s; no teto de 8 h, 399.168 Qi viram
+  972.864 Qi. Ganho offline sobe 2,44x, mas só quando aqueles bônus existem; sem eles, nada muda.
+- **Prova:** `TESTS ok — 25 passou, 0 falhou`; com a fórmula antiga, 3 falhas e código 1.
 
 ## D-009 — Não apagar arte sem autorização
 

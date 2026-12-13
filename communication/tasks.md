@@ -21,7 +21,7 @@ Fonte única do trabalho. Base: estado real do repositório em 2026-12-13.
 | T-003 | Cobrir rebind, slot, prestígio, conquista e mentor | 06 | concluída |
 | T-004 | Tradução en/pt de verdade | 03 | aberta |
 | T-005 | Resultado visível para Tournament e Ruins | 03 | aberta |
-| T-006 | Corrigir ganho offline inconsistente | 05 | aguarda T-003 |
+| T-006 | Corrigir ganho offline inconsistente | 05 | concluída |
 | T-007 | Documentar contrato do `GameManager` | 09 | aberta |
 | T-008 | Revisar segredo no repositório e no APK | 07 | aberta |
 | T-009 | Build de release Android assinado | 08 | bloqueada |
@@ -156,6 +156,13 @@ Fonte única do trabalho. Base: estado real do repositório em 2026-12-13.
   3. Save antigo continua abrindo.
 - **Depende de:** T-003 (teste para provar).
 - **Nota:** mudar fórmula muda economia. Registrar decisão com o número antes e depois.
+- **Feito em 2026-12-13:** `GameManager.passive_per_second()` é a única conta. O `_process`,
+  o `save_manager.gd` e o rótulo de `sect` chamam essa função.
+- **Números:** no estado do teste (3 discípulos, taxa 2, auto 1, técnica 0,5, prestígio 1,5,
+  seita 1,2, conquistas 1,1, fera 1,3, guilda 1,4, memória 1,25) a taxa ia de 13,86 para
+  33,78 Qi/s. No teto de 8 h, de 399.168 para 972.864 Qi.
+- **Prova:** `TESTS ok — 25 passou, 0 falhou`. Voltando a fórmula antiga no offline, 3
+  checagens falham com o nome e a suíte sai com código 1. Save antigo abre: `SAVE_ROUNDTRIP ok`.
 
 ## T-007 — Documentar contrato do `GameManager`
 

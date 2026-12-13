@@ -4,7 +4,8 @@
 Provar que a mudança funciona, ou dizer que não provou.
 
 ## Ferramentas que já existem
-- `scenes/tests.tscn` + `scripts/tests.gd` — teste de fumaça: upgrade, discípulo, cap offline.
+- `scenes/tests.tscn` + `scripts/tests.gd` — teste de fumaça e de regra: 25 checagens,
+  incluindo taxa passiva única e offline igual ao online.
 - `tools/save_roundtrip_test.gd` — ida e volta do save.
 - `tools/audit_bindings.gd` — ação de InputMap sem uso.
 - `tools/frame_stats.gd` — tempo de quadro.
@@ -18,6 +19,12 @@ Provar que a mudança funciona, ou dizer que não provou.
 `scenes/tests.tscn` cobre: upgrade, discípulo, cap offline, timestamp futuro, ausência de
 `last_save_time`, técnica, captura de fera, torneio e recarga, loja, pílula (craft e uso),
 biblioteca (aprender e recusar repetido), dungeon e captura de monstro.
+
+Também cobre, desde a T-003 e T-006: rebind (recusa conflito, aceita tecla livre), isolamento
+dos slots 0 e 1, prestígio, conquista de Qi, pagamento do mentor e uma taxa passiva só —
+`passive_per_second()` comparada com a conta à mão e com o ganho de 1 h lido do save.
+Prova de mutação: voltar a fórmula antiga no offline quebra 3 checagens e a suíte sai com
+código 1.
 
 `tools/save_roundtrip_test.gd` cobre: escrita atômica, `.bak` e queda para o `.bak` com JSON
 quebrado.
