@@ -79,9 +79,10 @@ Fonte única do trabalho. Base: estado real do repositório em 2026-12-13.
   3. Falha de teste falha o workflow.
   4. Log mostra qual asserção falhou.
 - **Depende de:** nada. Os dois testes já devolvem código de saída.
-- **Feito em 2026-12-13:** job `test` criado. Roda `tests.tscn` e `save_roundtrip_test.gd`.
-  `export` agora tem `needs: test`. O passo `--import` foi removido depois: os dois comandos
-  passam sem ele numa cópia limpa sem `.godot`.
+- **Feito em 2026-12-13:** job `test` criado. Roda `--import`, `tests.tscn`,
+  `save_roundtrip_test.gd` e `tools/layout_audit.gd`. `export` tem `needs: test`.
+- **Nota:** o `--import` voltou porque `layout_audit.gd` precisa das texturas importadas.
+  Sem ele, o auditor acusa 6 falhas falsas. Os dois testes de jogo passam sem o import.
 - **Não verificado:** execução no GitHub Actions. Ver B-006.
 
 ## T-003 — Cobrir rebind, slot, prestígio, conquista e mentor
