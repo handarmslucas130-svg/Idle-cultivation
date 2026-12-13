@@ -166,6 +166,62 @@ Estado: `vigente`, `substituída por D-0NN`, `proposta`, `recusada`.
   exclusiva e nenhum `.gd` ou `.tscn` citava `imagens/`.
 - **Consequência:** 3,6 MB e 56 arquivos a menos no repositório. T-012 fechada.
 
+## D-023 — Custo de nível cresce com o reino
+
+- **Data:** 2026-12-13
+- **Estado:** vigente
+- **Fato:** `level_up_cost()` devolvia `10.0 * pow(1.3, level - 1)`, sem levar o reino em
+  conta. No reino 13 (Ancestral do Dao) o primeiro nível ainda custava 10 Qi, desproporcional
+  ao custo de avanço (10^15 Qi).
+- **Decisão:** `level_up_cost()` passa a usar `REALMS[realm_index]["breakthrough_cost"] / 10.0`
+  como base, multiplicado por `pow(10.0, cycle)` no último reino, e por `pow(1.3, level - 1)`.
+  Assim o custo do primeiro nível do reino 0 é 10 e cresce com o reino. Teste
+  `_teste_custo_nivel_cresce_com_reino` cobre os 14 reinos, o efeito do nível e do ciclo.
+- **Consequência:** suíte sobe para 79 checagens, 0 falhas.
+
+## D-022 — Áudio gerado por síntese, planejado via OpenRouter
+
+- **Data:** 2026-12-13
+- **Estado:** vigente
+- **Fato:** o jogo usava tons sintéticos curtos no `AudioManager` e um tom contínuo no `main.gd`.
+  Não havia música por tela nem SFX dedicados.
+- **Decisão:** usar OpenRouter (`OPENROUTER_API_KEY`) para planejar 20 assets (12 músicas + 8 SFX)
+  em estilo xianxia, salvos em `docs/audio_plan_raw.txt` e `docs/audio_plan.json`. Os arquivos
+  `.wav` (22050 Hz, 16 bits, mono) são sintetizados em Python (`tools/gen_audio.py`) com escalas
+  pentatônicas e timbres de guzheng, dizi e erhu. O `AudioManager` carrega os arquivos sob demanda
+  e expõe `play_music(id)` e `play_sfx(id)`. O `ScreenStack` toca a música da tela ao trocar de
+  cena; o menu principal toca `main_music`. Os métodos antigos (`play_click`, `play_success`,
+  `play_error`) permanecem com fallback para tom sintético se o arquivo faltar.
+- **Consequência:** 20 arquivos em `assets/audio/` (~29 MB). `main.gd` deixou de ter o próprio
+  `music_player`. Testes e auditoria seguem em 0 falhas.
+
+## D-021 — Tela de reinos sem rolagem e com cor por estado
+
+- **Data:** 2026-12-13
+- **Estado:** vigente
+- **Fato:** `realm_path.tscn` usava `ScrollContainer` e cada reino era um bloco de duas linhas com
+  fonte 60 e 48. O conteúdo passava de 5.600 px em 720x1280, então o jogador rolava para ver 14
+  reinos. Todas as fontes usavam a cor padrão do tema.
+- **Decisão:** remover a rolagem. A tela calcula a fonte que faz as 14 linhas caberem na altura
+  livre, entre 28 e 52. Em tela baixa (< 1400 px), margem 8, título 28 e separação 2. Em paisagem,
+  cada reino vira uma linha só. Cores: reino atual em ciano, nome em branco azulado, detalhe em
+  cinza azul.
+- **Consequência:** 0 controles fora da tela em 1080x1920, 1920x1080 e 720x1280. Fonte 44 em
+  1080x1920, 28 em 720x1280 e 46 em 1920x1080. O teste confere 14 reinos, ausência de
+  `ScrollContainer` e conteúdo dentro da altura.
+
+## D-020 — Barra de progresso aponta para o próximo passo
+
+- **Data:** 2026-12-13
+- **Estado:** vigente
+- **Fato:** o HUD mostrava Qi, nível, reino e chance, mas nenhuma barra de progresso. Só a barra
+  de chance existia. Não dava para ver quanto faltava para subir de nível.
+- **Decisão:** `RadialMenu.progress_target()` devolve o custo do próximo nível. No teto do reino,
+  devolve o custo do avanço, com o multiplicador de ciclo no último reino. A barra enche de 0 a
+  100% com `qi / alvo`, e o rótulo mostra `qi / alvo`.
+- **Consequência:** a barra zera a cada nível e a etapa muda junto. Teste percorre os 14 reinos,
+  nível por nível, e confere barra em 50%, etapa, contador e subida. Suíte em 59.
+
 ## D-019 — Botão arredondado e menu em grade na tela estreita
 
 - **Data:** 2026-12-13

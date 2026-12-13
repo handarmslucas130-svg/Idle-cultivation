@@ -165,13 +165,17 @@ func _ready() -> void:
 	ok = await _teste_rebind() and ok
 	ok = _teste_slots() and ok
 	ok = _teste_reinos() and ok
+	ok = _teste_custo_nivel_cresce_com_reino() and ok
 	ok = _teste_prestigio() and ok
 	ok = _teste_conquista() and ok
 	ok = _teste_ganho_passivo() and ok
 	ok = _teste_resultado_visivel() and ok
 	ok = await _teste_hud_torneio() and ok
+	ok = await _teste_progresso_reinos() and ok
 	ok = await _teste_mentor() and ok
 	ok = await _teste_biblioteca_rola() and ok
+	ok = await _teste_telas_tem_voltar() and ok
+	ok = await _teste_reino_cabe_sem_rolagem() and ok
 
 	# cleanup
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH))
@@ -269,6 +273,37 @@ func _teste_reinos() -> bool:
 	ok = checar("reino sem sub-reino nao mostra etapa", GameManager.realm_stage_name() == "") and ok
 	GameManager.realm_index = antes_indice
 	GameManager.level = antes_nivel
+	return ok
+
+## Custo de nivel cresce com o reino: no reino 0 o primeiro nivel custa 10, no reino 13 custa mais.
+func _teste_custo_nivel_cresce_com_reino() -> bool:
+	var ok := true
+	_limpar_estado()
+	var custo_anterior := 0.0
+	for reino in GameManager.REALMS.size():
+		GameManager.realm_index = reino
+		GameManager.level = 1
+		var custo := GameManager.level_up_cost()
+		if reino > 0:
+			ok = checar("custo cresce com reino %d" % reino, custo > custo_anterior) and ok
+		else:
+			ok = checar("reino 0 custa 10 no nivel 1", absf(custo - 10.0) < 0.001) and ok
+		custo_anterior = custo
+	# nivel tambem afeta o custo
+	GameManager.realm_index = 0
+	GameManager.level = 1
+	var c1 := GameManager.level_up_cost()
+	GameManager.level = 2
+	var c2 := GameManager.level_up_cost()
+	ok = checar("custo cresce com nivel", c2 > c1) and ok
+	# ultimo reino com ciclo
+	GameManager.realm_index = GameManager.REALMS.size() - 1
+	GameManager.cycle = 1
+	GameManager.level = 1
+	var c_ciclo := GameManager.level_up_cost()
+	GameManager.cycle = 0
+	ok = checar("ciclo aumenta custo no ultimo reino", c_ciclo > GameManager.level_up_cost()) and ok
+	_limpar_estado()
 	return ok
 
 func _teste_prestigio() -> bool:
@@ -412,6 +447,107 @@ func _teste_hud_torneio() -> bool:
 	await get_tree().process_frame
 	ok = checar("HUD nao muda de altura com texto longo", is_equal_approx(menu._hud.size.y, altura)) and ok
 
+	tela.queue_free()
+	await get_tree().process_frame
+	return ok
+
+## Barra e contadores acompanham nivel por nivel, em todos os 14 reinos.
+func _teste_progresso_reinos() -> bool:
+	var tela: Control = (load("res://scenes/main.tscn") as PackedScene).instantiate()
+	add_child(tela)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var menu: Control = tela.radial_menu
+	if menu == null or menu._progress_bar == null:
+		tela.queue_free()
+		return checar("HUD tem barra de progresso", false)
+	GameManager.breakthrough_chance = 1.0
+	var falhas_barra := 0
+	var falhas_etapa := 0
+	var falhas_contador := 0
+	var falhas_subida := 0
+	var etapas := 0
+	for reino in GameManager.REALMS.size():
+		GameManager.realm_index = reino
+		# Avanco bem-sucedido volta a chance para 30%: aqui cada reino tem 100%.
+		GameManager.breakthrough_chance = 1.0
+		GameManager.level = 1
+		var maximo := int(GameManager.REALMS[reino]["max_level"])
+		var stages: Array = GameManager.REALMS[reino]["stages"]
+		for nivel in range(1, maximo + 1):
+			GameManager.level = nivel
+			var esperada := "" if stages.is_empty() else str(stages[nivel - 1])
+			if GameManager.realm_stage_name() != esperada:
+				falhas_etapa += 1
+			etapas += 1
+			var alvo: float = menu.progress_target()
+			GameManager.qi = alvo * 0.5
+			menu._refresh_hud()
+			if absf(menu._progress_bar.value - 50.0) > 1.5:
+				falhas_barra += 1
+			if not menu._level_label.text.contains("%d / %d" % [nivel, maximo]):
+				falhas_contador += 1
+			if not menu._progress_label.text.contains(_fmt_num_teste(alvo)):
+				falhas_contador += 1
+			if nivel < maximo:
+				GameManager.qi = alvo
+				if not GameManager.level_up() or GameManager.level != nivel + 1:
+					falhas_subida += 1
+		GameManager.level = maximo
+		GameManager.qi = menu.progress_target()
+		if not GameManager.breakthrough() or GameManager.level != 1:
+			falhas_subida += 1
+	GameManager.breakthrough_chance = 0.3
+	GameManager.cycle = 0
+	tela.queue_free()
+	await get_tree().process_frame
+	var ok := checar("barra fica em 50%% em cada nivel dos 14 reinos (%d niveis)" % etapas, falhas_barra == 0)
+	ok = checar("etapa combina com o nivel (%d niveis)" % etapas, falhas_etapa == 0) and ok
+	ok = checar("contador de nivel e de qi acompanham", falhas_contador == 0) and ok
+	ok = checar("nivel sobe e avanco zera o nivel", falhas_subida == 0) and ok
+	return ok
+
+func _fmt_num_teste(valor: float) -> String:
+	if valor >= 1000000.0:
+		return String.num_scientific(valor)
+	if valor >= 1000.0:
+		return "%.0f" % valor
+	return str(snapped(valor, 0.01))
+
+## Toda tela de conteudo tem botao de voltar ligado a pilha de telas.
+func _teste_telas_tem_voltar() -> bool:
+	var telas := [
+		"res://scenes/sect.tscn", "res://scenes/upgrades.tscn", "res://scenes/shop.tscn",
+		"res://scenes/dungeon.tscn", "res://scenes/library.tscn", "res://scenes/mentor.tscn",
+		"res://scenes/monster_capture.tscn", "res://scenes/pill_craft.tscn",
+		"res://scenes/realm_path.tscn", "res://scenes/settings.tscn",
+	]
+	var faltando := 0
+	for caminho in telas:
+		var cena: PackedScene = load(caminho)
+		if cena == null:
+			faltando += 1
+			continue
+		var tela: Control = cena.instantiate()
+		add_child(tela)
+		await get_tree().process_frame
+		var volta := tela.find_child("BackButton", true, false)
+		if volta == null or not (volta is Button) or (volta as Button).pressed.get_connections().is_empty():
+			faltando += 1
+		tela.queue_free()
+		await get_tree().process_frame
+	return checar("as 10 telas de conteudo tem botao de voltar ligado (%d faltando)" % faltando, faltando == 0)
+
+## A tela de reinos mostra os 14 reinos dentro da tela, sem rolagem.
+func _teste_reino_cabe_sem_rolagem() -> bool:
+	var tela: Control = (load("res://scenes/realm_path.tscn") as PackedScene).instantiate()
+	add_child(tela)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var lista: Control = tela.get_node_or_null("Margin/VBox/List")
+	var ok := checar("tela de reinos nao tem rolagem", tela.find_child("ScrollContainer", true, false) == null)
+	ok = checar("tela de reinos lista os 14 reinos", lista != null and lista.get_child_count() == 14) and ok
+	ok = checar("o conteudo dos reinos cabe na altura", lista != null and is_equal_approx(lista.get_combined_minimum_size().y, lista.size.y) or (lista != null and lista.get_combined_minimum_size().y <= lista.size.y + 1.0)) and ok
 	tela.queue_free()
 	await get_tree().process_frame
 	return ok

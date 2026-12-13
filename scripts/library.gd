@@ -30,7 +30,7 @@ func _refresh() -> void:
 		)
 		UIHelper.style_button(row_data[1])
 		list_container.add_child(row_data[0])
-	UIHelper.focus_first_button(list_container)
+	UIHelper.focus_first_button.call_deferred(list_container)
 
 func _learn(id: String) -> void:
 	GameManager.learn_technique(id)

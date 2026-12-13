@@ -23,6 +23,8 @@ var _level_label: Label
 var _achievements_label: Label
 var _chance_label: Label
 var _chance_bar: ProgressBar
+var _progress_bar: ProgressBar
+var _progress_label: Label
 var _cooldown_label: Label
 var _result_label: Label
 var _result_serial := 0
@@ -151,6 +153,32 @@ func _build_hud() -> void:
 	_realm_label.clip_text = false
 	_realm_label.custom_minimum_size = Vector2(0, 84)
 	box.add_child(_realm_label)
+	# Barra de progresso ate o proximo nivel. No teto do reino, vai ate o avanco.
+	var prog_row := HBoxContainer.new()
+	prog_row.add_theme_constant_override("separation", 16)
+	_progress_bar = ProgressBar.new()
+	_progress_bar.min_value = 0.0
+	_progress_bar.max_value = 100.0
+	_progress_bar.show_percentage = false
+	_progress_bar.custom_minimum_size = Vector2(0, 26)
+	_progress_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_progress_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var fundo := StyleBoxFlat.new()
+	fundo.bg_color = Color(0.05, 0.08, 0.16, 0.95)
+	fundo.set_corner_radius_all(12)
+	fundo.set_border_width_all(1)
+	fundo.border_color = Color(0.1, 0.7, 1.0, 0.6)
+	var enchendo := StyleBoxFlat.new()
+	enchendo.bg_color = Color(0.1, 0.7, 1.0)
+	enchendo.set_corner_radius_all(12)
+	_progress_bar.add_theme_stylebox_override("background", fundo)
+	_progress_bar.add_theme_stylebox_override("fill", enchendo)
+	prog_row.add_child(_progress_bar)
+	_progress_label = _make_hud_label("")
+	_progress_label.size_flags_horizontal = Control.SIZE_SHRINK_END
+	_progress_label.custom_minimum_size = Vector2(260, 0)
+	prog_row.add_child(_progress_label)
+	box.add_child(prog_row)
 	var chance_row := HBoxContainer.new()
 	chance_row.add_theme_constant_override("separation", 16)
 	_achievements_label = _make_hud_label("Achievements: 0")
@@ -195,6 +223,27 @@ func _refresh_hud() -> void:
 	var chance := int(round(GameManager.breakthrough_chance * 100.0))
 	_chance_label.text = "Chance: " + str(chance) + "%"
 	_chance_bar.value = chance
+	var alvo := progress_target()
+	var fracao := 0.0 if alvo <= 0.0 else clampf(GameManager.qi / alvo, 0.0, 1.0)
+	_progress_bar.value = fracao * 100.0
+	_progress_label.text = _fmt_num(GameManager.qi) + " / " + _fmt_num(alvo)
+
+## Qi necessario para o proximo passo: nivel enquanto ha nivel, depois o avanco.
+func progress_target() -> float:
+	var reino: Dictionary = GameManager.REALMS[GameManager.realm_index]
+	if GameManager.level < int(reino["max_level"]):
+		return GameManager.level_up_cost()
+	var custo: float = reino["breakthrough_cost"]
+	if GameManager.realm_index == GameManager.REALMS.size() - 1:
+		custo *= pow(10.0, GameManager.cycle)
+	return custo
+
+func _fmt_num(valor: float) -> String:
+	if valor >= 1000000.0:
+		return String.num_scientific(valor)
+	if valor >= 1000.0:
+		return "%.0f" % valor
+	return str(snapped(valor, 0.01))
 
 func _rebuild() -> void:
 	for button in _buttons:

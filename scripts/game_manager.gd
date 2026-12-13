@@ -308,7 +308,10 @@ func realm_stage_name() -> String:
 	return str(stages[clampi(level - 1, 0, stages.size() - 1)])
 
 func level_up_cost() -> float:
-	return 10.0 * pow(1.3, level - 1)
+	var base := float(REALMS[realm_index]["breakthrough_cost"]) / 10.0
+	if realm_index == REALMS.size() - 1:
+		base *= pow(10.0, cycle)
+	return base * pow(1.3, level - 1)
 
 func can_level_up() -> bool:
 	return level < REALMS[realm_index]["max_level"] and qi >= level_up_cost()

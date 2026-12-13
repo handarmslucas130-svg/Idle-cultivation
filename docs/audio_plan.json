@@ -1,0 +1,182 @@
+[
+  {
+    "id": "main_music",
+    "kind": "music",
+    "screen": "main",
+    "filename": "assets/audio/main_music.wav",
+    "duration_sec": 60,
+    "mood": "calm",
+    "prompt": "A serene blend of guzheng and soft ambient pads in a slow tempo, set in D major, evoking a sense of tranquility."
+  },
+  {
+    "id": "sect_music",
+    "kind": "music",
+    "screen": "sect",
+    "filename": "assets/audio/sect_music.wav",
+    "duration_sec": 45,
+    "mood": "uplifting",
+    "prompt": "Bright dizi melodies accompanied by gentle percussion, in a moderate tempo, creating a hopeful atmosphere in C major."
+  },
+  {
+    "id": "upgrades_music",
+    "kind": "music",
+    "screen": "upgrades",
+    "filename": "assets/audio/upgrades_music.wav",
+    "duration_sec": 50,
+    "mood": "motivational",
+    "prompt": "A driving rhythm with erhu and soft synths in E minor, enhancing the feeling of progression and achievement."
+  },
+  {
+    "id": "shop_music",
+    "kind": "music",
+    "screen": "shop",
+    "filename": "assets/audio/shop_music.wav",
+    "duration_sec": 70,
+    "mood": "cheerful",
+    "prompt": "Lighthearted guzheng and flute harmonies in G major with a brisk tempo, creating a welcoming shopping atmosphere."
+  },
+  {
+    "id": "dungeon_music",
+    "kind": "music",
+    "screen": "dungeon",
+    "filename": "assets/audio/dungeon_music.wav",
+    "duration_sec": 80,
+    "mood": "tense",
+    "prompt": "Dark ambient pads with erratic percussion and low strings in a minor key, invoking a sense of danger and urgency."
+  },
+  {
+    "id": "library_music",
+    "kind": "music",
+    "screen": "library",
+    "filename": "assets/audio/library_music.wav",
+    "duration_sec": 55,
+    "mood": "mystical",
+    "prompt": "Ethereal sounds of chimes and soft erhu in A major, creating a serene yet mysterious atmosphere for study."
+  },
+  {
+    "id": "mentor_music",
+    "kind": "music",
+    "screen": "mentor",
+    "filename": "assets/audio/mentor_music.wav",
+    "duration_sec": 65,
+    "mood": "wise",
+    "prompt": "Calm guzheng notes with soothing pads in F major, fostering a feeling of guidance and wisdom."
+  },
+  {
+    "id": "monster_capture_music",
+    "kind": "music",
+    "screen": "monster_capture",
+    "filename": "assets/audio/monster_capture_music.wav",
+    "duration_sec": 60,
+    "mood": "exciting",
+    "prompt": "Dynamic dizi and percussion in D minor, creating an exhilarating atmosphere for capturing beasts."
+  },
+  {
+    "id": "pill_craft_music",
+    "kind": "music",
+    "screen": "pill_craft",
+    "filename": "assets/audio/pill_craft_music.wav",
+    "duration_sec": 50,
+    "mood": "focused",
+    "prompt": "Intricate guzheng and soft ambient tones in C minor, encouraging concentration during crafting activities."
+  },
+  {
+    "id": "realm_path_music",
+    "kind": "music",
+    "screen": "realm_path",
+    "filename": "assets/audio/realm_path_music.wav",
+    "duration_sec": 75,
+    "mood": "adventurous",
+    "prompt": "Epic erhu melodies with orchestral pads in E major, inspiring a sense of adventure and exploration."
+  },
+  {
+    "id": "settings_music",
+    "kind": "music",
+    "screen": "settings",
+    "filename": "assets/audio/settings_music.wav",
+    "duration_sec": 40,
+    "mood": "calm",
+    "prompt": "Soft ambient textures with dizi and gentle percussion in B major, providing a peaceful background for customization."
+  },
+  {
+    "id": "title_music",
+    "kind": "music",
+    "screen": "title",
+    "filename": "assets/audio/title_music.wav",
+    "duration_sec": 30,
+    "mood": "majestic",
+    "prompt": "Grand guzheng and orchestral elements in C major, creating a majestic and inviting introduction."
+  },
+  {
+    "id": "click_sfx",
+    "kind": "sfx",
+    "screen": null,
+    "filename": "assets/audio/click_sfx.wav",
+    "duration_sec": 0.5,
+    "mood": "neutral",
+    "prompt": "A soft, quick sound resembling a gentle tap, perfect for button interactions."
+  },
+  {
+    "id": "level_up_sfx",
+    "kind": "sfx",
+    "screen": null,
+    "filename": "assets/audio/level_up_sfx.wav",
+    "duration_sec": 1.0,
+    "mood": "triumphant",
+    "prompt": "An uplifting chime with a rising pitch, celebrating player achievements."
+  },
+  {
+    "id": "breakthrough_success_sfx",
+    "kind": "sfx",
+    "screen": null,
+    "filename": "assets/audio/breakthrough_success_sfx.wav",
+    "duration_sec": 1.2,
+    "mood": "victorious",
+    "prompt": "A powerful and resonant sound with orchestral elements, marking a successful breakthrough."
+  },
+  {
+    "id": "breakthrough_fail_sfx",
+    "kind": "sfx",
+    "screen": null,
+    "filename": "assets/audio/breakthrough_fail_sfx.wav",
+    "duration_sec": 1.2,
+    "mood": "disappointing",
+    "prompt": "A soft, descending note that conveys a sense of failure."
+  },
+  {
+    "id": "buy_sfx",
+    "kind": "sfx",
+    "screen": null,
+    "filename": "assets/audio/buy_sfx.wav",
+    "duration_sec": 0.8,
+    "mood": "neutral",
+    "prompt": "A pleasant ringing sound indicating a successful purchase."
+  },
+  {
+    "id": "error_sfx",
+    "kind": "sfx",
+    "screen": null,
+    "filename": "assets/audio/error_sfx.wav",
+    "duration_sec": 0.5,
+    "mood": "alert",
+    "prompt": "A quick, alert sound that signifies an error or issue."
+  },
+  {
+    "id": "capture_beast_sfx",
+    "kind": "sfx",
+    "screen": null,
+    "filename": "assets/audio/capture_beast_sfx.wav",
+    "duration_sec": 1.0,
+    "mood": "exciting",
+    "prompt": "A thrilling sound effect that captures the essence of successfully capturing a beast."
+  },
+  {
+    "id": "prestige_sfx",
+    "kind": "sfx",
+    "screen": null,
+    "filename": "assets/audio/prestige_sfx.wav",
+    "duration_sec": 1.5,
+    "mood": "celebratory",
+    "prompt": "A grand fanfare with an uplifting melody, celebrating the achievement of prestige."
+  }
+]

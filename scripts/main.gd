@@ -4,7 +4,6 @@ var radial_menu: Control
 var click_player: AudioStreamPlayer
 var levelup_player: AudioStreamPlayer
 var breakthrough_player: AudioStreamPlayer
-var music_player: AudioStreamPlayer
 var trauma := 0.0
 var _hit_stop_id := 0
 
@@ -44,16 +43,8 @@ func _setup_audio() -> void:
 	breakthrough_player.volume_db = -4.0
 	add_child(breakthrough_player)
 
-	music_player = AudioStreamPlayer.new()
-	music_player.stream = _make_music_stream()
-	music_player.volume_db = -12.0
-	add_child(music_player)
-	music_player.play()
-	GameManager.realm_changed.connect(func(_ri, _lvl): _update_music_pitch())
+	AudioManager.play_music("main_music")
 
-func _update_music_pitch() -> void:
-	if music_player:
-		music_player.pitch_scale = 1.0 + GameManager.realm_index * 0.05 + GameManager.cycle * 0.05
 
 func _on_radial_option(id: StringName) -> void:
 	match id:

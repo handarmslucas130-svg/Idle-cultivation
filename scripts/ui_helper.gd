@@ -51,8 +51,11 @@ static func focus_first_button(container: Node) -> void:
 			return
 
 static func _first_button(no: Node) -> Button:
-	if no is Button:
+	# Botao desabilitado nao aceita foco: pular para o proximo.
+	if no is Button and not (no as Button).disabled:
 		return no
+	elif no is Button:
+		return null
 	for filho in no.get_children():
 		var achado := _first_button(filho)
 		if achado != null:
