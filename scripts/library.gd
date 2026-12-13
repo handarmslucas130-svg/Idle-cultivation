@@ -2,12 +2,12 @@ extends Control
 
 
 @onready var bg: TextureRect = $BG
-@onready var list_container: VBoxContainer = $VBox/List
-@onready var back_button: Button = $VBox/BackButton
+@onready var list_container: VBoxContainer = $Scroll/VBox/List
+@onready var back_button: Button = $Scroll/VBox/BackButton
 
 func _ready() -> void:
 	bg.texture = GameManager.load_image_texture("res://assets/images/library_bg.jpg")
-	UIHelper.apply_safe_area(self, $VBox)
+	UIHelper.apply_safe_area(self, $Scroll)
 	back_button.pressed.connect(func(): ScreenStack.pop())
 	UIHelper.style_button(back_button)
 	back_button.grab_focus()
