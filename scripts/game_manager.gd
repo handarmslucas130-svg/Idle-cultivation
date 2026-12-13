@@ -7,6 +7,7 @@ const CombatService = preload("res://scripts/combat_service.gd")
 const AutoService = preload("res://scripts/auto_service.gd")
 const AchievementService = preload("res://scripts/achievement_service.gd")
 const HelperService = preload("res://scripts/helper_service.gd")
+const DailyService = preload("res://scripts/daily_service.gd")
 const GameData = preload("res://scripts/game_data.gd")
 
 signal qi_changed(qi: float)
@@ -81,6 +82,16 @@ var learned_techniques: Array = []
 var captured_monsters: Array = []
 var dungeon_loot: Array = []
 
+var daily_streak: int = 0
+var last_login_day: int = 0
+var critical_chance: float = 0.05
+var critical_multiplier: float = 2.0
+var critical_hits: int = 0
+var combo_count: int = 0
+var combo_timer: float = 0.0
+var combo_window: float = 2.0
+var combo_cap: int = 10
+
 var _passive_timer: float = 0.0
 
 var _economy: EconomyService
@@ -90,6 +101,7 @@ var _combat: CombatService
 var _auto: AutoService
 var _achievements: AchievementService
 var _helper: HelperService
+var _daily: DailyService
 
 var _texture_cache: Dictionary = {}
 
@@ -101,6 +113,7 @@ func _ready() -> void:
 	_auto = AutoService.new(self)
 	_achievements = AchievementService.new(self)
 	_helper = HelperService.new(self)
+	_daily = DailyService.new(self)
 	apply_locale()
 
 func icon_path(key: String) -> String:
@@ -222,3 +235,12 @@ func run_dungeon() -> Dictionary:
 
 func capture_monster() -> String:
 	return _combat.capture_monster()
+
+func daily_reward_amount() -> float:
+	return _daily.daily_reward_amount()
+
+func can_claim_daily() -> bool:
+	return _daily.can_claim_daily()
+
+func claim_daily_reward() -> float:
+	return _daily.claim_daily_reward()

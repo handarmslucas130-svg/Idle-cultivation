@@ -34,6 +34,15 @@ func _limpar_estado() -> void:
 	GameManager.materials = {"herb": 0, "stone": 0, "essence": 0}
 	GameManager.pills = {"qi_pill": 0, "breakthrough_pill": 0}
 	GameManager.auto_mode_enabled = false
+	GameManager.daily_streak = 0
+	GameManager.last_login_day = 0
+	GameManager.critical_chance = 0.05
+	GameManager.critical_multiplier = 2.0
+	GameManager.critical_hits = 0
+	GameManager.combo_count = 0
+	GameManager.combo_timer = 0.0
+	GameManager.combo_cap = 10
+	GameManager.combo_window = 2.0
 
 func _ready() -> void:
 	var ok := true
@@ -180,6 +189,9 @@ func _ready() -> void:
 	ok = _teste_performance() and ok
 	ok = _teste_balanceamento() and ok
 	ok = _teste_save_versao_futura() and ok
+	ok = _teste_recompensa_diaria() and ok
+	ok = _teste_acerto_critico() and ok
+	ok = _teste_combo() and ok
 
 	# cleanup
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH))
@@ -639,6 +651,104 @@ func _teste_balanceamento() -> bool:
 	var cost_r1 := GameManager.level_up_cost()
 	ok = checar("custo cresce com reino", cost_r1 > cost_r0) and ok
 	GameManager.realm_index = 0
+	return ok
+
+func _teste_combo() -> bool:
+	var ok := true
+	_limpar_estado()
+	GameManager.qi = 0.0
+	GameManager.click_power = 10.0
+	GameManager.prestige_multiplier = 1.0
+	GameManager.sect_multiplier = 1.0
+	GameManager.achievement_multiplier = 1.0
+	GameManager.beast_bonus = 1.0
+	GameManager.guild_bonus = 1.0
+	GameManager.memory_multiplier = 1.0
+	GameManager.technique_click_bonus = 0.0
+	GameManager.critical_chance = 0.0
+	# first click: combo 1, mult 1.1
+	GameManager.cultivate_click()
+	ok = checar("combo incrementa no primeiro clique", GameManager.combo_count == 1) and ok
+	ok = checar("qi do primeiro clique com combo 1.1", is_equal_approx(GameManager.qi, 11.0)) and ok
+	# second click: combo 2, mult 1.2
+	GameManager.cultivate_click()
+	ok = checar("combo incrementa no segundo clique", GameManager.combo_count == 2) and ok
+	ok = checar("qi acumulado com combo", GameManager.qi > 11.0) and ok
+	# cap test
+	GameManager.combo_count = 9
+	GameManager.combo_cap = 10
+	GameManager.qi = 0.0
+	GameManager.cultivate_click()
+	ok = checar("combo respeita cap", GameManager.combo_count == 10) and ok
+	# reset via timer
+	GameManager.combo_timer = 0.5
+	GameManager._auto.process(1.0)
+	ok = checar("combo zera apos inatividade", GameManager.combo_count == 0) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_acerto_critico() -> bool:
+	var ok := true
+	_limpar_estado()
+	GameManager.qi = 0.0
+	GameManager.click_power = 10.0
+	GameManager.prestige_multiplier = 1.0
+	GameManager.sect_multiplier = 1.0
+	GameManager.achievement_multiplier = 1.0
+	GameManager.beast_bonus = 1.0
+	GameManager.guild_bonus = 1.0
+	GameManager.memory_multiplier = 1.0
+	GameManager.technique_click_bonus = 0.0
+	GameManager.combo_cap = 0
+	# guaranteed crit
+	GameManager.critical_chance = 1.0
+	GameManager.critical_multiplier = 2.0
+	GameManager.cultivate_click()
+	ok = checar("acerto critico dobra o qi", is_equal_approx(GameManager.qi, 20.0)) and ok
+	ok = checar("contador de critico incrementa", GameManager.critical_hits == 1) and ok
+	# no crit
+	GameManager.qi = 0.0
+	GameManager.critical_chance = 0.0
+	GameManager.cultivate_click()
+	ok = checar("sem critico usa base", is_equal_approx(GameManager.qi, 10.0)) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_recompensa_diaria() -> bool:
+	var ok := true
+	_limpar_estado()
+	var today := int(Time.get_unix_time_from_system() / 86400.0)
+	# cannot claim twice on same day
+	GameManager.last_login_day = today
+	GameManager.daily_streak = 3
+	ok = checar("nao pode resgatar duas vezes no mesmo dia", not GameManager.can_claim_daily()) and ok
+	ok = checar("resgate no mesmo dia retorna 0", is_equal_approx(GameManager.claim_daily_reward(), 0.0)) and ok
+	# consecutive day: streak increments
+	GameManager.last_login_day = today - 1
+	GameManager.daily_streak = 2
+	GameManager.qi = 0.0
+	var reward := GameManager.claim_daily_reward()
+	ok = checar("resgate em dia consecutivo incrementa streak", GameManager.daily_streak == 3) and ok
+	ok = checar("recompensa do dia 3 e 800", is_equal_approx(reward, 800.0)) and ok
+	ok = checar("qi recebe a recompensa", is_equal_approx(GameManager.qi, 800.0)) and ok
+	# non-consecutive: streak resets to 1
+	GameManager.last_login_day = today - 3
+	GameManager.daily_streak = 5
+	GameManager.qi = 0.0
+	reward = GameManager.claim_daily_reward()
+	ok = checar("dias perdidos resetam streak para 1", GameManager.daily_streak == 1) and ok
+	ok = checar("recompensa do dia 1 e 600", is_equal_approx(reward, 600.0)) and ok
+	# streak caps at 7
+	GameManager.last_login_day = today - 1
+	GameManager.daily_streak = 7
+	GameManager.qi = 0.0
+	reward = GameManager.claim_daily_reward()
+	ok = checar("streak volta a 1 apos 7", GameManager.daily_streak == 1) and ok
+	ok = checar("recompensa apos cap e 600", is_equal_approx(reward, 600.0)) and ok
+	# preview amount
+	GameManager.daily_streak = 4
+	ok = checar("preview do proximo dia", is_equal_approx(GameManager.daily_reward_amount(), 1000.0)) and ok
+	_limpar_estado()
 	return ok
 
 func _teste_save_versao_futura() -> bool:

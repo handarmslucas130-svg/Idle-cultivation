@@ -43,7 +43,16 @@ func add_qi(amount: float) -> void:
 	gm.qi_changed.emit(gm.qi)
 
 func cultivate_click() -> void:
-	gm.add_qi(gm.click_power * gm.prestige_multiplier * gm.sect_multiplier * gm.achievement_multiplier * (1.0 + gm.technique_click_bonus) * gm.beast_bonus * gm.guild_bonus * gm.memory_multiplier)
+	gm.combo_count = min(gm.combo_count + 1, gm.combo_cap)
+	gm.combo_timer = gm.combo_window
+	var combo_mult := 1.0 + float(gm.combo_count) * 0.1
+	if combo_mult > 3.0:
+		combo_mult = 3.0
+	var base: float = gm.click_power * gm.prestige_multiplier * gm.sect_multiplier * gm.achievement_multiplier * (1.0 + gm.technique_click_bonus) * gm.beast_bonus * gm.guild_bonus * gm.memory_multiplier * combo_mult
+	if randf() < gm.critical_chance:
+		base *= gm.critical_multiplier
+		gm.critical_hits += 1
+	gm.add_qi(base)
 
 func hire_disciple() -> void:
 	var cost := 50.0 * pow(1.4, gm.disciples)

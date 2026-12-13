@@ -132,3 +132,11 @@ godot --headless --path . res://scenes/settings_test.tscn
 O coordenador para quando:
 - Todos os itens não bloqueados do checklist estiverem concluídos E testados, OU
 - Todos os itens restantes estiverem bloqueados com justificativa registrada.
+## Fase 5 — Novas mecânicas (studio mission)
+
+- [x] M1: Recompensa diária (streak de login) — daily_service.gd
+- [x] M2: Acerto crítico na cultivação — helper_service.gd
+- [x] M3: Sistema de combo (cliques consecutivos) — helper_service.gd + auto_service.gd
+- [x] Imagens geradas e auditadas (icon_daily_reward.png, icon_critical_hit.png)
+- [x] Testes: 133 passam, 0 falham
+- [x] Layout audit: 0 falhas

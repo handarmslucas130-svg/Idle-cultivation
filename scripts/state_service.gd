@@ -53,6 +53,12 @@ func capture_state() -> Dictionary:
 		"learned_techniques": gm.learned_techniques.duplicate(),
 		"captured_monsters": gm.captured_monsters.duplicate(),
 		"dungeon_loot": gm.dungeon_loot.duplicate(),
+		"daily_streak": gm.daily_streak,
+		"last_login_day": gm.last_login_day,
+		"critical_chance": gm.critical_chance,
+		"critical_multiplier": gm.critical_multiplier,
+		"critical_hits": gm.critical_hits,
+		"combo_count": gm.combo_count,
 		"last_save_time": Time.get_unix_time_from_system(),
 	}
 
@@ -103,5 +109,11 @@ func apply_state(data: Dictionary) -> void:
 	gm.learned_techniques = data.get("learned_techniques", []).duplicate()
 	gm.captured_monsters = data.get("captured_monsters", []).duplicate()
 	gm.dungeon_loot = data.get("dungeon_loot", []).duplicate()
+	gm.daily_streak = int(data.get("daily_streak", 0))
+	gm.last_login_day = int(data.get("last_login_day", 0))
+	gm.critical_chance = float(data.get("critical_chance", 0.05))
+	gm.critical_multiplier = float(data.get("critical_multiplier", 2.0))
+	gm.critical_hits = int(data.get("critical_hits", 0))
+	gm.combo_count = int(data.get("combo_count", 0))
 	gm.qi_changed.emit(gm.qi)
 	gm.realm_changed.emit(gm.realm_index, gm.level)

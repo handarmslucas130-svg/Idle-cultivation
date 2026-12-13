@@ -1,0 +1,34 @@
+# Auditoria de Arte (Idle Cultivation)
+
+Data: 2026-12-13.
+
+## Imagens geradas nesta missão
+
+### icon_daily_reward.png
+- Mecânica: Recompensa diária (streak de login).
+- Formato: PNG, RGBA.
+- Dimensões: 128x128.
+- Tamanho: ~40 KB.
+- Transparência: sim (fundo removido).
+- Artefatos visíveis: não.
+- Estilo consistente: sim (dourado/verde jade, tema cultivo).
+- Status: APROVADA.
+
+### icon_critical_hit.png
+- Mecânica: Acerto crítico na cultivação.
+- Formato: PNG, RGBA.
+- Dimensões: 128x128.
+- Tamanho: ~43 KB.
+- Transparência: sim (fundo removido).
+- Artefatos visíveis: não (regenerada após primeira tentativa com artefatos).
+- Estilo consistente: sim (ciano/dourado, tema cultivo).
+- Status: APROVADA.
+
+## Checklist de auditoria aplicado
+- [x] Formato correto (PNG)
+- [x] Dimensões adequadas (128x128)
+- [x] Tamanho de arquivo OK (< 100KB)
+- [x] Transparência OK
+- [x] Sem artefatos visíveis
+- [x] Estilo consistente
+- [x] Registrada em docs/art_audit.md

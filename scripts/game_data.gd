@@ -98,6 +98,8 @@ const ICON_PATHS := {
 	"panel_frame": "res://assets/images/panel_frame.png",
 	"progress_bar_fill": "res://assets/images/progress_bar_fill.png",
 	"slot_icon": "res://assets/images/slot_icon.png",
+	"daily_reward": "res://assets/images/icon_daily_reward.png",
+	"critical_hit": "res://assets/images/icon_critical_hit.png",
 }
 
 const ACHIEVEMENTS := {

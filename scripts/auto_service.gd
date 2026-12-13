@@ -7,6 +7,10 @@ func _init(game_manager: Node) -> void:
 
 func process(delta: float) -> void:
 	gm.tournament_cooldown = max(0.0, gm.tournament_cooldown - delta)
+	if gm.combo_timer > 0.0:
+		gm.combo_timer -= delta
+		if gm.combo_timer <= 0.0:
+			gm.combo_count = 0
 	gm._passive_timer += delta
 	var ticks := int(gm._passive_timer)
 	if ticks > 0:
