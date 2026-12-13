@@ -89,6 +89,7 @@ func setup_main_menu(background: Texture2D = null, character: Texture2D = null) 
 		{"id": "shop", "label": tr("MENU_SHOP"), "icon": _icon("shop"), "callback": func(): ScreenStack.push("res://scenes/shop.tscn")},
 		{"id": "spiritual_stones", "label": "Stones", "icon": _icon("spiritual_stone"), "callback": func(): ScreenStack.push("res://scenes/spiritual_stones.tscn")},
 		{"id": "stats", "label": "Stats", "icon": _icon("stats"), "callback": func(): ScreenStack.push("res://scenes/stats.tscn")},
+		{"id": "tutorial", "label": "Tutorial", "icon": _icon("meditation"), "callback": func(): ScreenStack.push("res://scenes/tutorial.tscn")},
 		{"id": "pill_craft", "label": tr("MENU_PILL"), "icon": _icon("pill"), "callback": func(): ScreenStack.push("res://scenes/pill_craft.tscn")},
 		{"id": "library", "label": tr("MENU_LIBRARY"), "icon": _icon("library"), "callback": func(): ScreenStack.push("res://scenes/library.tscn")},
 		{"id": "dungeon", "label": tr("MENU_DUNGEON"), "icon": _icon("dungeon"), "callback": func(): ScreenStack.push("res://scenes/dungeon.tscn")},
@@ -345,7 +346,7 @@ func _layout() -> void:
 	var min_side := minf(size.x, play_height)
 	if min_side <= 0.0:
 		return
-	if min_side < 880.0:
+	if min_side < 880.0 or _buttons.size() > 18:
 		_layout_grade(clearance)
 		return
 	_fechar_grade()
@@ -363,7 +364,7 @@ func _layout() -> void:
 	for _tentativa in 8:
 		var faixa := limite - character_side * 0.5 - 8.0
 		var alt_max := (faixa - passo * float(_rings.size() - 1)) / float(_rings.size())
-		alt = minf(alt, maxf(88.0, alt_max))
+		alt = minf(alt, maxf(48.0, alt_max))
 		larg = minf(larg, alt / 0.56)
 		var novo := larg
 		for r in _rings.size():
@@ -371,7 +372,7 @@ func _layout() -> void:
 			novo = minf(novo, (TAU * raio) / float(_rings[r].size()) - passo)
 		if novo <= 0.0:
 			break
-		larg = maxf(158.0, minf(larg, novo))
+		larg = maxf(48.0, minf(larg, novo))
 		alt = larg * 0.56
 	var actual_size := Vector2(larg, alt)
 	# Cada anel precisa de raio para a circunferencia e para nao invadir o anterior.
@@ -388,10 +389,10 @@ func _layout() -> void:
 			var radius := maxf(cursor + alt * 0.5, n * (larg + passo) / TAU)
 			raios.append(radius)
 			cursor = radius + vao - alt * 0.5
-		if raios[raios.size() - 1] + alt * 0.5 <= limite or larg <= 158.0:
+		if raios[raios.size() - 1] + alt * 0.5 <= limite or larg <= 96.0:
 			break
-		larg = maxf(158.0, larg - 4.0)
-		alt = maxf(88.0, larg * 0.56)
+		larg = maxf(96.0, larg - 4.0)
+		alt = maxf(96.0, larg * 0.56)
 		actual_size = Vector2(larg, alt)
 	for r in _rings.size():
 		var ring: Array = _rings[r]
