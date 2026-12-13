@@ -273,11 +273,11 @@ def gen_music(track_id, mood, duration):
 def gen_sfx(sfx_id):
     sr = SR
     if sfx_id == "click_sfx":
-        n = int(sr * 0.08)
+        n = int(sr * 0.5)
         out = [0.0] * n
         for i in range(n):
             t = i / sr
-            v = math.sin(2 * math.pi * 880 * t) * (1.0 - t / 0.08)
+            v = math.sin(2 * math.pi * 880 * t) * (1.0 - t / 0.5)
             out[i] = v * 0.5
         return out
     elif sfx_id == "level_up_sfx":
