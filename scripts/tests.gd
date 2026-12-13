@@ -65,6 +65,10 @@ func _limpar_estado() -> void:
 	GameManager.equipped = {"weapon": "", "armor": "", "ring": "", "amulet": ""}
 	GameManager.max_realm_reached = 0
 	GameManager.breakthrough_mastery = 0
+	GameManager.reincarnation_count = 0
+	GameManager.reincarnation_multiplier = 1.0
+	GameManager.meditation_level = 0
+	GameManager.meditation_points = 0.0
 	GameManager.onboarding_step = 0
 	GameManager.onboarding_done = false
 	GameManager._event_cooldown = 100000.0
@@ -221,6 +225,8 @@ func _ready() -> void:
 	ok = _teste_beast_mastery() and ok
 	ok = _teste_onboarding() and ok
 	ok = _teste_mastery_signal() and ok
+	ok = _teste_reincarnation() and ok
+	ok = _teste_meditation() and ok
 	ok = _teste_regressao_economia() and ok
 	ok = _teste_recompensa_diaria() and ok
 	ok = _teste_acerto_critico() and ok
@@ -1171,7 +1177,7 @@ func _teste_migracao_v2() -> bool:
 	SaveManager.save_atomic(SaveManager.SAVE_PATH, v2_data)
 	var loaded := SaveManager.load_save(SaveManager.SAVE_PATH)
 	ok = checar("migracao v2 carrega", not loaded.is_empty()) and ok
-	ok = checar("migracao v2 versao 3", int(loaded.get("version", 0)) == 3) and ok
+	ok = checar("migracao v2 versao 4", int(loaded.get("version", 0)) == 4) and ok
 	ok = checar("migracao v2 breakthrough_mastery", loaded.has("breakthrough_mastery")) and ok
 	# cleanup
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH))
@@ -1204,7 +1210,7 @@ func _teste_migracao_edge() -> bool:
 	SaveManager.save_atomic(SaveManager.SAVE_PATH, v1_data)
 	var loaded := SaveManager.load_save(SaveManager.SAVE_PATH)
 	ok = checar("edge v1 carrega", not loaded.is_empty()) and ok
-	ok = checar("edge v1 versao 3", int(loaded.get("version", 0)) == 3) and ok
+	ok = checar("edge v1 versao 4", int(loaded.get("version", 0)) == 4) and ok
 	ok = checar("edge v1 tem materials", loaded.has("materials")) and ok
 	ok = checar("edge v1 tem breakthrough_mastery", loaded.has("breakthrough_mastery")) and ok
 	# future version returns empty
@@ -1329,6 +1335,38 @@ func _teste_mastery_signal() -> bool:
 	ok = checar("sinal mastery_changed emitido", emitted[0]) and ok
 	ok = checar("breakthrough_mastery incrementado", GameManager.breakthrough_mastery == 1) and ok
 	GameManager.mastery_changed.disconnect(cb)
+	_limpar_estado()
+	return ok
+
+func _teste_reincarnation() -> bool:
+	var ok := true
+	_limpar_estado()
+	# cannot reincarnate without prestige
+	ok = checar("nao reencarna sem prestigio", not GameManager.can_reincarnate()) and ok
+	# setup: max realm, max level, prestige done
+	GameManager.realm_index = GameManager.REALMS.size() - 1
+	GameManager.level = int(GameManager.REALMS[GameManager.realm_index]["max_level"])
+	GameManager.prestige_count = 1
+	ok = checar("pode reencarnar", GameManager.can_reincarnate()) and ok
+	var mult_before := GameManager.reincarnation_multiplier
+	var rc_before := GameManager.reincarnation_count
+	ok = checar("reencarnacao bem-sucedida", GameManager.reincarnate()) and ok
+	ok = checar("contador incrementado", GameManager.reincarnation_count == rc_before + 1) and ok
+	ok = checar("multiplicador aumentou", GameManager.reincarnation_multiplier > mult_before) and ok
+	ok = checar("progresso resetado", GameManager.realm_index == 0 and GameManager.level == 1) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_meditation() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao medita sem qi", not GameManager.can_meditate()) and ok
+	GameManager.qi = 100.0
+	ok = checar("pode meditar", GameManager.can_meditate()) and ok
+	var pts_before := GameManager.meditation_points
+	ok = checar("meditacao bem-sucedida", GameManager.meditate()) and ok
+	ok = checar("pontos aumentaram", GameManager.meditation_points > pts_before) and ok
+	ok = checar("qi descontado", GameManager.qi == 50.0) and ok
 	_limpar_estado()
 	return ok
 

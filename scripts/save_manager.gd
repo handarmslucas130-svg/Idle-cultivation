@@ -1,6 +1,6 @@
 extends Node
 
-const SAVE_VERSION := 3
+const SAVE_VERSION := 4
 const SAVE_PATH := "user://save.json"
 const AUTOSAVE_PATH := "user://autosave.json"
 
@@ -76,6 +76,16 @@ func load_save(path: String) -> Dictionary:
 							data["prestige_count"] = 0
 						if not data.has("max_realm_reached"):
 							data["max_realm_reached"] = 0
+					elif v == 3:
+						# migrate v3 -> v4: reincarnation + meditation
+						if not data.has("reincarnation_count"):
+							data["reincarnation_count"] = 0
+						if not data.has("reincarnation_multiplier"):
+							data["reincarnation_multiplier"] = 1.0
+						if not data.has("meditation_level"):
+							data["meditation_level"] = 0
+						if not data.has("meditation_points"):
+							data["meditation_points"] = 0.0
 					v += 1
 					data["version"] = v
 				return data

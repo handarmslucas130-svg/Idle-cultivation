@@ -32,6 +32,20 @@ Data: 2026-12-13.
 - [x] Sem artefatos visíveis
 - [x] Estilo consistente
 - [x] Registrada em docs/art_audit.md
+
+### icon_reincarnation.png
+- Mecânica: Reencarnação (reset com multiplicador permanente).
+- Formato: PNG, RGBA.
+- Dimensões: 128x128.
+- Transparência: sim (fundo removido).
+- Status: APROVADA.
+
+### icon_meditation.png
+- Mecânica: Meditação (gasto de Qi para bônus passivo).
+- Formato: PNG, RGBA.
+- Dimensões: 128x128.
+- Transparência: sim (fundo removido).
+- Status: APROVADA.
 ### icon_spiritual_stone.png
 - Mecânica: Pedras espirituais (moeda secundária).
 - Formato: PNG, RGBA.

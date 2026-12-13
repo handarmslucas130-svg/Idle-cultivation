@@ -106,6 +106,8 @@ const ICON_PATHS := {
 	"daily_quest": "res://assets/images/icon_daily_quest.png",
 	"equipment": "res://assets/images/icon_equipment.png",
 	"achievement": "res://assets/images/icon_achievement.png",
+	"reincarnation": "res://assets/images/icon_reincarnation.png",
+	"meditate": "res://assets/images/icon_meditation.png",
 }
 
 const PRESTIGE_TIERS := {

@@ -31,3 +31,5 @@ Ideias de alto valor levantadas em 2026-12-13. Marcar [x] ao concluir.
 - [x] Acerto crítico (critical hit)
 - [x] Combo (combo system)
 - [x] Recompensa diária (daily reward)
+- [x] Reencarnação (reincarnation): reset de progresso com multiplicador permanente
+- [x] Meditação (meditation): gasto de Qi para bônus passivo permanente

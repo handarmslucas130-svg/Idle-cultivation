@@ -30,6 +30,12 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] A22: Designer de Sistemas (idle-cultivation-systems-designer)
 - [x] A23: QA Tester (idle-cultivation-qa-tester)
 - [x] A24: Audio Designer (idle-cultivation-audio-designer)
+- [x] A25: Narrative Designer (idle-cultivation-narrative-designer)
+- [x] A26: Analytics Engineer (idle-cultivation-analytics-engineer)
+- [x] A27: Monetization Designer (idle-cultivation-monetization-designer)
+- [x] A28: Backend Engineer (idle-cultivation-backend-engineer)
+- [x] A29: Gameplay Programmer (idle-cultivation-gameplay-programmer)
+- [x] A30: Systems Designer (idle-cultivation-systems-designer)
 
 ## Skills relevantes
 - [x] B1: Listar skills disponíveis
@@ -65,6 +71,8 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] C25: Maestria de feras (bônus passivo por treino)
 - [x] C26: Onboarding guiado (bloqueio de ações por etapa)
 - [x] C27: Feedback visual de maestria (animação ao desbloquear)
+- [x] C28: Reencarnação (reset com multiplicador permanente)
+- [x] C29: Meditação (gasto de Qi para bônus passivo)
 
 ## Imagens (gerar + auditar)
 - [x] D1: Gerar ícones para mecânicas novas

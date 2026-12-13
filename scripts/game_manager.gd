@@ -62,6 +62,10 @@ var high_contrast: bool = false
 var text_scale: float = 1.0
 var colorblind_mode: String = "none"
 var breakthrough_mastery: int = 0
+var reincarnation_count: int = 0
+var reincarnation_multiplier: float = 1.0
+var meditation_level: int = 0
+var meditation_points: float = 0.0
 var onboarding_step: int = 0
 var onboarding_done: bool = false
 var qi_history: Array = []
@@ -453,6 +457,70 @@ func train_beast() -> bool:
 	qi -= cost
 	beast_training += 1
 	beast_bonus += 0.1
+	return true
+
+func can_reincarnate() -> bool:
+	if reincarnation_count >= 5:
+		return false
+	if prestige_count < 1:
+		return false
+	if realm_index != REALMS.size() - 1:
+		return false
+	return level >= int(REALMS[realm_index]["max_level"])
+
+func reincarnate() -> bool:
+	if not can_reincarnate():
+		return false
+	reincarnation_count += 1
+	reincarnation_multiplier += 0.5
+	# reset progress
+	qi = 0.0
+	realm_index = 0
+	level = 1
+	click_power = 1.0
+	passive_rate = 0.0
+	auto_click_rate = 0.0
+	disciples = 0
+	prestige_multiplier = 1.0
+	sect_multiplier = 1.0
+	achievement_multiplier = 1.0
+	achievement_bonus = 0.0
+	upgrades = {"click_power": 0, "passive_rate": 0, "sect_bonus": 0, "auto_clicker": 0, "offline_cap": 0, "tech_fireball": 0, "tech_sword_art": 0}
+	learned_skills = []
+	ascension_points = 0
+	prestige_tiers = {}
+	prestige_count = 0
+	beast_training = 0
+	beast_bonus = 1.0
+	guild_level = 0
+	guild_bonus = 1.0
+	max_realm_reached = 0
+	breakthrough_mastery = 0
+	technique_click_bonus = 0.0
+	technique_passive_bonus = 0.0
+	captured_monsters = []
+	dungeon_loot = []
+	materials = {"herb": 0, "stone": 0, "essence": 0}
+	pills = {"qi_pill": 0, "breakthrough_pill": 0}
+	learned_techniques = []
+	max_offline_hours = 8.0
+	mastery_changed.emit()
+	_check_achievements()
+	qi_changed.emit(qi)
+	realm_changed.emit(realm_index, level)
+	return true
+
+func can_meditate() -> bool:
+	return qi >= 50.0
+
+func meditate() -> bool:
+	if not can_meditate():
+		return false
+	qi -= 50.0
+	meditation_points += 1.0
+	meditation_level = int(meditation_points / 5.0)
+	_check_achievements()
+	qi_changed.emit(qi)
 	return true
 
 func toggle_theme() -> void:
