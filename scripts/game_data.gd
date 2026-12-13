@@ -105,6 +105,7 @@ const ICON_PATHS := {
 	"stats": "res://assets/images/icon_stats.png",
 	"daily_quest": "res://assets/images/icon_daily_quest.png",
 	"equipment": "res://assets/images/icon_equipment.png",
+	"achievement": "res://assets/images/icon_achievement.png",
 }
 
 const PRESTIGE_TIERS := {
@@ -120,6 +121,11 @@ const ACHIEVEMENTS := {
 	"first_disciple": {"disciples": 1},
 	"first_upgrade": {"upgrades": 1},
 	"ach_breakthrough": {"realm": 1},
+	"equipment_2": {"equipment": 2, "reward_qi": 100.0, "reward_stones": 2},
+	"beasts_5": {"beasts": 5, "reward_qi": 300.0},
+	"quests_3": {"quests": 3, "reward_qi": 200.0, "reward_mult": 0.1},
+	"stones_25": {"stones": 25, "reward_qi": 150.0},
+	"realm_12": {"realm": 12, "reward_qi": 500.0, "reward_mult": 0.2},
 }
 
 const SKILL_TREE := {

@@ -29,6 +29,8 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] A20: Atualizar agente Scout de Skills (idle-cultivation-skill-scout)
 - [x] A21: Criar agente Programador de Gameplay (idle-cultivation-gameplay-programmer)
 - [x] A22: Criar agente Designer de Sistemas (idle-cultivation-systems-designer)
+- [x] A23: Criar agente QA Tester (idle-cultivation-qa-tester)
+- [x] A24: Atualizar agente Audio Designer (idle-cultivation-audio-designer)
 
 ## Fase B — Skills relevantes
 
@@ -89,3 +91,4 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] I8: Gráfico de progresso ao longo do tempo
 - [x] I9: Missões diárias (daily quests)
 - [x] I10: Sistema de equipamentos/artefatos (equipment)
+- [x] I11: Sistema de conquistas (achievements)

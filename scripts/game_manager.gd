@@ -235,6 +235,9 @@ func hire_disciple() -> void:
 func _check_achievements() -> void:
 	_achievements.check_achievements()
 
+func achievement_progress(id: String) -> float:
+	return _achievements.achievement_progress(id)
+
 func can_prestige() -> bool:
 	return _progression.can_prestige()
 

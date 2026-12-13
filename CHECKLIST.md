@@ -28,6 +28,8 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] A20: Scout de Skills (idle-cultivation-skill-scout)
 - [x] A21: Programador de Gameplay (idle-cultivation-gameplay-programmer)
 - [x] A22: Designer de Sistemas (idle-cultivation-systems-designer)
+- [x] A23: QA Tester (idle-cultivation-qa-tester)
+- [x] A24: Audio Designer (idle-cultivation-audio-designer)
 
 ## Skills relevantes
 - [x] B1: Listar skills disponíveis
@@ -53,6 +55,7 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] C15: Gráfico de progresso ao longo do tempo (I8)
 - [x] C16: Missões diárias (daily quests)
 - [x] C17: Sistema de equipamentos/artefatos (equipment)
+- [x] C18: Sistema de conquistas (achievements)
 
 ## Imagens (gerar + auditar)
 - [x] D1: Gerar ícones para mecânicas novas

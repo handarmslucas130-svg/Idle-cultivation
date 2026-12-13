@@ -147,6 +147,7 @@ O coordenador para quando:
 - [x] M6: Eventos aleatórios (bônus temporário) — auto_service.gd
 - [x] M7: Missões diárias (daily quests) — quest_service.gd
 - [x] M8: Sistema de equipamentos/artefatos — equipment_service.gd
+- [x] M9: Sistema de conquistas — achievement_service.gd
 - [x] UI: tela de pedras espirituais + banner de evento no HUD
 - [x] 12 agentes de estúdio criados como skills
 - [x] Testes: 145 passam, 0 falham. Layout audit: 0 falhas.

@@ -77,3 +77,8 @@ Data: 2026-12-13.
 - Arquivo: assets/images/icon_equipment.png
 - Formato: PNG, RGBA, 128x128, transparência OK (13576/16384 px transparentes).
 - Auditoria: dimensões adequadas, sem texto, estilo coerente.
+
+## Achievements — icon_achievement.png
+- Arquivo: assets/images/icon_achievement.png
+- Formato: PNG, RGBA, 128x128, transparência OK (13242/16384 px transparentes).
+- Auditoria: dimensões adequadas, sem texto, estilo coerente.

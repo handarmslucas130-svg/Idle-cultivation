@@ -223,6 +223,7 @@ func _ready() -> void:
 	ok = _teste_progress_chart() and ok
 	ok = _teste_daily_quests() and ok
 	ok = _teste_equipment() and ok
+	ok = _teste_achievements() and ok
 
 	# cleanup
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH))
@@ -1049,6 +1050,23 @@ func _teste_equipment() -> bool:
 	ok = checar("slot vazio", GameManager.equipment_equipped_in("weapon") == "") and ok
 	ok = checar("click_power restaura", is_equal_approx(GameManager.click_power, before_cp2 - 2.0)) and ok
 	ok = checar("item volta ao inventario", GameManager.equipment_crafted_count("jade_sword") == 1) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_achievements() -> bool:
+	var ok := true
+	_limpar_estado()
+	GameManager.unlocked_achievements.clear()
+	GameManager.achievement_multiplier = 1.0
+	GameManager.achievement_bonus = 0.0
+	GameManager.qi = 0.0
+	# progress for qi_100 is 0 initially
+	ok = checar("progresso qi_100 inicia em 0", is_equal_approx(GameManager.achievement_progress("qi_100"), 0.0)) and ok
+	GameManager.add_qi(50.0)
+	ok = checar("progresso qi_100 apos 50", GameManager.achievement_progress("qi_100") > 0.0 and GameManager.achievement_progress("qi_100") < 1.0) and ok
+	GameManager.add_qi(50.0)
+	ok = checar("qi_100 desbloqueado", GameManager.unlocked_achievements.has("qi_100")) and ok
+	ok = checar("progresso qi_100 completo", is_equal_approx(GameManager.achievement_progress("qi_100"), 1.0)) and ok
 	_limpar_estado()
 	return ok
 
