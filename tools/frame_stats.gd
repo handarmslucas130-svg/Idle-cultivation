@@ -1,28 +1,63 @@
-extends SceneTree
+extends Node
 
-func _initialize() -> void:
-	var args := OS.get_cmdline_user_args()
-	var scene_path := args[0] if args.size() > 0 else "res://scenes/main.tscn"
-	var frames := int(args[1]) if args.size() > 1 else 600
-	var budget_ms := float(args[2]) if args.size() > 2 else 16.6
-	OS.low_processor_usage_mode_sleep_usec = 0
-	root.add_child(load(scene_path).instantiate())
-	for i in 60:
-		await process_frame
-	var ms := PackedFloat64Array()
-	var last := Time.get_ticks_usec()
-	for i in frames:
-		await process_frame
-		var now := Time.get_ticks_usec()
-		ms.append((now - last) / 1000.0)
-		last = now
-	ms.sort()
-	var avg := 0.0
-	for v in ms:
-		avg += v / ms.size()
-	var p95 := ms[int(ms.size() * 0.95)]
-	var p99 := ms[int(ms.size() * 0.99)]
-	var over := ms.size() - ms.bsearch(budget_ms, false)
-	print("FRAME avg=%.2fms p95=%.2fms p99=%.2fms max=%.2fms over_budget=%d/%d"
-			% [avg, p95, p99, ms[-1], over, ms.size()])
-	quit(1 if p95 > budget_ms else 0)
+## Frame stats tool. Attach to a Label or run as --script.
+## Measures wall-clock intervals between _process() callbacks.
+## Target: < 16.67 ms per frame at 60 FPS.
+
+const WINDOW_SIZE := 120
+const BUDGET_MS := 16.67
+
+var samples_usec: Array[int] = []
+var previous_usec: int = -1
+var refresh_elapsed: float = 0.0
+var min_ms: float = 9999.0
+var max_ms: float = 0.0
+var total_ms: float = 0.0
+var frame_count: int = 0
+
+func _process(delta: float) -> void:
+	var now_usec := Time.get_ticks_usec()
+
+	if previous_usec >= 0:
+		var interval := now_usec - previous_usec
+		samples_usec.append(interval)
+		if samples_usec.size() > WINDOW_SIZE:
+			samples_usec.pop_front()
+
+		var ms := interval / 1000.0
+		if ms < min_ms:
+			min_ms = ms
+		if ms > max_ms:
+			max_ms = ms
+		total_ms += ms
+		frame_count += 1
+
+	previous_usec = now_usec
+	refresh_elapsed += delta
+
+	if refresh_elapsed < 0.5 or samples_usec.is_empty():
+		return
+	refresh_elapsed = 0.0
+
+	var total_usec := 0
+	for s in samples_usec:
+		total_usec += s
+	var avg_ms := float(total_usec) / samples_usec.size() / 1000.0
+	var observed_fps := 1000.0 / avg_ms if avg_ms > 0.0 else 0.0
+
+	var report := "=== Frame Stats ===\n"
+	report += "Observed FPS: %.1f\n" % observed_fps
+	report += "Engine FPS: %d\n" % Engine.get_frames_per_second()
+	report += "TIME_PROCESS: %.2f ms\n" % (Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0)
+	report += "Avg frame: %.2f ms\n" % avg_ms
+	report += "Min frame: %.2f ms\n" % min_ms
+	report += "Max frame: %.2f ms\n" % max_ms
+	report += "Budget: %.2f ms\n" % BUDGET_MS
+	report += "Over budget: %s\n" % ("YES" if max_ms > BUDGET_MS else "NO")
+	report += "Frames sampled: %d\n" % frame_count
+	report += "=================="
+
+	print(report)
+
+	if self is Label:
+		text = report
