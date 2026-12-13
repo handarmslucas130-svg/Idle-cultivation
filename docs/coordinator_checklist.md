@@ -58,18 +58,18 @@ O coordenador só para quando todos os itens não bloqueados estiverem concluíd
 ## Fase 4 — Dívida estrutural
 
 ### T-004: Tradução en/pt de verdade
-- Status: concluída (infraestrutura: CSV 50+ chaves, project.godot, apply_locale, settings, radial_menu, cenas, HUD). Testes passam.
+- Status: concluída (infraestrutura + cobertura: settings, sect, dungeon, mentor, monster_capture, radial_menu, HUD). Testes passam.
 - Problema: GameManager.locale salvo mas nunca lido. Nenhum .translation, nenhuma tr().
 - Aceitação: arquivo de tradução com chaves, locale aplicado na init e ao trocar.
 - Esforço: alto (~30+ strings por tela).
 - Risco: toca quase toda cena. Fazer em duas etapas: infraestrutura, depois telas.
 
 ### Melhoria de áudio
-- Controle de volume por bus (Music, SFX, Ambience, UI, Voice).
-- Fade in/out entre telas.
-- Música contínua (não reiniciar ao trocar de tela).
-- Converter músicas de WAV para Ogg Vorbis.
-- Controle de mudo global.
+- [x] Controle de volume por bus (Music, SFX, Ambience, UI, Voice) — settings.gd + SaveManager.
+- [x] Fade in/out entre telas — AudioManager._fade_out/_fade_in.
+- [x] Música contínua (não reiniciar ao trocar de tela) — play_music verifica stream.
+- [ ] Converter músicas de WAV para Ogg Vorbis — pendente (assets).
+- [x] Controle de mudo global — set_bus_mute no settings.
 
 ### Testes
 - Cobertura de rebind com conflito (parcial).
