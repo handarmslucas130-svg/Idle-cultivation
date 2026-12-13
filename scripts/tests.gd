@@ -65,6 +65,8 @@ func _limpar_estado() -> void:
 	GameManager.equipped = {"weapon": "", "armor": "", "ring": "", "amulet": ""}
 	GameManager.max_realm_reached = 0
 	GameManager.breakthrough_mastery = 0
+	GameManager.onboarding_step = 0
+	GameManager.onboarding_done = false
 	GameManager._event_cooldown = 100000.0
 
 func _ready() -> void:
@@ -217,6 +219,7 @@ func _ready() -> void:
 	ok = _teste_migracao_edge() and ok
 	ok = _teste_desconto_prestigio() and ok
 	ok = _teste_beast_mastery() and ok
+	ok = _teste_onboarding() and ok
 	ok = _teste_regressao_economia() and ok
 	ok = _teste_recompensa_diaria() and ok
 	ok = _teste_acerto_critico() and ok
@@ -1291,6 +1294,22 @@ func _teste_regressao_economia() -> bool:
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH + ".bak"))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH + ".tmp"))
+	_limpar_estado()
+	return ok
+
+func _teste_onboarding() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("onboarding inicia em 0", GameManager.onboarding_step == 0) and ok
+	ok = checar("onboarding nao concluido", not GameManager.onboarding_done) and ok
+	GameManager.cultivate_click()
+	ok = checar("cultivar avanca para 1", GameManager.onboarding_step == 1) and ok
+	# persistence
+	var data := GameManager.capture_state()
+	_limpar_estado()
+	GameManager.apply_state(data)
+	ok = checar("onboarding_step persiste", GameManager.onboarding_step == 1) and ok
+	ok = checar("onboarding_done persiste", GameManager.onboarding_done == false) and ok
 	_limpar_estado()
 	return ok
 

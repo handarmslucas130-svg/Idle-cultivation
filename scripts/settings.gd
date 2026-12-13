@@ -26,6 +26,9 @@ func _ready() -> void:
 	_build_accessibility_section()
 	InputManager._define_actions()
 	back_button.grab_focus()
+	if not GameManager.onboarding_done and GameManager.onboarding_step == 4:
+		GameManager.onboarding_done = true
+		GameManager.onboarding_step = 5
 	UIHelper.style_button(back_button)
 
 func _setup_audio_buses() -> void:

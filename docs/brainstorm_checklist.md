@@ -5,7 +5,7 @@ Ideias de alto valor levantadas em 2026-12-13. Marcar [x] ao concluir.
 - [x] Persistência de maestria e prestígio em save (SAVE_VERSION 3 + migração)
 - [x] Tela de Maestrias (mastery.tscn)
 - [x] Equilíbrio de economia (desconto de upgrade por prestígio)
-- [ ] Onboarding guiado (destacar botões, bloquear ações)
+- [x] Onboarding guiado (destacar botões, bloquear ações)
 - [ ] Feedback visual de maestria (animação ao desbloquear)
 - [x] Testes de regressão de economia (simular 1 hora offline)
 - [x] Acessibilidade avançada (escala de texto, alto contraste, modo daltônico)

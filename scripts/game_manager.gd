@@ -61,6 +61,8 @@ var high_contrast: bool = false
 var text_scale: float = 1.0
 var colorblind_mode: String = "none"
 var breakthrough_mastery: int = 0
+var onboarding_step: int = 0
+var onboarding_done: bool = false
 var qi_history: Array = []
 var best_qi: float = 0.0
 var best_realm: int = 0
@@ -173,6 +175,27 @@ func add_qi(amount: float) -> void:
 
 func cultivate_click() -> void:
 	_helper.cultivate_click()
+	if not onboarding_done and onboarding_step == 0:
+		onboarding_step = 1
+
+func onboarding_advance_to(step: int) -> void:
+	if onboarding_done:
+		return
+	onboarding_step = step
+	if onboarding_step >= 5:
+		onboarding_done = true
+		onboarding_step = 5
+
+func onboarding_expected_action() -> String:
+	if onboarding_done:
+		return ""
+	match onboarding_step:
+		0: return "cultivate"
+		1: return "level_up"
+		2: return "breakthrough"
+		3: return "upgrades"
+		4: return "settings"
+		_: return ""
 
 func realm_stage_name() -> String:
 	return _progression.realm_stage_name()
@@ -184,13 +207,25 @@ func can_level_up() -> bool:
 	return _progression.can_level_up()
 
 func level_up() -> bool:
-	return _progression.level_up()
+	var ok := _progression.level_up()
+	if ok and not onboarding_done and onboarding_step == 1:
+		onboarding_step = 2
+		if onboarding_step >= 5:
+			onboarding_done = true
+			onboarding_step = 5
+	return ok
 
 func can_breakthrough() -> bool:
 	return _progression.can_breakthrough()
 
 func breakthrough() -> bool:
-	return _progression.breakthrough()
+	var ok := _progression.breakthrough()
+	if ok and not onboarding_done and onboarding_step == 2:
+		onboarding_step = 3
+		if onboarding_step >= 5:
+			onboarding_done = true
+			onboarding_step = 5
+	return ok
 
 func upgrade_cost(upgrade_id: String) -> float:
 	return _economy.upgrade_cost(upgrade_id)
@@ -199,7 +234,13 @@ func can_upgrade(upgrade_id: String) -> bool:
 	return _economy.can_upgrade(upgrade_id)
 
 func purchase_upgrade(upgrade_id: String) -> bool:
-	return _economy.purchase_upgrade(upgrade_id)
+	var ok := _economy.purchase_upgrade(upgrade_id)
+	if ok and not onboarding_done and onboarding_step == 3:
+		onboarding_step = 4
+		if onboarding_step >= 5:
+			onboarding_done = true
+			onboarding_step = 5
+	return ok
 
 func _apply_upgrade(upgrade_id: String) -> void:
 	_economy._apply_upgrade(upgrade_id)

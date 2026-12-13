@@ -36,6 +36,8 @@ func capture_state() -> Dictionary:
 		"high_contrast": gm.high_contrast,
 		"text_scale": gm.text_scale,
 		"colorblind_mode": gm.colorblind_mode,
+		"onboarding_step": gm.onboarding_step,
+		"onboarding_done": gm.onboarding_done,
 		"qi_history": gm.qi_history,
 		"unlocked_achievements": gm.unlocked_achievements.duplicate(),
 		"best_qi": gm.best_qi,
@@ -115,6 +117,8 @@ func apply_state(data: Dictionary) -> void:
 	gm.high_contrast = bool(data.get("high_contrast", false))
 	gm.text_scale = float(data.get("text_scale", 1.0))
 	gm.colorblind_mode = str(data.get("colorblind_mode", "none"))
+	gm.onboarding_step = int(data.get("onboarding_step", 0))
+	gm.onboarding_done = bool(data.get("onboarding_done", false))
 	gm.qi_history = data.get("qi_history", []).duplicate()
 	gm.unlocked_achievements = data.get("unlocked_achievements", []).duplicate()
 	gm.best_qi = float(data.get("best_qi", 0.0))

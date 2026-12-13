@@ -1,6 +1,7 @@
 extends Control
 
 var radial_menu: Control
+var onboarding_label: Label
 var click_player: AudioStreamPlayer
 var levelup_player: AudioStreamPlayer
 var breakthrough_player: AudioStreamPlayer
@@ -10,6 +11,7 @@ var _hit_stop_id := 0
 func _ready() -> void:
 	_apply_screen_orientation()
 	_setup_audio()
+	_setup_onboarding_label()
 	_setup_radial_menu()
 
 func _setup_radial_menu() -> void:
@@ -46,7 +48,36 @@ func _setup_audio() -> void:
 	AudioManager.play_music("main_music")
 
 
+func _setup_onboarding_label() -> void:
+	onboarding_label = Label.new()
+	onboarding_label.text = ""
+	onboarding_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	onboarding_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	onboarding_label.anchor_left = 0.0
+	onboarding_label.anchor_right = 1.0
+	onboarding_label.offset_left = 8
+	onboarding_label.offset_right = -8
+	onboarding_label.offset_top = 8
+	onboarding_label.offset_bottom = 48
+	add_child(onboarding_label)
+	_update_onboarding_label()
+	GameManager.qi_changed.connect(func(_q): _update_onboarding_label())
+
+func _update_onboarding_label() -> void:
+	if onboarding_label == null:
+		return
+	if GameManager.onboarding_done:
+		onboarding_label.text = ""
+		return
+	var expected := GameManager.onboarding_expected_action()
+	onboarding_label.text = "Onboarding: do '%s'" % expected
+
 func _on_radial_option(id: StringName) -> void:
+	if not GameManager.onboarding_done:
+		var expected := GameManager.onboarding_expected_action()
+		if expected != "" and String(id) != expected:
+			return
+		_update_onboarding_label()
 	match id:
 		&"cultivate":
 			click_player.play()
