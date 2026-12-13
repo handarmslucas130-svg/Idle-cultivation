@@ -1,0 +1,57 @@
+key,en,pt
+MENU_CULTIVATE,Cultivate,Cultivar
+MENU_LEVEL_UP,Level Up,Subir de Nível
+MENU_BREAKTHROUGH,Breakthrough,Avanço
+MENU_PRESTIGE,Prestige,Prestígio
+MENU_TOURNAMENT,Tournament,Torneio
+MENU_RUINS,Ruins,Ruínas
+MENU_SHOP,Shop,Loja
+MENU_PILL,Pill,Pílula
+MENU_LIBRARY,Library,Biblioteca
+MENU_DUNGEON,Dungeon,Masmorra
+MENU_CAPTURE,Capture,Capturar
+MENU_SETTINGS,Settings,Configurações
+MENU_REALM_PATH,Realm Path,Caminho dos Reinos
+MENU_BACK,Back,Voltar
+LABEL_QI,Qi,Qi
+LABEL_REALM,Realm,Reino
+LABEL_LEVEL,Level,Nível
+LABEL_COST,Cost,Custo
+LABEL_REWARD,Reward,Recompensa
+LABEL_RESULT,Result,Resultado
+LABEL_MATERIALS,Materials,Materiais
+LABEL_PILLS,Pills,Pílulas
+LABEL_TECHNIQUES,Techniques,Técnicas
+LABEL_DISCIPLES,Disciples,Discípulos
+LABEL_ACHIEVEMENTS,Achievements,Conquistas
+LABEL_GUILD,Guild,Guilda
+LABEL_BEASTS,Beasts,Feras
+LABEL_UPGRADES,Upgrades,Melhorias
+LABEL_OFFLINE_GAIN,Offline Gain,Ganho Offline
+BTN_RUN_DUNGEON,Run Dungeon,Explorar Masmorra
+BTN_CAPTURE,Capture,Capturar
+BTN_TALK,Talk,Conversar
+BTN_BUY,Buy,Comprar
+BTN_CRAFT,Craft,Criar
+BTN_USE,Use,Usar
+BTN_LEARN,Learn,Aprender
+BTN_JOIN,Join,Entrar
+BTN_UPGRADE,Upgrade,Melhorar
+SCREEN_DUNGEON,Dungeon,Masmorra
+SCREEN_CAPTURE,Monster Capture,Captura de Monstros
+SCREEN_MENTOR,Mentor,Mentor
+SCREEN_UPGRADES,Upgrades,Melhorias
+SCREEN_SHOP,Shop,Loja
+SCREEN_LIBRARY,Library,Biblioteca
+SCREEN_SETTINGS,Settings,Configurações
+SCREEN_REALM_PATH,Realm Path,Caminho dos Reinos
+SETTINGS_LANGUAGE,Language,Idioma
+SETTINGS_SCREEN_SHAKE,Screen Shake,Tremor de Tela
+SETTINGS_HAPTICS,Haptics,Vibração
+SETTINGS_FLOATING_TEXT,Floating Text,Texto Flutuante
+SETTINGS_REDUCE_MOTION,Reduce Motion,Reduzir Movimento
+SETTINGS_AUTO_SAVE,Auto Save,Auto-Salvar
+SETTINGS_AUTO_MODE,Auto Mode,Modo Automático
+MSG_NO_QI,Not enough Qi,Qi insuficiente
+MSG_SUCCESS,Success,Sucesso
+MSG_FAILED,Failed,Falhou

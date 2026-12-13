@@ -42,7 +42,7 @@ size_flags_horizontal = 3
 
 [node name="Title" type="Label" parent="Scroll/VBox"]
 layout_mode = 2
-text = "Library"
+text = "SCREEN_LIBRARY"
 horizontal_alignment = 1
 
 [node name="List" type="VBoxContainer" parent="Scroll/VBox"]
@@ -51,4 +51,4 @@ size_flags_vertical = 3
 
 [node name="BackButton" type="Button" parent="Scroll/VBox"]
 layout_mode = 2
-text = "Back"
+text = "MENU_BACK"

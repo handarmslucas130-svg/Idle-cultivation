@@ -83,6 +83,7 @@ func apply_state(data: Dictionary) -> void:
 	gm.technique_passive_bonus = float(data.get("technique_passive_bonus", 0.0))
 	gm.tournament_cooldown = float(data.get("tournament_cooldown", 0.0))
 	gm.locale = str(data.get("locale", "en"))
+	gm.apply_locale()
 	gm.current_slot = int(data.get("current_slot", 0))
 	gm.screen_shake_enabled = bool(data.get("screen_shake_enabled", true))
 	gm.haptics_enabled = bool(data.get("haptics_enabled", true))

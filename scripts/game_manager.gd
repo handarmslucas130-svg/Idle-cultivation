@@ -101,6 +101,7 @@ func _ready() -> void:
 	_auto = AutoService.new(self)
 	_achievements = AchievementService.new(self)
 	_helper = HelperService.new(self)
+	apply_locale()
 
 func icon_path(key: String) -> String:
 	return _helper.icon_path(key)
@@ -191,6 +192,9 @@ func can_prestige() -> bool:
 
 func prestige() -> bool:
 	return _progression.prestige()
+
+func apply_locale() -> void:
+	TranslationServer.set_locale(locale)
 
 func capture_state() -> Dictionary:
 	return _state.capture_state()

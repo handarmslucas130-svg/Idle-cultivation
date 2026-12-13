@@ -138,7 +138,7 @@ func _switch_slot(slot: int) -> void:
 func _build_locale_buttons() -> void:
 	var hb := HBoxContainer.new()
 	var lbl := Label.new()
-	lbl.text = "Locale"
+	lbl.text = tr("SETTINGS_LANGUAGE")
 	lbl.custom_minimum_size.x = 160
 	hb.add_child(lbl)
 	for loc in ["en", "pt"]:
@@ -152,23 +152,24 @@ func _build_locale_buttons() -> void:
 
 func _switch_locale(loc: String) -> void:
 	GameManager.locale = loc
+	GameManager.apply_locale()
 	SaveManager.save_now()
-	status_label.text = "Locale set to " + loc
+	status_label.text = tr("MSG_SUCCESS")
 
 func _build_option_toggles() -> void:
 	var options := [
-		{"key": "screen_shake_enabled", "label": "Screen Shake"},
-		{"key": "haptics_enabled", "label": "Haptic Feedback"},
-		{"key": "floating_text_enabled", "label": "Floating Numbers"},
-		{"key": "reduce_motion", "label": "Reduce Motion"},
-		{"key": "auto_save_enabled", "label": "Auto Save"},
-		{"key": "show_offline_gain", "label": "Show Offline Gain"},
-		{"key": "auto_mode_enabled", "label": "Auto Mode"},
-		{"key": "auto_click_enabled", "label": "Auto Click"},
-		{"key": "auto_upgrade_enabled", "label": "Auto Upgrade"},
-		{"key": "auto_breakthrough_enabled", "label": "Auto Breakthrough"},
-		{"key": "auto_prestige_enabled", "label": "Auto Prestige"},
-		{"key": "auto_dungeon_enabled", "label": "Auto Dungeon"},
+		{"key": "screen_shake_enabled", "label": tr("SETTINGS_SCREEN_SHAKE")},
+		{"key": "haptics_enabled", "label": tr("SETTINGS_HAPTICS")},
+		{"key": "floating_text_enabled", "label": tr("SETTINGS_FLOATING_TEXT")},
+		{"key": "reduce_motion", "label": tr("SETTINGS_REDUCE_MOTION")},
+		{"key": "auto_save_enabled", "label": tr("SETTINGS_AUTO_SAVE")},
+		{"key": "show_offline_gain", "label": tr("LABEL_OFFLINE_GAIN")},
+		{"key": "auto_mode_enabled", "label": tr("SETTINGS_AUTO_MODE")},
+		{"key": "auto_click_enabled", "label": tr("MENU_CULTIVATE")},
+		{"key": "auto_upgrade_enabled", "label": tr("LABEL_UPGRADES")},
+		{"key": "auto_breakthrough_enabled", "label": tr("MENU_BREAKTHROUGH")},
+		{"key": "auto_prestige_enabled", "label": tr("MENU_PRESTIGE")},
+		{"key": "auto_dungeon_enabled", "label": tr("SCREEN_DUNGEON")},
 	]
 	for opt in options:
 		var hb := HBoxContainer.new()

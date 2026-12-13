@@ -62,7 +62,7 @@ text = "Beasts: 0"
 
 [node name="CaptureBeastButton" type="Button" parent="Scroll/VBox"]
 layout_mode = 2
-text = "Capture Beast"
+text = "MENU_CAPTURE"
 
 [node name="GuildLabel" type="Label" parent="Scroll/VBox"]
 layout_mode = 2
@@ -85,4 +85,4 @@ layout_mode = 2
 
 [node name="BackButton" type="Button" parent="Scroll/VBox"]
 layout_mode = 2
-text = "Back"
+text = "MENU_BACK"
