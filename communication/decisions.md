@@ -97,6 +97,17 @@ Estado: `vigente`, `substituída por D-0NN`, `proposta`, `recusada`.
   SQL ou conta de usuário sem pedido.
 - **Motivo:** o design doc define single-player como escopo.
 
+## D-015 — Resultado primeiro, cobrança depois
+
+- **Data:** 2026-12-13
+- **Estado:** vigente
+- **Decisão:** ação com resultado mostra o texto antes de mudar o Qi. `tournament_preview()` e
+  `ruins_preview(roll)` calculam sem efeito colateral. O menu mostra, espera 0,8 s e aplica com
+  `tournament()` ou `explore_ruins(roll)`.
+- **Motivo:** sem isso o jogador vê o número mudar sem saber por quê, e perde a noção do custo.
+- **Consequência:** a ação tem dois passos. Quem chamar só `tournament()` continua funcionando;
+  a prévia não muda Qi, recarga, fera nem técnica, e o teste prova isso.
+
 ## D-014 — Uma origem só de arte
 
 - **Data:** 2026-12-13

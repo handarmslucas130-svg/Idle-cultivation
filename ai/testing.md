@@ -4,7 +4,7 @@
 Provar que a mudança funciona, ou dizer que não provou.
 
 ## Ferramentas que já existem
-- `scenes/tests.tscn` + `scripts/tests.gd` — teste de fumaça e de regra: 25 checagens,
+- `scenes/tests.tscn` + `scripts/tests.gd` — teste de fumaça e de regra: 34 checagens,
   incluindo taxa passiva única e offline igual ao online.
 - `tools/save_roundtrip_test.gd` — ida e volta do save.
 - `tools/audit_bindings.gd` — ação de InputMap sem uso.
@@ -25,6 +25,9 @@ dos slots 0 e 1, prestígio, conquista de Qi, pagamento do mentor e uma taxa pas
 `passive_per_second()` comparada com a conta à mão e com o ganho de 1 h lido do save.
 Prova de mutação: voltar a fórmula antiga no offline quebra 3 checagens e a suíte sai com
 código 1.
+
+A T-005 somou 9 checagens: a prévia de torneio e de ruína anuncia recompensa, não mexe no Qi,
+o torneio paga exatamente o que anunciou, a recarga diz 60 s, e ruína sem Qi diz o motivo.
 
 `tools/save_roundtrip_test.gd` cobre: escrita atômica, `.bak` e queda para o `.bak` com JSON
 quebrado.
