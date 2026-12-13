@@ -4,7 +4,7 @@
 Provar que a mudança funciona, ou dizer que não provou.
 
 ## Ferramentas que já existem
-- `scenes/tests.tscn` + `scripts/tests.gd` — teste de fumaça e de regra: 39 checagens,
+- `scenes/tests.tscn` + `scripts/tests.gd` — teste de fumaça e de regra: 42 checagens,
   incluindo taxa passiva única e offline igual ao online.
 - `tools/save_roundtrip_test.gd` — ida e volta do save.
 - `tools/audit_bindings.gd` — ação de InputMap sem uso.
@@ -36,6 +36,9 @@ automático e disparam o torneio: o texto da recompensa aparece com o Qi parado,
 depois, a linha de recarga contém "60", e a altura do HUD não muda com um texto longo.
 Prova de mutação: tirar a espera de 0,8 s quebra 3 checagens; tirar o número da linha de
 recarga quebra 2.
+
+O prestígio ganhou 3 checagens: feras e bônus de volta a zero, guilda em zero, técnicas
+esquecidas. Prova de mutação: apagar os resets novos derruba exatamente essas 3.
 
 `tools/save_roundtrip_test.gd` cobre: escrita atômica, `.bak` e queda para o `.bak` com JSON
 quebrado.

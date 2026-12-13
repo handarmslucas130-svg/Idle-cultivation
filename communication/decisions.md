@@ -97,6 +97,18 @@ Estado: `vigente`, `substituída por D-0NN`, `proposta`, `recusada`.
   SQL ou conta de usuário sem pedido.
 - **Motivo:** o design doc define single-player como escopo.
 
+## D-017 — Prestígio zera tudo que o Qi comprou
+
+- **Data:** 2026-12-13
+- **Estado:** vigente
+- **Decisão:** `prestige()` zera Qi, reino, nível, discípulos, upgrades, feras e o bônus de
+  fera, guilda e o bônus de guilda, técnicas aprendidas e os dois bônus de técnica. Só crescem
+  os multiplicadores de prestígio e de memória, e as conquistas ficam.
+- **Motivo:** antes, feras, guilda e técnicas sobreviviam ao prestígio. O jogador perdia
+  discípulos e upgrades comprados com Qi, mas ficava com bônus comprados com o mesmo Qi.
+- **Prova:** 3 checagens em `scripts/tests.gd`. Apagar os resets novos derruba as 3 e a suíte
+  sai com código 1.
+
 ## D-016 — Ícone de botão só onde o botão tem ícone
 
 - **Data:** 2026-12-13

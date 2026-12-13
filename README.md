@@ -51,7 +51,7 @@ godot --headless --path . --script res://tools/layout_audit.gd
 
 | Comando | O que verifica | Saída boa |
 |---|---|---|
-| `scenes/tests.tscn` | 39 checagens: regras, save, offline, torneio, ruínas, HUD, rebind, slot, prestígio, mentor | `TESTS ok — 39 passou, 0 falhou` |
+| `scenes/tests.tscn` | 42 checagens: regras, save, offline, torneio, ruínas, HUD, rebind, slot, prestígio, mentor | `TESTS ok — 42 passou, 0 falhou` |
 | `tools/save_roundtrip_test.gd` | ida e volta do save, `.bak` e recuperação | `SAVE_ROUNDTRIP ok` |
 | `tools/layout_audit.gd` | enquadramento das telas em 1080x1920, 1920x1080 e 720x1280 | `TOTAL_FALHAS=0` |
 
