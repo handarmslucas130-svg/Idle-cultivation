@@ -22,8 +22,21 @@ biblioteca (aprender e recusar repetido), dungeon e captura de monstro.
 `tools/save_roundtrip_test.gd` cobre: escrita atômica, `.bak` e queda para o `.bak` com JSON
 quebrado.
 
+Cobertura de T-003, em 2026-12-13:
+
+- Rebind recusa tecla já usada e não altera a ação; aceita tecla livre e guarda.
+- Troca de slot: grava 111 no slot 0 e 222 no 1, lê de volta e confere isolamento.
+- Prestígio: libera no fim do caminho, zera Qi, volta a reino 1 nível 1, dobra o
+  multiplicador, conta uma vez, zera discípulos e é recusado sem requisito.
+- Conquista: Qi 100 abre `qi_100` e `first_click`, soma multiplicador e não soma duas vezes.
+- Mentor: não paga antes da meta, entrega ao atingir 150 e credita 50 de Qi.
+
+O resumo final conta cada verificação: `TESTS ok — N passou, M falhou`. Falha tem nome.
+Prova de que o teste reprova: dobrar o multiplicador de prestígio para 3, ou aceitar
+rebind em conflito, gera `FALHOU: ...` e sai com 1.
+
 ## Lacunas reais
-- Sem teste para rebind com conflito, troca de slot, prestígio, conquista e mentor.
+- Sem teste para a rotação de tela e para a área segura em aparelho real.
 - O CI roda os dois testes desde 2026-12-13, mas a execução nunca foi vista. Ver B-006.
 - O CI não roda em `pull_request`: só em `push` para `main`.
 - `save_roundtrip_test.gd` deixa 3 objetos e 1 recurso vazando no fim. `saver.free()` falta.
@@ -35,14 +48,21 @@ o layout sem GPU, então dá para medir onde cada controle cai.
 
 ```
 godot --headless --path . --script res://tools/layout_audit.gd
+godot --headless --path . --script res://tools/layout_audit.gd -- --size=1920x1080
 ```
 
-Instancia as 11 telas em 1080x1920 e acusa: controle fora da tela, controle com tamanho zero,
+Roda em três tamanhos: 1080x1920 (retrato), 1920x1080 (paisagem, quando o jogador gira a
+tela) e 720x1280 (aparelho pequeno). `--size=WxH` testa um só. O auditor desliga o
+`stretch` do projeto, senão a tela virtual vira 3413x1920 em paisagem e a medida perde o
+sentido.
+
+Instancia as 11 telas e acusa: controle fora da tela, controle com tamanho zero,
 controle maior que o pai, texto maior que o próprio retângulo, alvo de toque menor que 88 px e
 fonte menor que 28 px. Conteúdo dentro de `ScrollContainer` é ignorado nos dois primeiros testes,
 porque rolar é o comportamento correto. Sai com 1 quando acha falha.
 
-Estado em 2026-12-13: 11 telas, 348 controles, 0 falhas, fonte 60 px.
+Estado em 2026-12-13: 11 telas nos 3 tamanhos, 0 falhas, fonte 60 px. `sect` e `upgrades`
+entraram em `ScrollContainer` porque o conteúdo passava da altura em paisagem e em 720x1280.
 
 O auditor precisa das imagens importadas. Num clone sem `.godot` ele acusa 6 falhas falsas e
 sai com 1. Sempre rode `godot --headless --path . --import` antes. O job `test` do CI faz isso.

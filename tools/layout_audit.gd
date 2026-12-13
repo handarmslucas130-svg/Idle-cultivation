@@ -1,15 +1,16 @@
 extends SceneTree
 ## Mede o enquadramento das telas sem GPU.
 ##
-## Instancia cada tela em 1080x1920 e procura: controle fora da tela, tamanho
-## zero, texto maior que o próprio retângulo, alvo de toque pequeno e fonte
-## pequena. Conteúdo dentro de ScrollContainer é ignorado nesses dois primeiros
-## testes, porque rolar é o comportamento correto.
+## Instancia cada tela em várias resoluções e procura: controle fora da tela,
+## tamanho zero, texto maior que o próprio retângulo, alvo de toque pequeno e
+## fonte pequena. Conteúdo dentro de ScrollContainer é ignorado nesses dois
+## primeiros testes, porque rolar é o comportamento correto.
 ##
 ## Uso: godot --headless --path . --script res://tools/layout_audit.gd
+##      godot --headless --path . --script res://tools/layout_audit.gd -- --size=1920x1080
 
-const LARGURA := 1080
-const ALTURA := 1920
+## Retrato, paisagem e aparelho pequeno. O jogo gira a tela.
+const TAMANHOS := [Vector2i(1080, 1920), Vector2i(1920, 1080), Vector2i(720, 1280)]
 const TOQUE_MIN := 88.0
 const FONTE_MIN := 28
 
@@ -27,22 +28,37 @@ const TELAS := [
 	"res://scenes/settings.tscn",
 ]
 
-var tela := Rect2(0, 0, LARGURA, ALTURA)
+var tela := Rect2(0, 0, 1080, 1920)
 var total_falhas := 0
 var controles := 0
 
 func _initialize() -> void:
 	await process_frame
-	get_root().size = Vector2i(LARGURA, ALTURA)
-	await process_frame
-	print("viewport: ", tela.size)
-	for caminho in TELAS:
-		if not ResourceLoader.exists(caminho):
-			print("[pular] %s nao existe" % caminho)
-			continue
-		await auditar(caminho)
+	var tamanhos := _tamanhos_do_argumento()
+	# Sem isso o stretch do projeto transforma 1920x1080 em 3413x1920 de tela virtual
+	# e a medida deixa de ser em pixel de tela.
+	get_root().content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
+	for tamanho in tamanhos:
+		tela = Rect2(0, 0, tamanho.x, tamanho.y)
+		get_root().size = tamanho
+		await process_frame
+		await process_frame
+		print("=== viewport %dx%d" % [tamanho.x, tamanho.y])
+		for caminho in TELAS:
+			if not ResourceLoader.exists(caminho):
+				print("[pular] %s nao existe" % caminho)
+				continue
+			await auditar(caminho)
 	print("TOTAL_FALHAS=%d" % total_falhas)
 	quit(0 if total_falhas == 0 else 1)
+
+func _tamanhos_do_argumento() -> Array:
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--size="):
+			var partes := arg.trim_prefix("--size=").split("x")
+			if partes.size() == 2:
+				return [Vector2i(int(partes[0]), int(partes[1]))]
+	return TAMANHOS
 
 func auditar(caminho: String) -> void:
 	var cena: PackedScene = load(caminho)
@@ -58,7 +74,8 @@ func auditar(caminho: String) -> void:
 	controles = 0
 	var achados: Array[String] = []
 	_medir(raiz, achados, false)
-	print("--- %s | controles=%d | falhas=%d" % [caminho.get_file(), controles, achados.size()])
+	print("--- %s | %dx%d | controles=%d | falhas=%d" % [
+		caminho.get_file(), int(tela.size.x), int(tela.size.y), controles, achados.size()])
 	for linha in achados:
 		print("    ", linha)
 	total_falhas += achados.size()

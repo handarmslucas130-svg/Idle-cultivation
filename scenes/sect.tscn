@@ -21,7 +21,7 @@ grow_vertical = 2
 expand_mode = 1
 stretch_mode = 6
 
-[node name="VBox" type="VBoxContainer" parent="."]
+[node name="Scroll" type="ScrollContainer" parent="."]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -34,51 +34,55 @@ offset_right = 220.0
 offset_bottom = 220.0
 grow_horizontal = 2
 grow_vertical = 2
+horizontal_scroll_mode = 0
 
-[node name="DisciplesLabel" type="Label" parent="VBox"]
+[node name="VBox" type="VBoxContainer" parent="Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DisciplesLabel" type="Label" parent="Scroll/VBox"]
 layout_mode = 2
 text = "Disciples: 0"
 
-[node name="PassiveLabel" type="Label" parent="VBox"]
+[node name="PassiveLabel" type="Label" parent="Scroll/VBox"]
 layout_mode = 2
 text = "Passive gain: 0"
 
-[node name="CostLabel" type="Label" parent="VBox"]
+[node name="CostLabel" type="Label" parent="Scroll/VBox"]
 layout_mode = 2
 text = "Hire cost: 0"
 
-[node name="HireButton" type="Button" parent="VBox"]
+[node name="HireButton" type="Button" parent="Scroll/VBox"]
 layout_mode = 2
 text = "Hire Disciple"
 
-[node name="BeastLabel" type="Label" parent="VBox"]
+[node name="BeastLabel" type="Label" parent="Scroll/VBox"]
 layout_mode = 2
 text = "Beasts: 0"
 
-[node name="CaptureBeastButton" type="Button" parent="VBox"]
+[node name="CaptureBeastButton" type="Button" parent="Scroll/VBox"]
 layout_mode = 2
 text = "Capture Beast"
 
-[node name="GuildLabel" type="Label" parent="VBox"]
+[node name="GuildLabel" type="Label" parent="Scroll/VBox"]
 layout_mode = 2
 text = "Guild: None"
 
-[node name="JoinGuildButton" type="Button" parent="VBox"]
+[node name="JoinGuildButton" type="Button" parent="Scroll/VBox"]
 layout_mode = 2
 text = "Join Guild"
 
-[node name="UpgradeGuildButton" type="Button" parent="VBox"]
+[node name="UpgradeGuildButton" type="Button" parent="Scroll/VBox"]
 layout_mode = 2
 text = "Upgrade Guild"
 
-[node name="SectUpgradesTitle" type="Label" parent="VBox"]
+[node name="SectUpgradesTitle" type="Label" parent="Scroll/VBox"]
 layout_mode = 2
 text = "Sect Upgrades"
 
-[node name="SectUpgradesList" type="VBoxContainer" parent="VBox"]
+[node name="SectUpgradesList" type="VBoxContainer" parent="Scroll/VBox"]
 layout_mode = 2
-size_flags_vertical = 3
 
-[node name="BackButton" type="Button" parent="VBox"]
+[node name="BackButton" type="Button" parent="Scroll/VBox"]
 layout_mode = 2
 text = "Back"

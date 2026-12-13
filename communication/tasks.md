@@ -18,7 +18,7 @@ Fonte única do trabalho. Base: estado real do repositório em 2026-12-13.
 |---|---|---|---|
 | T-001 | README de instalação, controle e build | 09 | aberta |
 | T-002 | CI roda testes antes do export | 08 | aguarda CI |
-| T-003 | Cobrir rebind, slot, prestígio, conquista e mentor | 06 | aberta |
+| T-003 | Cobrir rebind, slot, prestígio, conquista e mentor | 06 | concluída |
 | T-004 | Tradução en/pt de verdade | 03 | aberta |
 | T-005 | Resultado visível para Tournament e Ruins | 03 | aberta |
 | T-006 | Corrigir ganho offline inconsistente | 05 | aguarda T-003 |
@@ -50,7 +50,9 @@ Fonte única do trabalho. Base: estado real do repositório em 2026-12-13.
   4. Conteúdo maior que a tela dentro de `ScrollContainer`.
 - **Feito em 2026-12-13:** tema criado; três cenas reorganizadas; botões de locale e slot com
   96x96; dois ícones de upgrade que faltavam no mapa; `load_image_texture` recusa caminho vazio.
-- **Prova:** `tools/layout_audit.gd` deu 11 telas, 348 controles, `TOTAL_FALHAS=0`, exit 0.
+- **Prova:** `tools/layout_audit.gd` deu `TOTAL_FALHAS=0` em 1080x1920, 1920x1080 e 720x1280.
+- **Feito depois:** o auditor passou a testar paisagem e aparelho pequeno. `sect` e `upgrades`
+  estouravam a altura e ganharam `ScrollContainer`.
   `tests.tscn` = `TESTS ok`; `save_roundtrip` = `SAVE_ROUNDTRIP ok`.
 - **Não verificado:** não vi as telas desenhadas. Sem GPU e sem X nesta VM a captura volta nula.
   Falta abrir no editor e olhar.
@@ -101,6 +103,12 @@ Fonte única do trabalho. Base: estado real do repositório em 2026-12-13.
   5. Cada caso isola o estado (salvar e restaurar ou resetar `GameManager`).
   6. Resumo final com contagem de passou e falhou.
 - **Depende de:** nada.
+- **Feito em 2026-12-13:** os 5 casos entraram em `scripts/tests.gd`, com `checar()` que
+  conta e nomeia a falha. A suíte antiga virou a verificação "suite anterior".
+- **Prova:** `TESTS ok — 22 passou, 0 falhou`, exit 0.
+- **Prova de que reprova:** multiplicador de prestígio trocado para 3 →
+  `FALHOU: prestigio dobra o multiplicador`, exit 1. Rebind aceitando conflito →
+  `FALHOU: rebind recusa tecla ja usada`, exit 1. Feito em cópia em `/tmp`, já removida.
 
 ## T-004 — Tradução en/pt de verdade
 

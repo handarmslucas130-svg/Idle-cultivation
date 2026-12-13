@@ -1,30 +1,30 @@
 extends Control
 
 @onready var bg: TextureRect = $BG
-@onready var disciples_label: Label = $VBox/DisciplesLabel
-@onready var passive_label: Label = $VBox/PassiveLabel
-@onready var cost_label: Label = $VBox/CostLabel
-@onready var hire_button: Button = $VBox/HireButton
-@onready var beast_label: Label = $VBox/BeastLabel
-@onready var capture_beast_button: Button = $VBox/CaptureBeastButton
-@onready var guild_label: Label = $VBox/GuildLabel
-@onready var join_guild_button: Button = $VBox/JoinGuildButton
-@onready var upgrade_guild_button: Button = $VBox/UpgradeGuildButton
-@onready var sect_upgrades_list: VBoxContainer = $VBox/SectUpgradesList
-@onready var back_button: Button = $VBox/BackButton
+@onready var disciples_label: Label = $Scroll/VBox/DisciplesLabel
+@onready var passive_label: Label = $Scroll/VBox/PassiveLabel
+@onready var cost_label: Label = $Scroll/VBox/CostLabel
+@onready var hire_button: Button = $Scroll/VBox/HireButton
+@onready var beast_label: Label = $Scroll/VBox/BeastLabel
+@onready var capture_beast_button: Button = $Scroll/VBox/CaptureBeastButton
+@onready var guild_label: Label = $Scroll/VBox/GuildLabel
+@onready var join_guild_button: Button = $Scroll/VBox/JoinGuildButton
+@onready var upgrade_guild_button: Button = $Scroll/VBox/UpgradeGuildButton
+@onready var sect_upgrades_list: VBoxContainer = $Scroll/VBox/SectUpgradesList
+@onready var back_button: Button = $Scroll/VBox/BackButton
 
 func _ready() -> void:
 	bg.texture = GameManager.load_image_texture("res://assets/images/sect_bg.jpg")
 	back_button.pressed.connect(func(): ScreenStack.pop())
-	UIHelper.apply_safe_area(self, $VBox)
+	UIHelper.apply_safe_area(self, $Scroll)
 	for lbl in [disciples_label, passive_label, cost_label, beast_label, guild_label]:
 		lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_style_button(back_button)
-	_style_button(hire_button)
-	_style_button(capture_beast_button)
-	_style_button(join_guild_button)
-	_style_button(upgrade_guild_button)
+	UIHelper.style_button(back_button)
+	UIHelper.style_button(hire_button)
+	UIHelper.style_button(capture_beast_button)
+	UIHelper.style_button(join_guild_button)
+	UIHelper.style_button(upgrade_guild_button)
 	hire_button.pressed.connect(_on_hire)
 	capture_beast_button.pressed.connect(_on_capture_beast)
 	join_guild_button.pressed.connect(_on_join_guild)
@@ -69,7 +69,7 @@ func _build_sect_upgrades() -> void:
 			func(): _buy(id),
 			not GameManager.can_upgrade(id)
 		)
-		_style_button(row_data[1])
+		UIHelper.style_button(row_data[1])
 		sect_upgrades_list.add_child(row_data[0])
 
 func _buy(id: String) -> void:
@@ -118,19 +118,3 @@ func _on_upgrade_guild() -> void:
 	else:
 		AudioManager.play_error()
 	_refresh()
-func _style_button(b: Button) -> void:
-	var tex := GameManager.load_image_texture("res://assets/images/button_base.jpg")
-	if tex == null:
-		return
-	var normal := StyleBoxTexture.new()
-	normal.texture = tex
-	var hover := StyleBoxTexture.new()
-	hover.texture = tex
-	hover.modulate_color = Color(1.1, 1.1, 1.1)
-	var pressed := StyleBoxTexture.new()
-	pressed.texture = tex
-	pressed.modulate_color = Color(0.8, 0.8, 0.8)
-	b.add_theme_stylebox_override("normal", normal)
-	b.add_theme_stylebox_override("hover", hover)
-	b.add_theme_stylebox_override("pressed", pressed)
-	b.add_theme_constant_override("icon_max_width", 24)

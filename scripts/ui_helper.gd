@@ -18,6 +18,22 @@ static func apply_safe_area(root: Control, container: Control) -> void:
 	container.offset_right -= int((win.end.x - inner.end.x) * to_ui.x)
 	container.offset_bottom -= int((win.end.y - inner.end.y) * to_ui.y)
 
+static func style_button(b: Button) -> void:
+	var tex := GameManager.load_image_texture("res://assets/images/button_base.jpg")
+	if tex == null:
+		return
+	var normal := StyleBoxTexture.new()
+	normal.texture = tex
+	var hover := StyleBoxTexture.new()
+	hover.texture = tex
+	hover.modulate_color = Color(1.1, 1.1, 1.1)
+	var pressed := StyleBoxTexture.new()
+	pressed.texture = tex
+	pressed.modulate_color = Color(0.8, 0.8, 0.8)
+	b.add_theme_stylebox_override("normal", normal)
+	b.add_theme_stylebox_override("hover", hover)
+	b.add_theme_stylebox_override("pressed", pressed)
+
 static func focus_first_button(container: Node) -> void:
 	for no in container.get_children():
 		var achado := _first_button(no)
