@@ -6,7 +6,7 @@ Ideias de alto valor levantadas em 2026-12-13. Marcar [x] ao concluir.
 - [x] Tela de Maestrias (mastery.tscn)
 - [x] Equilíbrio de economia (desconto de upgrade por prestígio)
 - [x] Onboarding guiado (destacar botões, bloquear ações)
-- [ ] Feedback visual de maestria (animação ao desbloquear)
+- [x] Feedback visual de maestria (animação ao desbloquear)
 - [x] Testes de regressão de economia (simular 1 hora offline)
 - [x] Acessibilidade avançada (escala de texto, alto contraste, modo daltônico)
 - [x] Localização completa (tr() + CSV en/pt)

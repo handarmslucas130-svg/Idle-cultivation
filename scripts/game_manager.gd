@@ -13,6 +13,7 @@ const EquipmentService = preload("res://scripts/equipment_service.gd")
 const GameData = preload("res://scripts/game_data.gd")
 
 signal qi_changed(qi: float)
+signal mastery_changed()
 signal realm_changed(realm_index: int, level: int)
 signal upgrade_purchased(upgrade_id: String)
 signal disciple_hired(disciple_id: String)

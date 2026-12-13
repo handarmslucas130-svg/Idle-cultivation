@@ -64,6 +64,7 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] C24: Desconto de upgrade por prestígio (economia)
 - [x] C25: Maestria de feras (bônus passivo por treino)
 - [x] C26: Onboarding guiado (bloqueio de ações por etapa)
+- [x] C27: Feedback visual de maestria (animação ao desbloquear)
 
 ## Imagens (gerar + auditar)
 - [x] D1: Gerar ícones para mecânicas novas

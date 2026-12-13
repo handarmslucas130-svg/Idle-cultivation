@@ -220,6 +220,7 @@ func _ready() -> void:
 	ok = _teste_desconto_prestigio() and ok
 	ok = _teste_beast_mastery() and ok
 	ok = _teste_onboarding() and ok
+	ok = _teste_mastery_signal() and ok
 	ok = _teste_regressao_economia() and ok
 	ok = _teste_recompensa_diaria() and ok
 	ok = _teste_acerto_critico() and ok
@@ -1310,6 +1311,24 @@ func _teste_onboarding() -> bool:
 	GameManager.apply_state(data)
 	ok = checar("onboarding_step persiste", GameManager.onboarding_step == 1) and ok
 	ok = checar("onboarding_done persiste", GameManager.onboarding_done == false) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_mastery_signal() -> bool:
+	var ok := true
+	_limpar_estado()
+	GameManager.qi = 10000.0
+	GameManager.level = 13
+	GameManager.realm_index = 0
+	GameManager.breakthrough_chance = 1.0
+	var emitted := [false]
+	var cb := func(): emitted[0] = true
+	GameManager.mastery_changed.connect(cb)
+	var bt_ok := GameManager.breakthrough()
+	ok = checar("breakthrough bem-sucedido", bt_ok) and ok
+	ok = checar("sinal mastery_changed emitido", emitted[0]) and ok
+	ok = checar("breakthrough_mastery incrementado", GameManager.breakthrough_mastery == 1) and ok
+	GameManager.mastery_changed.disconnect(cb)
 	_limpar_estado()
 	return ok
 

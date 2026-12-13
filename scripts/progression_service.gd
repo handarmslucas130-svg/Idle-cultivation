@@ -53,6 +53,7 @@ func breakthrough() -> bool:
 		gm.prestige_multiplier *= 1.5
 	gm.level = 1
 	gm.breakthrough_mastery += 1
+	gm.mastery_changed.emit()
 	gm.breakthrough_chance = 0.3
 	gm._check_achievements()
 	gm.realm_changed.emit(gm.realm_index, gm.level)
@@ -68,6 +69,7 @@ func prestige() -> bool:
 	if not can_prestige():
 		return false
 	gm.prestige_count += 1
+	gm.mastery_changed.emit()
 	gm.ascension_points += 1
 	gm.prestige_multiplier *= 2.0
 	gm.memory_multiplier += 0.25

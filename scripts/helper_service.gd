@@ -47,6 +47,7 @@ func add_qi(amount: float) -> void:
 		gm.best_realm = gm.realm_index
 	if gm.realm_index > gm.max_realm_reached:
 		gm.max_realm_reached = gm.realm_index
+		gm.mastery_changed.emit()
 	gm._check_achievements()
 	gm.qi_changed.emit(gm.qi)
 
