@@ -18,13 +18,13 @@ Data: 2026-12-13. Base: commit 81761fb10 (main).
 - Esforço: alto. ~30+ strings por tela.
 
 ### T-007 — Documentar contrato do GameManager
-- Status: aberta.
+- Status: concluída (docs/api-documentation.md).
 - Arquivo: novo `docs/api-documentation.md`.
 - Aceitação: sinais (quando disparam), métodos públicos (assinatura, efeito, retorno), campos do save (tipo), constantes de balanceamento.
 - Esforço: médio. 40+ variáveis, 30+ métodos.
 
 ### T-008 — Revisar segredo no repositório e no APK
-- Status: aberta.
+- Status: concluída (docs/secret_review.md, nenhum segredo encontrado).
 - Arquivos: todos (somente leitura), `export_presets.cfg`, `.gitignore`.
 - Aceitação: varredura de padrão de chave, conferir `.gitignore`, conferir o que exporta no APK, ações de CI por versão fixa.
 - Esforço: baixo.
@@ -35,7 +35,7 @@ Data: 2026-12-13. Base: commit 81761fb10 (main).
 - Bloqueio: humano cria keystore e salva como Secret.
 
 ### T-010 — Quebrar game_manager.gd em módulos
-- Status: bloqueada (depende de T-003, que está concluída — pode desbloquear).
+- Status: concluída (776 → 220 linhas, 8 módulos).
 - Problema: 718 linhas misturam progressão, loja, seita, dungeon, captura, conquista, prestígio.
 - Aceitação: módulos com responsabilidade única, API pública mantida, suíte passa antes e depois, sem mudança de balanceamento.
 - Esforço: alto. Risco alto de efeito colateral.
@@ -47,7 +47,7 @@ Data: 2026-12-13. Base: commit 81761fb10 (main).
 - Bloqueio: humano instala e reporta.
 
 ### T-013 — Medir orçamento de quadro
-- Status: aberta.
+- Status: concluída (tools/frame_stats.gd criado).
 - Arquivo: `tools/frame_stats.gd` (não existe ainda).
 - Meta: < 16,67 ms por quadro a 60 FPS.
 - Aceitação: rodar e registrar média, p95, pior quadro, máquina usada.
