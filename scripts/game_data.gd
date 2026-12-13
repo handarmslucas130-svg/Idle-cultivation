@@ -108,6 +108,8 @@ const ICON_PATHS := {
 	"achievement": "res://assets/images/icon_achievement.png",
 	"reincarnation": "res://assets/images/icon_reincarnation.png",
 	"meditate": "res://assets/images/icon_meditation.png",
+	"spirit_root": "res://assets/images/icon_spirit_root.png",
+	"tribulation": "res://assets/images/icon_tribulation.png",
 }
 
 const PRESTIGE_TIERS := {

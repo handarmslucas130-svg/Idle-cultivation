@@ -73,6 +73,8 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] C27: Feedback visual de maestria (animação ao desbloquear)
 - [x] C28: Reencarnação (reset com multiplicador permanente)
 - [x] C29: Meditação (gasto de Qi para bônus passivo)
+- [x] C30: Raiz espiritual (escolha de elemento)
+- [x] C31: Tribulação (desafio com multiplicador)
 
 ## Imagens (gerar + auditar)
 - [x] D1: Gerar ícones para mecânicas novas

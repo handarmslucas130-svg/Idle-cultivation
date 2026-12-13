@@ -33,3 +33,5 @@ Ideias de alto valor levantadas em 2026-12-13. Marcar [x] ao concluir.
 - [x] Recompensa diária (daily reward)
 - [x] Reencarnação (reincarnation): reset de progresso com multiplicador permanente
 - [x] Meditação (meditation): gasto de Qi para bônus passivo permanente
+- [x] Raiz espiritual (spirit root): escolha de elemento com bônus
+- [x] Tribulação (tribulation): desafio com multiplicador

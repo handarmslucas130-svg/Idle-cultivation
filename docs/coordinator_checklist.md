@@ -159,6 +159,8 @@ O coordenador para quando:
 - [x] M18: Feedback visual de maestria (animação ao desbloquear) — mastery.gd + game_manager signal
 - [x] M19: Reencarnação — game_manager.gd + helper_service.gd + state/save v4
 - [x] M20: Meditação — game_manager.gd + helper_service.gd
+- [x] M21: Raiz espiritual — game_manager.gd
+- [x] M22: Tribulação — game_manager.gd + helper_service.gd
 - [x] UI: tela de pedras espirituais + banner de evento no HUD
 - [x] 12 agentes de estúdio criados como skills
 - [x] Testes: 145 passam, 0 falham. Layout audit: 0 falhas.

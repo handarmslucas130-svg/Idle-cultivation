@@ -69,6 +69,9 @@ func _limpar_estado() -> void:
 	GameManager.reincarnation_multiplier = 1.0
 	GameManager.meditation_level = 0
 	GameManager.meditation_points = 0.0
+	GameManager.spirit_root = "none"
+	GameManager.tribulation_count = 0
+	GameManager.tribulation_multiplier = 1.0
 	GameManager.onboarding_step = 0
 	GameManager.onboarding_done = false
 	GameManager._event_cooldown = 100000.0
@@ -227,6 +230,8 @@ func _ready() -> void:
 	ok = _teste_mastery_signal() and ok
 	ok = _teste_reincarnation() and ok
 	ok = _teste_meditation() and ok
+	ok = _teste_spirit_root() and ok
+	ok = _teste_tribulation() and ok
 	ok = _teste_regressao_economia() and ok
 	ok = _teste_recompensa_diaria() and ok
 	ok = _teste_acerto_critico() and ok
@@ -1177,7 +1182,7 @@ func _teste_migracao_v2() -> bool:
 	SaveManager.save_atomic(SaveManager.SAVE_PATH, v2_data)
 	var loaded := SaveManager.load_save(SaveManager.SAVE_PATH)
 	ok = checar("migracao v2 carrega", not loaded.is_empty()) and ok
-	ok = checar("migracao v2 versao 4", int(loaded.get("version", 0)) == 4) and ok
+	ok = checar("migracao v2 versao 5", int(loaded.get("version", 0)) == 5) and ok
 	ok = checar("migracao v2 breakthrough_mastery", loaded.has("breakthrough_mastery")) and ok
 	# cleanup
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH))
@@ -1210,7 +1215,7 @@ func _teste_migracao_edge() -> bool:
 	SaveManager.save_atomic(SaveManager.SAVE_PATH, v1_data)
 	var loaded := SaveManager.load_save(SaveManager.SAVE_PATH)
 	ok = checar("edge v1 carrega", not loaded.is_empty()) and ok
-	ok = checar("edge v1 versao 4", int(loaded.get("version", 0)) == 4) and ok
+	ok = checar("edge v1 versao 5", int(loaded.get("version", 0)) == 5) and ok
 	ok = checar("edge v1 tem materials", loaded.has("materials")) and ok
 	ok = checar("edge v1 tem breakthrough_mastery", loaded.has("breakthrough_mastery")) and ok
 	# future version returns empty
@@ -1367,6 +1372,30 @@ func _teste_meditation() -> bool:
 	ok = checar("meditacao bem-sucedida", GameManager.meditate()) and ok
 	ok = checar("pontos aumentaram", GameManager.meditation_points > pts_before) and ok
 	ok = checar("qi descontado", GameManager.qi == 50.0) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_spirit_root() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("root inicial none", GameManager.spirit_root == "none") and ok
+	ok = checar("escolhe root valido", GameManager.choose_spirit_root("fire")) and ok
+	ok = checar("root definido", GameManager.spirit_root == "fire") and ok
+	ok = checar("nao troca root", not GameManager.choose_spirit_root("water")) and ok
+	ok = checar("root invalido", not GameManager.choose_spirit_root("invalid")) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_tribulation() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao tribula sem qi", not GameManager.can_tribulation()) and ok
+	GameManager.qi = 1000.0
+	ok = checar("pode tribular", GameManager.can_tribulation()) and ok
+	var before := GameManager.tribulation_count
+	var res := GameManager.tribulation()
+	ok = checar("tribulation incrementa contador", GameManager.tribulation_count == before + 1) and ok
+	ok = checar("tribulation retorna bool", typeof(res) == TYPE_BOOL) and ok
 	_limpar_estado()
 	return ok
 

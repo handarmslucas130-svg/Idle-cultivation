@@ -66,6 +66,9 @@ var reincarnation_count: int = 0
 var reincarnation_multiplier: float = 1.0
 var meditation_level: int = 0
 var meditation_points: float = 0.0
+var spirit_root: String = "none"
+var tribulation_count: int = 0
+var tribulation_multiplier: float = 1.0
 var onboarding_step: int = 0
 var onboarding_done: bool = false
 var qi_history: Array = []
@@ -522,6 +525,45 @@ func meditate() -> bool:
 	_check_achievements()
 	qi_changed.emit(qi)
 	return true
+
+func choose_spirit_root(root_id: String) -> bool:
+	if spirit_root != "none":
+		return false
+	var roots := ["wood", "fire", "water", "earth", "metal"]
+	if not roots.has(root_id):
+		return false
+	spirit_root = root_id
+	match root_id:
+		"wood":
+			passive_rate += 1.0
+		"fire":
+			critical_chance += 0.05
+		"water":
+			combo_cap += 2
+		"earth":
+			click_power += 1.0
+		"metal":
+			prestige_multiplier += 0.1
+	mastery_changed.emit()
+	return true
+
+func can_tribulation() -> bool:
+	return qi >= 500.0 * pow(2.0, tribulation_count)
+
+func tribulation() -> bool:
+	if not can_tribulation():
+		return false
+	var cost := 500.0 * pow(2.0, tribulation_count)
+	qi -= cost
+	tribulation_count += 1
+	if randf() < 0.7:
+		tribulation_multiplier += 0.25
+		_check_achievements()
+		qi_changed.emit(qi)
+		return true
+	_check_achievements()
+	qi_changed.emit(qi)
+	return false
 
 func toggle_theme() -> void:
 	theme_mode = "light" if theme_mode == "dark" else "dark"

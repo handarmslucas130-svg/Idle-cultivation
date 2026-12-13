@@ -37,6 +37,9 @@ func capture_state() -> Dictionary:
 		"reincarnation_multiplier": gm.reincarnation_multiplier,
 		"meditation_level": gm.meditation_level,
 		"meditation_points": gm.meditation_points,
+		"spirit_root": gm.spirit_root,
+		"tribulation_count": gm.tribulation_count,
+		"tribulation_multiplier": gm.tribulation_multiplier,
 		"high_contrast": gm.high_contrast,
 		"text_scale": gm.text_scale,
 		"colorblind_mode": gm.colorblind_mode,
@@ -122,6 +125,9 @@ func apply_state(data: Dictionary) -> void:
 	gm.reincarnation_multiplier = float(data.get("reincarnation_multiplier", 1.0))
 	gm.meditation_level = int(data.get("meditation_level", 0))
 	gm.meditation_points = float(data.get("meditation_points", 0.0))
+	gm.spirit_root = str(data.get("spirit_root", "none"))
+	gm.tribulation_count = int(data.get("tribulation_count", 0))
+	gm.tribulation_multiplier = float(data.get("tribulation_multiplier", 1.0))
 	gm.high_contrast = bool(data.get("high_contrast", false))
 	gm.text_scale = float(data.get("text_scale", 1.0))
 	gm.colorblind_mode = str(data.get("colorblind_mode", "none"))
