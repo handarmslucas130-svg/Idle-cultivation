@@ -20,7 +20,7 @@ Fonte única do trabalho. Base: estado real do repositório em 2026-12-13.
 | T-002 | CI roda testes antes do export | 08 | aguarda CI |
 | T-003 | Cobrir rebind, slot, prestígio, conquista e mentor | 06 | concluída |
 | T-004 | Tradução en/pt de verdade | 03 | aberta |
-| T-005 | Resultado visível para Tournament e Ruins | 03 | aberta |
+| T-005 | Resultado visível para Tournament e Ruins | 03 | concluída |
 | T-006 | Corrigir ganho offline inconsistente | 05 | concluída |
 | T-007 | Documentar contrato do `GameManager` | 09 | aberta |
 | T-008 | Revisar segredo no repositório e no APK | 07 | aberta |
@@ -141,6 +141,14 @@ Fonte única do trabalho. Base: estado real do repositório em 2026-12-13.
   3. Recompensa aparece antes de o Qi mudar na tela.
   4. Bloqueado por gameplay, não por ausência de tela.
 - **Depende de:** nada.
+- **Feito em 2026-12-13:** `tournament_preview()` e `ruins_preview(roll)` devolvem um dicionário
+  com ok, motivo, recompensa e texto. O menu radial mostra a linha, espera 0,8 s e só então
+  chama `tournament()` ou `explore_ruins(roll)`. O HUD ganhou a linha "Tournament: wait N s".
+- **Prova, lida em execução:** com Qi 2000, a tela escreve "Tournament win: +500 Qi" e o Qi
+  continua 2000; 1,2 s depois o Qi vira 2500 e a recarga 59,6 s. Segundo clique em recarga
+  mostra "wait 60 s before the next bout". Ruins mostra "ruin beast, passive x1.05" antes do
+  Qi sair de 1000 para 900.
+- **Limite:** o headless não desenha. A cor e o lugar da linha só se confirmam na tela.
 
 ## T-006 — Corrigir ganho offline inconsistente
 
