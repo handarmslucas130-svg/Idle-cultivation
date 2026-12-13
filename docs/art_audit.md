@@ -67,3 +67,8 @@ Data: 2026-12-13.
 - Formato: PNG, RGB, 1392x752, sem transparência (OK para background).
 - Aplicado em: zones, skill_tree, prestige_tiers, beast_training, progress_chart, spiritual_stones, stats, tutorial.
 - Auditoria: dimensões adequadas para 16:9, sem texto, sem personagens, estilo coerente.
+
+## Daily Quests — icon_daily_quest.png
+- Arquivo: assets/images/icon_daily_quest.png
+- Formato: PNG, RGBA, 128x128, transparência OK (12514/16384 px transparentes).
+- Auditoria: dimensões adequadas, sem texto, estilo coerente.

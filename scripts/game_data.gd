@@ -103,6 +103,7 @@ const ICON_PATHS := {
 	"spiritual_stone": "res://assets/images/icon_spiritual_stone.png",
 	"random_event": "res://assets/images/icon_random_event.png",
 	"stats": "res://assets/images/icon_stats.png",
+	"daily_quest": "res://assets/images/icon_daily_quest.png",
 }
 
 const PRESTIGE_TIERS := {

@@ -8,6 +8,7 @@ const AutoService = preload("res://scripts/auto_service.gd")
 const AchievementService = preload("res://scripts/achievement_service.gd")
 const HelperService = preload("res://scripts/helper_service.gd")
 const DailyService = preload("res://scripts/daily_service.gd")
+const QuestService = preload("res://scripts/quest_service.gd")
 const GameData = preload("res://scripts/game_data.gd")
 
 signal qi_changed(qi: float)
@@ -111,6 +112,11 @@ var event_multiplier: float = 1.0
 var event_interval: float = 120.0
 var _event_cooldown: float = 60.0
 
+# Daily quests
+var quest_day: int = 0
+var quest_progress: Dictionary = {}
+var quest_claimed: Array = []
+
 var _passive_timer: float = 0.0
 
 var _economy: EconomyService
@@ -121,6 +127,7 @@ var _auto: AutoService
 var _achievements: AchievementService
 var _helper: HelperService
 var _daily: DailyService
+var _quest: QuestService
 
 var _texture_cache: Dictionary = {}
 
@@ -133,6 +140,7 @@ func _ready() -> void:
 	_achievements = AchievementService.new(self)
 	_helper = HelperService.new(self)
 	_daily = DailyService.new(self)
+	_quest = QuestService.new(self)
 	apply_locale()
 
 func icon_path(key: String) -> String:
@@ -286,6 +294,21 @@ func can_claim_daily() -> bool:
 
 func claim_daily_reward() -> float:
 	return _daily.claim_daily_reward()
+
+func quest_defs() -> Array:
+	return _quest.quest_defs()
+
+func quest_progress_value(id: String) -> int:
+	return _quest.progress(id)
+
+func quest_is_complete(id: String) -> bool:
+	return _quest.is_complete(id)
+
+func quest_claim(id: String) -> bool:
+	return _quest.claim(id)
+
+func quest_add_progress(type: String, amount: int) -> void:
+	_quest.add_progress(type, amount)
 
 func unlock_skill(id: String) -> bool:
 	if learned_skills.has(id):

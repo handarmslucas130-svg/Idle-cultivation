@@ -57,6 +57,9 @@ func _limpar_estado() -> void:
 	GameManager.qi_history = []
 	GameManager.total_clicks = 0
 	GameManager.total_qi_earned = 0.0
+	GameManager.quest_day = 0
+	GameManager.quest_progress = {}
+	GameManager.quest_claimed = []
 	GameManager.max_realm_reached = 0
 	GameManager._event_cooldown = 100000.0
 
@@ -216,6 +219,7 @@ func _ready() -> void:
 	ok = _teste_beast_training() and ok
 	ok = _teste_theme() and ok
 	ok = _teste_progress_chart() and ok
+	ok = _teste_daily_quests() and ok
 
 	# cleanup
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH))
@@ -974,6 +978,37 @@ func _teste_recompensa_diaria() -> bool:
 	# preview amount
 	GameManager.daily_streak = 4
 	ok = checar("preview do proximo dia", is_equal_approx(GameManager.daily_reward_amount(), 1000.0)) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_daily_quests() -> bool:
+	var ok := true
+	_limpar_estado()
+	# ensure today's quests generated
+	var defs := GameManager.quest_defs()
+	ok = checar("gera 3 quests", defs.size() == 3) and ok
+	# progress tracking via add_progress
+	var q0: String = String(defs[0]["id"])
+	GameManager.quest_add_progress(String(defs[0]["type"]), int(defs[0]["target"]))
+	ok = checar("quest completa apos progresso", GameManager.quest_is_complete(q0)) and ok
+	# claim grants reward
+	var before_qi := GameManager.qi
+	var before_stones := GameManager.spiritual_stones
+	ok = checar("claim concede recompensa", GameManager.quest_claim(q0)) and ok
+	ok = checar("qi aumentou", GameManager.qi > before_qi) and ok
+	ok = checar("pedras aumentaram", GameManager.spiritual_stones > before_stones) and ok
+	# cannot claim twice
+	ok = checar("nao resgata duas vezes", not GameManager.quest_claim(q0)) and ok
+	# hook: cultivate_click increments clicks quest
+	_limpar_estado()
+	var click_quest_id := ""
+	for q in GameManager.quest_defs():
+		if String(q["type"]) == "clicks":
+			click_quest_id = String(q["id"])
+	GameManager.click_power = 10.0
+	GameManager.combo_cap = 0
+	GameManager.cultivate_click()
+	ok = checar("clique incrementa quest de clicks", GameManager.quest_progress_value(click_quest_id) >= 1) and ok
 	_limpar_estado()
 	return ok
 

@@ -18,6 +18,11 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] A10: Build/Release (idle-cultivation-build)
 - [x] A11: UX (idle-cultivation-ux)
 - [x] A12: Economia (idle-cultivation-economy)
+- [x] A13: Narrativa (idle-cultivation-narrative-designer)
+- [x] A14: Analytics (idle-cultivation-analytics-engineer)
+- [x] A15: Monetização (idle-cultivation-monetization-designer)
+- [x] A16: Backend (idle-cultivation-backend-engineer)
+- [x] A17: Acessibilidade (idle-cultivation-accessibility-specialist)
 
 ## Skills relevantes
 - [x] B1: Listar skills disponíveis
@@ -41,6 +46,7 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] C13: Treinamento de feras (evolução) (I4)
 - [x] C14: Tema escuro/claro (I5)
 - [x] C15: Gráfico de progresso ao longo do tempo (I8)
+- [x] C16: Missões diárias (daily quests)
 
 ## Imagens (gerar + auditar)
 - [x] D1: Gerar ícones para mecânicas novas

@@ -19,6 +19,11 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] A10: Criar agente Build/Release (idle-cultivation-build)
 - [x] A11: Criar agente UX (idle-cultivation-ux)
 - [x] A12: Criar agente Economia (idle-cultivation-economy)
+- [x] A13: Criar agente Narrativa (idle-cultivation-narrative-designer)
+- [x] A14: Criar agente Analytics (idle-cultivation-analytics-engineer)
+- [x] A15: Criar agente Monetização (idle-cultivation-monetization-designer)
+- [x] A16: Criar agente Backend (idle-cultivation-backend-engineer)
+- [x] A17: Criar agente Acessibilidade (idle-cultivation-accessibility-specialist)
 
 ## Fase B — Skills relevantes
 
@@ -77,3 +82,4 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] I6: Onboarding/tutorial
 - [x] I7: Estatísticas do jogador
 - [x] I8: Gráfico de progresso ao longo do tempo
+- [x] I9: Missões diárias (daily quests)

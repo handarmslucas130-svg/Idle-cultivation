@@ -38,6 +38,8 @@ func passive_per_second() -> float:
 func add_qi(amount: float) -> void:
 	gm.qi += amount
 	gm.total_qi_earned += amount
+	if amount > 0.0:
+		gm.quest_add_progress("earn_qi", int(amount))
 	gm.record_qi_history()
 	if gm.qi > gm.best_qi:
 		gm.best_qi = gm.qi
@@ -49,6 +51,7 @@ func add_qi(amount: float) -> void:
 
 func cultivate_click() -> void:
 	gm.total_clicks += 1
+	gm.quest_add_progress("clicks", 1)
 	gm.combo_count = min(gm.combo_count + 1, gm.combo_cap)
 	gm.combo_timer = gm.combo_window
 	var combo_mult := 1.0 + float(gm.combo_count) * 0.1
@@ -77,6 +80,7 @@ func hire_disciple() -> void:
 	if gm.qi >= cost:
 		gm.qi -= cost
 		gm.disciples += 1
+		gm.quest_add_progress("disciples", 1)
 		gm._check_achievements()
 		gm.disciple_hired.emit("disciple")
 		gm.qi_changed.emit(gm.qi)
