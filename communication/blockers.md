@@ -7,7 +7,6 @@ O que impede o trabalho agora. Um bloqueio tem dono e tem o que precisa acontece
 | B-002 | Sem `gh` e sem token do GitHub | humano / 08 | T-002, T-014, todo PR |
 | B-003 | Sem keystore de release | humano | T-009 |
 | B-004 | Sem aparelho Android e sem SDK | humano / 04 | T-011 |
-| B-005 | Apagar `imagens/` exige autorização | humano | T-012 |
 | B-006 | Sem leitura de log do GitHub Actions | humano / 08 | T-002, T-009 |
 | B-007 | `keytar` não carrega: sem libsecret e sem D-Bus | humano / 09 | nenhuma aberta; afeta cofre do OmniRoute |
 
@@ -34,12 +33,13 @@ O que impede o trabalho agora. Um bloqueio tem dono e tem o que precisa acontece
 - **Efeito:** não testo toque, safe area, haptics nem save após matar o app.
 - **Para resolver:** instalar o APK do CI em aparelho real e colar o resultado aqui.
 
-## B-005 — Apagar `imagens/` exige autorização
+### B-005 — `imagens/` duplicada (resolvido em 2026-12-13)
 
-- **Fato:** `imagens/` tem 3,6 MB e 56 arquivos que duplicam `assets/images/` (4,0 MB).
-- **Efeito:** T-012 parada.
-- **Para resolver:** humano autoriza remover `imagens/`, ou decide manter como acervo de origem.
-- **Nota:** o Git guarda o histórico, mas a remoção ainda precisa de pedido explícito.
+- **Fato:** 53 imagens de `imagens/` eram idênticas, por hash, às de `assets/images/`. Nenhuma
+  exclusiva, e nada no código citava `imagens/`.
+- **Prova:** comparação SHA-256: 53 iguais, 0 sem par.
+- **Resolvido:** o usuário pediu para decidir o destino. As 53 imagens saíram do Git e do disco.
+  Os três documentos foram para `docs/art/` e apontam para `assets/images/`. Ver D-014 e T-012.
 
 ## B-006 — Sem leitura de log do GitHub Actions
 

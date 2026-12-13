@@ -82,6 +82,7 @@ Estado: `vigente`, `substituída por D-0NN`, `proposta`, `recusada`.
 - **Estado:** vigente
 - **Decisão:** `imagens/` não é removida até o humano decidir. Ver B-005 e T-012.
 - **Motivo:** apagar arquivo é ação difícil de desfazer sem o histórico do Git.
+- **Atualização 2026-12-13:** o humano pediu a decisão. Removida, com prova de duplicata. Ver D-014.
 
 ## D-010 — Sem banco de dados
 
@@ -90,6 +91,16 @@ Estado: `vigente`, `substituída por D-0NN`, `proposta`, `recusada`.
 - **Decisão:** persistência é JSON local em `user://`. Jogo single-player. Não propor servidor,
   SQL ou conta de usuário sem pedido.
 - **Motivo:** o design doc define single-player como escopo.
+
+## D-014 — Uma origem só de arte
+
+- **Data:** 2026-12-13
+- **Estado:** vigente
+- **Decisão:** arte do jogo fica em `assets/images/`. Documentos de arte ficam em `docs/art/`.
+  `imagens/` não volta.
+- **Prova da remoção:** as 53 imagens tinham SHA-256 igual às de `assets/images/`; nenhuma era
+  exclusiva e nenhum `.gd` ou `.tscn` citava `imagens/`.
+- **Consequência:** 3,6 MB e 56 arquivos a menos no repositório. T-012 fechada.
 
 ## D-013 — Fonte global vem de tema, não de chave inválida
 

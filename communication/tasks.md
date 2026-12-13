@@ -27,7 +27,7 @@ Fonte única do trabalho. Base: estado real do repositório em 2026-12-13.
 | T-009 | Build de release Android assinado | 08 | bloqueada |
 | T-010 | Quebrar `game_manager.gd` em módulos | 01 | bloqueada |
 | T-011 | Teste em aparelho Android real | 04 | bloqueada |
-| T-012 | Resolver duplicação `imagens/` x `assets/images/` | 01 | bloqueada |
+| T-012 | Resolver duplicação `imagens/` x `assets/images/` | 01 | concluída |
 | T-013 | Medir orçamento de quadro | 06 | aberta |
 | T-014 | Criar branch `develop` como integração | 08 | aberta |
 | T-015 | Enquadramento e fonte das telas | 03 | aguarda olho |
@@ -213,17 +213,23 @@ Fonte única do trabalho. Base: estado real do repositório em 2026-12-13.
   4. Registrar modelo, versão do Android e resultado.
 - **Bloqueio:** não há aparelho nem emulador nesta máquina. Ver B-004.
 
-## T-012 — Resolver duplicação `imagens/` x `assets/images/` (bloqueada)
+## T-012 — Resolver duplicação `imagens/` x `assets/images/`
 
 - **Papel:** 01
-- **Arquivos:** `imagens/` (3,6 MB) e `assets/images/` (4,0 MB)
-- **Problema:** 56 arquivos duplicados. O jogo usa só `assets/images/`. O repositório carrega duas
-  cópias e pode exportar arquivo sem uso.
+- **Arquivos:** `imagens/` (removida) e `assets/images/` (4,0 MB)
+- **Problema:** 56 arquivos duplicados. O jogo usa só `assets/images/`. O repositório carregava
+  duas cópias e podia exportar arquivo sem uso.
 - **Aceitação:**
   1. Uma origem só para arte usada pelo jogo.
   2. `ASSET_MAP.md` e `README.md` de arte apontam para o caminho real.
   3. Nenhuma referência quebrada em `scenes/` e `scripts/`.
-- **Bloqueio:** apagar arquivo exige autorização do humano. Ver B-005.
+- **Feito em 2026-12-13:** 53 imagens idênticas por SHA-256 foram removidas do Git e do disco.
+  Nenhuma era exclusiva. Nada no código citava `imagens/`. Os três documentos de arte foram
+  para `docs/art/` e o caminho citado passou a ser `assets/images/`.
+- **Prova:** `grep` por `imagens/` só acha histórico em `communication/`. Textura carrega com
+  1080x1920. `TESTS ok` e auditor com 0 falhas.
+- **Não versionado:** os 53 `.import` de `imagens/` foram apagados junto; não faziam sentido sem
+  as imagens.
 
 ## T-013 — Medir orçamento de quadro
 

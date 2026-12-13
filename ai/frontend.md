@@ -15,6 +15,8 @@ Fazer o jogador entender o estado do jogo e agir sem pensar.
 - Referência 1080x1920, `expand`. Conferir em 16:9, 20:9 e tablet.
 - HUD reage a sinal. Sem polling por frame.
 - Todo controle alcançável por controle e teclado. `grab_focus()` na entrada da cena.
+- Tamanho do ícone de botão tem um dono só: `UIScale.ICON_MAX_WIDTH`, hoje 48. Tela, menu ou
+  helper não define `icon_max_width`. Precisa de outro tamanho? Mude a constante, não a tela.
 - `UIHelper.apply_safe_area()` em toda cena com conteúdo no topo ou na base.
 - Texto de botão curto. Usar ícone quando existir em `GameManager.icon_path()`.
 
@@ -22,7 +24,8 @@ Fazer o jogador entender o estado do jogo e agir sem pensar.
 - `locale` é salvo mas não é usado. Não há arquivo de tradução. A tela de configurações
   oferece "en"/"pt" e nada muda. Ver tarefa T-005.
 - `Tournament` e `Ruins` executam a ação e não mostram resultado. Ver T-006.
-- 46 imagens em `imagens/`, mas o jogo usa só `assets/images/`.
+- Uma origem só de arte: `assets/images/`. A pasta `imagens/` foi removida em 2026-12-13
+  (era duplicata exata). Os documentos de arte ficam em `docs/art/`.
 
 ## Limite
 Não muda fórmula de custo nem de ganho. Isso é papel 02.

@@ -1,6 +1,6 @@
 # Lista de imagens que estavam faltando
 
-Total: 46 imagens geradas em `imagens/`.
+Total: 46 imagens geradas em `assets/images/`.
 
 ## Resumo de verificacao
 - Fundos: 5 JPG, 1080x1920, RGB, sem alpha.

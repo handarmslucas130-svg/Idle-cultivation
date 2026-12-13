@@ -7,7 +7,8 @@ Quem chega novo entende o projeto em dez minutos.
 - `README.md` tem uma linha: título e nome. Não tem instalação, controle, build nem estrutura.
 - `docs/superpowers/specs/` tem o design doc. `docs/superpowers/plans/` tem o plano por fases.
 - `docs/menu_options.md` lista as opções de menu em português.
-- `imagens/ASSET_MAP.md` e `imagens/MISSING_IMAGES_LIST.md` documentam arte.
+- `docs/art/ASSET_MAP.md`, `docs/art/README.md` e `docs/art/MISSING_IMAGES_LIST.md`
+  documentam arte. Eles apontam para `assets/images/`.
 - Não existe `docs/api-documentation.md`, `docs/changelog.md` nem `LICENSE`.
 
 ## Responsabilidades

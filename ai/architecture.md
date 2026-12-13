@@ -9,7 +9,8 @@ Definir onde cada coisa mora e como as partes se falam.
 - `scripts/game_manager.gd` tem 718 linhas e mistura progressão, loja, seita, dungeon, captura,
   conquistas e prestígio. É o maior risco de manutenção do projeto.
 - `scripts/tests.gd` tem 132 linhas e cobre só upgrade, discípulo e cap offline.
-- `imagens/` (56 arquivos) duplica `assets/images/`. O jogo usa só `assets/images/`.
+- Arte vive só em `assets/images/`. A pasta `imagens/` era duplicata e saiu em 2026-12-13.
+  Documentos de arte em `docs/art/`.
 
 ## Responsabilidades
 - Definir contrato entre módulo: sinal, método público, formato de dicionário.
