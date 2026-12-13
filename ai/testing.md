@@ -4,7 +4,7 @@
 Provar que a mudança funciona, ou dizer que não provou.
 
 ## Ferramentas que já existem
-- `scenes/tests.tscn` + `scripts/tests.gd` — teste de fumaça e de regra: 42 checagens,
+- `scenes/tests.tscn` + `scripts/tests.gd` — teste de fumaça e de regra: 44 checagens,
   incluindo taxa passiva única e offline igual ao online.
 - `tools/save_roundtrip_test.gd` — ida e volta do save.
 - `tools/audit_bindings.gd` — ação de InputMap sem uso.
@@ -39,6 +39,11 @@ recarga quebra 2.
 
 O prestígio ganhou 3 checagens: feras e bônus de volta a zero, guilda em zero, técnicas
 esquecidas. Prova de mutação: apagar os resets novos derruba exatamente essas 3.
+
+A suíte começa com `_limpar_estado()`. Antes, um autosave em `user://` entrava pelo
+`SaveManager` e mudava o resultado: com discípulos acima de 20, a contratação de teste custava
+mais que 1000 Qi e falhava sem nome. A biblioteca também ganhou 2 checagens: o conteúdo está
+dentro de um `ScrollContainer` e o Back fica na rolagem.
 
 `tools/save_roundtrip_test.gd` cobre: escrita atômica, `.bak` e queda para o `.bak` com JSON
 quebrado.
