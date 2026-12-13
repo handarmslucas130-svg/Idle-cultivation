@@ -5,7 +5,9 @@ Build previsível e branch sem conflito.
 
 ## Estado atual
 - Branches: `main` e a branch de trabalho `freebuff/...`. Não existe `develop`.
-- `.github/workflows/build.yml` roda em push para `main` e por `workflow_dispatch`.
+- `.github/workflows/build.yml` roda em push para `main`, em qualquer `pull_request` e por
+  `workflow_dispatch`. No PR só o job `test` roda; o `export` tem
+  `if: github.event_name != 'pull_request'`.
 - Container `barichello/godot-ci:4.7.2`, importa assets, exporta **Android debug** e sobe artefato.
 - Roda os dois testes antes do export desde 2026-12-13 (`needs: test`). Ver T-002.
 - Não faz build de release. Não assina APK.
