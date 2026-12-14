@@ -1357,11 +1357,7 @@ func apply_theme() -> void:
 		return
 	apply_accessibility()
 
-func apply_accessibility() -> void:
-	if not is_inside_tree():
-		return
-	var root := get_tree().root
-	# base modulate from theme_mode
+func _accessibility_modulate() -> Color:
 	var mod := Color(0.92, 0.92, 0.95, 1.0) if theme_mode != "light" else Color(1.0, 1.0, 1.0, 1.0)
 	if high_contrast:
 		mod = mod * Color(1.15, 1.15, 1.15, 1.0)
@@ -1374,11 +1370,30 @@ func apply_accessibility() -> void:
 			mod = mod * Color(0.85, 0.85, 1.0, 1.0)
 		_:
 			pass
-	root.modulate = mod
-	# text scale: apply to root theme default font size
-	if root.theme == null:
-		root.theme = Theme.new()
-	root.theme.default_font_size = int(round(16.0 * text_scale))
+	return mod
+
+func apply_accessibility() -> void:
+	if not is_inside_tree():
+		return
+	var scene := get_tree().current_scene
+	if scene == null:
+		return
+	if scene is CanvasItem:
+		(scene as CanvasItem).modulate = _accessibility_modulate()
+	var tela := scene as Control
+	if tela == null:
+		return
+	var labels := tela.find_children("*", "Label", true, false)
+	if labels.is_empty():
+		return
+	for node in labels:
+		var label := node as Label
+		if label == null:
+			continue
+		if not label.has_meta("_base_font_size"):
+			label.set_meta("_base_font_size", label.get_theme_font_size("font_size"))
+		var base := float(label.get_meta("_base_font_size"))
+		label.add_theme_font_size_override("font_size", int(round(base * text_scale)))
 
 func record_qi_history() -> void:
 	qi_history.append(qi)

@@ -1541,7 +1541,39 @@ func _teste_cenas_mecanicas() -> bool:
 		ok = checar("cena %s liga os botoes" % nome, acao != null and not acao.pressed.get_connections().is_empty() and voltar != null and not voltar.pressed.get_connections().is_empty()) and ok
 		tela.queue_free()
 		await get_tree().process_frame
+	var texto_en := await _ler_texto_relicario("en")
+	ok = checar("relicario EN mostra 160 de custo e 168 de retorno", str(texto_en.get("info", "")) == "The reliquary is empty. Deposit 160 Qi and withdraw 168 Qi after 60s." and str(texto_en.get("acao", "")) == "Deposit 160 Qi") and ok
+	var texto_pt := await _ler_texto_relicario("pt")
+	ok = checar("relicario PT mostra 160 de custo e 168 de retorno", str(texto_pt.get("info", "")) == "O relicário está vazio. Deposita 160 Qi e saca 168 Qi após 60s." and str(texto_pt.get("acao", "")) == "Depositar 160 Qi") and ok
 	return ok
+
+## Le os labels montados da cena do Relicario no idioma pedido.
+func _ler_texto_relicario(loc: String) -> Dictionary:
+	var anterior := GameManager.locale
+	GameManager.locale = loc
+	GameManager.apply_locale()
+	GameManager.qi = 0.0
+	GameManager.reliquary_stored = 0.0
+	GameManager.reliquary_ready_at = 0.0
+	var cena := load("res://scenes/qi_reliquary.tscn") as PackedScene
+	if cena == null:
+		GameManager.locale = anterior
+		GameManager.apply_locale()
+		return {}
+	var tela := cena.instantiate() as Control
+	add_child(tela)
+	await get_tree().process_frame
+	var info := tela.find_child("Info", true, false) as Label
+	var acao := tela.find_child("ActionButton", true, false) as Button
+	var texto := {
+		"info": info.text if info != null else "",
+		"acao": acao.text if acao != null else "",
+	}
+	tela.queue_free()
+	await get_tree().process_frame
+	GameManager.locale = anterior
+	GameManager.apply_locale()
+	return texto
 
 func _teste_regressao_economia() -> bool:
 	var ok := true
