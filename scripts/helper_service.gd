@@ -82,6 +82,9 @@ func passive_per_second() -> float:
 		* gm.prestige_multiplier * gm.sect_multiplier * gm.achievement_multiplier \
 		* gm.beast_bonus * (1.0 + 0.05 * floor(float(gm.beast_training) / 10.0)) * gm.guild_bonus * gm.memory_multiplier * gm.event_multiplier * zone_mult * realm_mastery * (1.0 + 0.05 * float(gm.prestige_count)) * gm.reincarnation_multiplier * meditation_mult * gm.tribulation_multiplier * karma_mult * comprehension_mult * vein_mult * gm.destiny_multiplier * meridian_mult * talisman_mult * formation_mult * aura_passive_mult * body_mult * war_mult * beast_evo_mult * soul_resonance_mult * dao_insight_mult * sect_contribution_mult * beast_fusion_mult * furnace_mult * root_evo_mult * soul_contract_mult * treasury_mult * sect_mission_mult * dungeon_raid_mult * reforge_mult * root_ascension_mult * heavenly_dao_mult * soul_ascension_mult * sect_fund_mult * beast_bond_mult * karma_purification_mult * destiny_reading_mult * meditation_deepening_mult * tribulation_endurance_mult * celestial_comprehension_mult * spirit_vein_refinement_mult * meditation_transcendente_mult * dao_ascension_mult * armor_refinement_mult * weapon_refinement_mult * supreme_meditation_mult * rune_forge_mult * spirit_ascension_mult * essence_absorption_mult * jewel_refinement_mult * shield_forge_mult * realm_ascension_mult * dao_harmony_mult * helmet_refinement_mult
 
+func herb_gain_multiplier() -> float:
+	return 1.0 + 0.02 * float(gm.herb_garden_level)
+
 func add_qi(amount: float) -> void:
 	gm.qi += amount
 	gm.total_qi_earned += amount

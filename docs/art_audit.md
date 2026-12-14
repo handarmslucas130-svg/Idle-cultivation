@@ -110,3 +110,11 @@ Data: 2026-12-13.
 - Arquivo: assets/images/icon_achievement.png
 - Formato: PNG, RGBA, 128x128, transparência OK (13242/16384 px transparentes).
 - Auditoria: dimensões adequadas, sem texto, estilo coerente.
+
+## Jardim de Ervas — icon_herb_garden.png
+- Arquivo: assets/images/icon_herb_garden.png
+- Formato: PNG, RGBA, 128x128.
+- Transparência: 13119 pixels transparentes.
+- Auditoria: image_agent.py audit --strict aprovou.
+- Brief: jardim de ervas com três brotos luminosos e uma folha ao centro, sem texto.
+- Status: APROVADA.

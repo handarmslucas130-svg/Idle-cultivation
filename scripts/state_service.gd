@@ -90,6 +90,7 @@ func capture_state() -> Dictionary:
 		"realm_ascension_level": gm.realm_ascension_level,
 		"dao_harmony_level": gm.dao_harmony_level,
 		"helmet_refinement_level": gm.helmet_refinement_level,
+		"herb_garden_level": gm.herb_garden_level,
 		"high_contrast": gm.high_contrast,
 		"text_scale": gm.text_scale,
 		"colorblind_mode": gm.colorblind_mode,
@@ -228,6 +229,7 @@ func apply_state(data: Dictionary) -> void:
 	gm.realm_ascension_level = int(data.get("realm_ascension_level", 0))
 	gm.dao_harmony_level = int(data.get("dao_harmony_level", 0))
 	gm.helmet_refinement_level = int(data.get("helmet_refinement_level", 0))
+	gm.herb_garden_level = int(data.get("herb_garden_level", 0))
 	gm.memory_multiplier = 1.0 + 0.1 * float(gm.memory_level)
 	gm.high_contrast = bool(data.get("high_contrast", false))
 	gm.text_scale = float(data.get("text_scale", 1.0))

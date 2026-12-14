@@ -122,6 +122,7 @@ func _limpar_estado() -> void:
 	GameManager.realm_ascension_level = 0
 	GameManager.dao_harmony_level = 0
 	GameManager.helmet_refinement_level = 0
+	GameManager.herb_garden_level = 0
 	GameManager.onboarding_step = 0
 	GameManager.onboarding_done = false
 	GameManager._event_cooldown = 100000.0
@@ -332,6 +333,7 @@ func _ready() -> void:
 	ok = _teste_realm_ascension() and ok
 	ok = _teste_dao_harmony() and ok
 	ok = _teste_helmet_refinement() and ok
+	ok = _teste_herb_garden() and ok
 	ok = _teste_regressao_economia() and ok
 	ok = _teste_recompensa_diaria() and ok
 	ok = _teste_acerto_critico() and ok
@@ -897,6 +899,7 @@ func _teste_zonas() -> bool:
 	GameManager.memory_multiplier = 1.0
 	GameManager.technique_click_bonus = 0.0
 	GameManager.combo_cap = 0
+	GameManager.critical_chance = 0.0
 	GameManager.current_zone = "peak"
 	GameManager.cultivate_click()
 	ok = checar("zona peak dobra clique", is_equal_approx(GameManager.qi, base_click * 1.5)) and ok
@@ -1362,6 +1365,41 @@ func _teste_beast_mastery() -> bool:
 	GameManager.breakthrough_mastery = 0
 	var taxa := GameManager.passive_per_second()
 	ok = checar("beast mastery aumenta passivo", is_equal_approx(taxa, 1.0 * 1.0 * 1.05)) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_herb_garden() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao plantar jardim sem qi", not GameManager.can_plant_herb_garden()) and ok
+	GameManager.qi = 200.0
+	ok = checar("pode plantar jardim", GameManager.can_plant_herb_garden()) and ok
+	ok = checar("plantar jardim", GameManager.plant_herb_garden()) and ok
+	ok = checar("jardim gasta 180 qi", is_equal_approx(GameManager.qi, 20.0)) and ok
+	ok = checar("jardim nivel 1", GameManager.herb_garden_level == 1) and ok
+	ok = checar("jardim colhe 2 ervas", int(GameManager.materials.get("herb", 0)) == 2) and ok
+	ok = checar("jardim bonus 2 por cento", is_equal_approx(GameManager.herb_gain_multiplier(), 1.02)) and ok
+	GameManager.qi = 180.0
+	ok = checar("segunda plantacao", GameManager.plant_herb_garden()) and ok
+	ok = checar("jardim colhe 3 ervas", int(GameManager.materials.get("herb", 0)) == 5) and ok
+	GameManager.herb_garden_level = 3
+	GameManager.materials["herb"] = 7
+	SaveManager.save_atomic(SaveManager.SAVE_PATH, GameManager.capture_state())
+	var loaded := SaveManager.load_save(SaveManager.SAVE_PATH)
+	GameManager.herb_garden_level = 0
+	GameManager.materials["herb"] = 0
+	GameManager.apply_state(loaded)
+	ok = checar("persistencia jardim", GameManager.herb_garden_level == 3) and ok
+	ok = checar("persistencia ervas", int(GameManager.materials.get("herb", 0)) == 7) and ok
+	var velho := loaded.duplicate(true)
+	velho.erase("herb_garden_level")
+	SaveManager.save_atomic(SaveManager.SAVE_PATH, velho)
+	var migrado := SaveManager.load_save(SaveManager.SAVE_PATH)
+	GameManager.apply_state(migrado)
+	ok = checar("migracao jardim padrao", GameManager.herb_garden_level == 0) and ok
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH + ".bak"))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH + ".tmp"))
 	_limpar_estado()
 	return ok
 

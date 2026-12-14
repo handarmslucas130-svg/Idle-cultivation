@@ -152,6 +152,7 @@ func setup_main_menu(background: Texture2D = null, character: Texture2D = null) 
 		{"id": "realm_ascension", "label": "RealmAscension", "icon": _icon("realm_ascension"), "callback": func(): ScreenStack.push("res://scenes/realm_ascension.tscn")},
 		{"id": "dao_harmony", "label": "DaoHarmony", "icon": _icon("dao_harmony"), "callback": func(): ScreenStack.push("res://scenes/dao_harmony.tscn")},
 		{"id": "helmet_refinement", "label": "HelmetRefinement", "icon": _icon("helmet_refinement"), "callback": func(): ScreenStack.push("res://scenes/helmet_refinement.tscn")},
+		{"id": "herb_garden", "label": "HerbGarden", "icon": _icon("herb_garden"), "callback": func(): ScreenStack.push("res://scenes/herb_garden.tscn")},
 		{"id": "pill_craft", "label": tr("MENU_PILL"), "icon": _icon("pill"), "callback": func(): ScreenStack.push("res://scenes/pill_craft.tscn")},
 		{"id": "library", "label": tr("MENU_LIBRARY"), "icon": _icon("library"), "callback": func(): ScreenStack.push("res://scenes/library.tscn")},
 		{"id": "dungeon", "label": tr("MENU_DUNGEON"), "icon": _icon("dungeon"), "callback": func(): ScreenStack.push("res://scenes/dungeon.tscn")},

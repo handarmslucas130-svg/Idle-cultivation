@@ -212,7 +212,7 @@ Backlog do próximo passo. Itens com caixa vazia não foram implementados.
 Última execução: 2026-12-14 03:18 UTC
 Como atualizar: `python3 tools/studio/run_studio.py --update-checklist`
 Cada item novo inclui brief de imagem e requisito de auditoria.
-- [ ] S1: Jardim de Ervas — gasta Qi para plantar ervas e colher recursos com o tempo; custo 180 Qi; +2% de ervas por nível.
+- [x] S1: Jardim de Ervas — gasta Qi para plantar ervas e colher recursos com o tempo; custo 180 Qi; +2% de ervas por nível.
   - Imagem: `assets/images/icon_herb_garden.png`. Brief: Ícone de um pequeno jardim de ervas com três brotos luminosos e uma folha ao centro; fundo branco; sem texto.
   - Auditoria: 128x128 RGBA, transparência real, sem texto; registrar em docs/art_audit.md.
 - [ ] S2: Sino da Serenidade — gasta Qi para tocar o sino e baratear a próxima compra; custo 220 Qi; -1% no custo de upgrades por nível (limite de 20%).

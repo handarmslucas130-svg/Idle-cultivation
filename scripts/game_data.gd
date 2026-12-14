@@ -159,6 +159,7 @@ const ICON_PATHS := {
 	"realm_ascension": "res://assets/images/icon_realm_ascension.png",
 	"dao_harmony": "res://assets/images/icon_dao_harmony.png",
 	"helmet_refinement": "res://assets/images/icon_helmet_refinement.png",
+	"herb_garden": "res://assets/images/icon_herb_garden.png",
 }
 
 const PRESTIGE_TIERS := {

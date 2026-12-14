@@ -308,3 +308,6 @@ BTN_DAO_HARMONY,Harmonize Dao,Harmonizar Dao
 SCREEN_HELMET_REFINEMENT,Helmet Refinement,Refino de Elmo
 LABEL_HELMET_REFINEMENT,Helmet Refinement Level: %d (mult x%.2f),Nível de Refino de Elmo: %d (mult x%.2f)
 BTN_HELMET_REFINEMENT,Refine Helmet,Refinar Elmo
+SCREEN_HERB_GARDEN,Herb Garden,Jardim de Ervas
+LABEL_HERB_GARDEN,Herb Garden Level: %d | Herb bonus: x%.2f | Herbs: %d | Next yield: %d,Nível do Jardim de Ervas: %d | Bônus de ervas: x%.2f | Ervas: %d | Próxima colheita: %d
+BTN_HERB_GARDEN,Plant Herbs,Plantar Ervas

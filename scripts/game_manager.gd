@@ -119,6 +119,7 @@ var shield_forge_level: int = 0
 var realm_ascension_level: int = 0
 var dao_harmony_level: int = 0
 var helmet_refinement_level: int = 0
+var herb_garden_level: int = 0
 var onboarding_step: int = 0
 var onboarding_done: bool = false
 var qi_history: Array = []
@@ -1250,6 +1251,26 @@ func refine_helmet() -> bool:
 		return false
 	qi -= 210.0
 	helmet_refinement_level += 1
+	_check_achievements()
+	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
+
+func can_plant_herb_garden() -> bool:
+	return qi >= 180.0
+
+func herb_garden_yield() -> int:
+	return 1 + herb_garden_level
+
+func herb_gain_multiplier() -> float:
+	return _helper.herb_gain_multiplier()
+
+func plant_herb_garden() -> bool:
+	if not can_plant_herb_garden():
+		return false
+	qi -= 180.0
+	herb_garden_level += 1
+	materials["herb"] = int(materials.get("herb", 0)) + herb_garden_yield()
 	_check_achievements()
 	qi_changed.emit(qi)
 	mastery_changed.emit()

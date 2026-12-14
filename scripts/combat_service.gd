@@ -61,7 +61,7 @@ func run_dungeon() -> Dictionary:
 		loot["essence"] = 1
 	else:
 		loot["qi"] = 100.0
-	gm.materials["herb"] += loot["herb"]
+	gm.materials["herb"] += int(round(float(loot["herb"]) * gm.herb_gain_multiplier()))
 	gm.materials["stone"] += loot["stone"]
 	gm.materials["essence"] += loot["essence"]
 	if loot["qi"] > 0.0:
