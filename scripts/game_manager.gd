@@ -102,6 +102,9 @@ var karma_purification_level: int = 0
 var destiny_reading_level: int = 0
 var meditation_deepening_level: int = 0
 var tribulation_endurance_level: int = 0
+var celestial_comprehension_level: int = 0
+var spirit_vein_refinement_level: int = 0
+var elixir_forge_level: int = 0
 var onboarding_step: int = 0
 var onboarding_done: bool = false
 var qi_history: Array = []
@@ -1015,6 +1018,44 @@ func endure_tribulation() -> bool:
 		return false
 	qi -= 220.0
 	tribulation_endurance_level += 1
+	_check_achievements()
+	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
+
+func can_gain_celestial_comprehension() -> bool:
+	return qi >= 240.0
+
+func gain_celestial_comprehension() -> bool:
+	if not can_gain_celestial_comprehension():
+		return false
+	qi -= 240.0
+	celestial_comprehension_level += 1
+	_check_achievements()
+	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
+
+func can_refine_spirit_vein() -> bool:
+	return spiritual_stones >= 4
+
+func refine_spirit_vein() -> bool:
+	if not can_refine_spirit_vein():
+		return false
+	spend_spiritual_stones(4)
+	spirit_vein_refinement_level += 1
+	_check_achievements()
+	mastery_changed.emit()
+	return true
+
+func can_forge_elixir() -> bool:
+	return qi >= 200.0
+
+func forge_elixir() -> bool:
+	if not can_forge_elixir():
+		return false
+	qi -= 200.0
+	elixir_forge_level += 1
 	_check_achievements()
 	qi_changed.emit(qi)
 	mastery_changed.emit()

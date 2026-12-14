@@ -120,6 +120,10 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] C74: Aprofundamento da Meditação (gasto de Qi para multiplicador)
 - [x] C75: Resistência à Tribulação (gasto de Qi para multiplicador)
 - [x] C76: Cenas jogáveis (karma_purification, destiny_reading, meditation_deepening, tribulation_endurance) + entradas no menu radial
+- [x] C77: Compreensão Celestial (gasto de Qi para multiplicador)
+- [x] C78: Refino da Veia Espiritual (gasto de pedras para multiplicador)
+- [x] C79: Forja de Elixir (gasto de Qi para bônus de poção)
+- [x] C80: Cenas jogáveis (celestial_comprehension, spirit_vein_refinement, elixir_forge) + entradas no menu radial
 
 ## Imagens (gerar + auditar)
 - [x] D1: Gerar ícones para mecânicas novas
@@ -144,6 +148,7 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] E13: Suíte completa re-executada (348 passou, 0 falhou) após novas mecânicas
 - [x] E14: Suíte completa re-executada (365 passou, 0 falhou) após novas mecânicas
 - [x] E15: Suíte completa re-executada (382 passou, 0 falhou) após novas mecânicas
+- [x] E16: Suíte completa re-executada (397 passou, 0 falhou) após novas mecânicas
 
 ## Documentação
 - [x] F1: Atualizar docs/menu_options.md
@@ -157,6 +162,8 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] G2: Push via cloud_git
 - [x] G3: Verificar push
 ## Ideas
-- [ ] Compreensão Celestial (gasto de Qi para multiplicador)
-- [ ] Refino da Veia Espiritual (gasto de pedras para multiplicador)
-- [ ] Forja de Elixir (gasto de Qi para bônus de poção)
+- [x] Compreensão Celestial (gasto de Qi para multiplicador)
+- [x] Refino da Veia Espiritual (gasto de pedras para multiplicador)
+- [x] Forja de Elixir (gasto de Qi para bônus de poção)
+- [ ] Meditação Transcendente (gasto de Qi para multiplicador)
+- [ ] Forja de Talismã (gasto de Qi para bônus de talismã)

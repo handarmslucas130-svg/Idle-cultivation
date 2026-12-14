@@ -142,6 +142,9 @@ const ICON_PATHS := {
 	"destiny_reading": "res://assets/images/icon_destiny_reading.png",
 	"meditation_deepening": "res://assets/images/icon_meditation_deepening.png",
 	"tribulation_endurance": "res://assets/images/icon_tribulation_endurance.png",
+	"celestial_comprehension": "res://assets/images/icon_celestial_comprehension.png",
+	"spirit_vein_refinement": "res://assets/images/icon_spirit_vein_refinement.png",
+	"elixir_forge": "res://assets/images/icon_elixir_forge.png",
 }
 
 const PRESTIGE_TIERS := {

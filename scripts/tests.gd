@@ -105,6 +105,9 @@ func _limpar_estado() -> void:
 	GameManager.destiny_reading_level = 0
 	GameManager.meditation_deepening_level = 0
 	GameManager.tribulation_endurance_level = 0
+	GameManager.celestial_comprehension_level = 0
+	GameManager.spirit_vein_refinement_level = 0
+	GameManager.elixir_forge_level = 0
 	GameManager.onboarding_step = 0
 	GameManager.onboarding_done = false
 	GameManager._event_cooldown = 100000.0
@@ -297,6 +300,9 @@ func _ready() -> void:
 	ok = _teste_destiny_reading() and ok
 	ok = _teste_meditation_deepening() and ok
 	ok = _teste_tribulation_endurance() and ok
+	ok = _teste_celestial_comprehension() and ok
+	ok = _teste_spirit_vein_refinement() and ok
+	ok = _teste_elixir_forge() and ok
 	ok = _teste_regressao_economia() and ok
 	ok = _teste_recompensa_diaria() and ok
 	ok = _teste_acerto_critico() and ok
@@ -1880,5 +1886,49 @@ func _teste_tribulation_endurance() -> bool:
 	var before := GameManager.tribulation_endurance_level
 	ok = checar("tribulation endurance ok", GameManager.endure_tribulation()) and ok
 	ok = checar("tribulation endurance incrementa", GameManager.tribulation_endurance_level == before + 1) and ok
+	_limpar_estado()
+	return ok
+
+
+func _teste_celestial_comprehension() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao celestial comprehension sem qi", not GameManager.can_gain_celestial_comprehension()) and ok
+	GameManager.qi = 300.0
+	ok = checar("pode celestial comprehension", GameManager.can_gain_celestial_comprehension()) and ok
+	var before := GameManager.celestial_comprehension_level
+	ok = checar("celestial comprehension ok", GameManager.gain_celestial_comprehension()) and ok
+	ok = checar("celestial comprehension incrementa", GameManager.celestial_comprehension_level == before + 1) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_spirit_vein_refinement() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao spirit vein refinement sem pedras", not GameManager.can_refine_spirit_vein()) and ok
+	GameManager.spiritual_stones = 4
+	ok = checar("pode spirit vein refinement", GameManager.can_refine_spirit_vein()) and ok
+	var before := GameManager.spirit_vein_refinement_level
+	var stones_before := GameManager.spiritual_stones
+	ok = checar("spirit vein refinement ok", GameManager.refine_spirit_vein()) and ok
+	ok = checar("spirit vein refinement incrementa", GameManager.spirit_vein_refinement_level == before + 1) and ok
+	ok = checar("spirit vein refinement gasta pedras", GameManager.spiritual_stones == stones_before - 4) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_elixir_forge() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao elixir forge sem qi", not GameManager.can_forge_elixir()) and ok
+	GameManager.qi = 300.0
+	ok = checar("pode elixir forge", GameManager.can_forge_elixir()) and ok
+	var before := GameManager.elixir_forge_level
+	ok = checar("elixir forge ok", GameManager.forge_elixir()) and ok
+	ok = checar("elixir forge incrementa", GameManager.elixir_forge_level == before + 1) and ok
+	_limpar_estado()
+	GameManager.materials = {"herb": 2, "essence": 1}
+	GameManager.elixir_forge_level = 1
+	ok = checar("elixir forge craft yield", GameManager.craft_pill("qi_pill")) and ok
+	ok = checar("elixir forge concede 2 pilulas", GameManager.pills.get("qi_pill", 0) == 2) and ok
 	_limpar_estado()
 	return ok

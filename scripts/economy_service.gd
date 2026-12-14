@@ -122,7 +122,8 @@ func craft_pill(id: String) -> bool:
 			return false
 	for m in mats:
 		gm.materials[m] -= int(mats[m])
-	gm.pills[id] = gm.pills.get(id, 0) + 1
+	var yield_amount: int = 1 + gm.elixir_forge_level
+	gm.pills[id] = gm.pills.get(id, 0) + yield_amount
 	return true
 
 func use_pill(id: String) -> bool:
