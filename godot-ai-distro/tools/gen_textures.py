@@ -22,6 +22,7 @@ PROVIDERS = {
     "openrouter": {"url": "https://openrouter.ai/api/v1", "model": "meta-llama/llama-3.3-70b-instruct:free", "env": "OPENROUTER_API_KEY"},
     "kilo": {"url": "https://api.kilocode.ai/v1", "model": "gpt-4o-mini", "env": None},
     "llm7": {"url": "https://api.llm7.io/v1", "model": "gpt-4o-mini", "env": None},
+    "freebuff": {"url": "https://api.freebuff.page/v1", "model": "deepseek/deepseek-v4-flash", "env": "FREEBUFF_API_KEY"},
 }
 
 def chat(provider, prompt, max_tokens=512):

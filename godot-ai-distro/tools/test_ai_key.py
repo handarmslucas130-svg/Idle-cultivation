@@ -21,6 +21,7 @@ PROVIDERS = {
     "together": ("https://api.together.xyz/v1", "meta-llama/Llama-3.3-70B-Instruct-Turbo"),
     "kilo": ("https://api.kilocode.ai/v1", "gpt-4o-mini"),
     "llm7": ("https://api.llm7.io/v1", "gpt-4o-mini"),
+    "freebuff": ("https://api.freebuff.page/v1", "deepseek/deepseek-v4-flash"),
 }
 
 def test(url, model, key):

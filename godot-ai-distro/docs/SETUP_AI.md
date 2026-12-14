@@ -11,6 +11,7 @@ Configure uma ou mais destas variáveis no seu sistema (Windows: Painel de Contr
 | `OPENROUTER_API_KEY` | OpenRouter | https://openrouter.ai |
 | `NVIDIA_API_KEY` | NVIDIA NIM | https://build.nvidia.com |
 | `MISTRAL_API_KEY` | Mistral | https://console.mistral.ai |
+| `FREEBUFF_API_KEY` | Freebuff | https://freebuff.com/account/api |
 
 Provedores sem chave (Kilo Code, LLM7.io, OVHcloud) funcionam sem configuração.
 

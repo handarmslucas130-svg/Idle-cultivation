@@ -13,6 +13,7 @@
 | Cohere | api.cohere.com/v2 | command-r-plus | Sim | Não-comercial |
 | Kilo Code | api.kilocode.ai/v1 | gpt-4o-mini | Não | 200 req/hora/IP |
 | LLM7.io | api.llm7.io/v1 | gpt-4o-mini | Não | Tier anônimo |
+| Freebuff | api.freebuff.page/v1 | deepseek/deepseek-v4-flash | Sim | Free tier (ads) |
 | OVHcloud | oai.endpoints.kepler.ai.cloud.ovh.net/v1 | Llama-3.3-70B | Não | 2 RPM/IP |
 
 Todos os endpoints são compatíveis com a API OpenAI (chat/completions).
