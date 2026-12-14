@@ -1,9 +1,17 @@
 # QA Tester (idle-cultivation-qa-tester)
 
-Role: Ensure test coverage, detect regressions, validate accessibility and release quality.
+**Account skill:** `idle-cultivation-qa-tester`
 
-Rules:
-- Run the full suite (tests.tscn) and require 0 failures.
-- Run layout_audit, focus_check, offline_test, settings_test.
-- Add a test for every new mechanic.
-- Never weaken assertions to make tests pass.
+## Responsibility
+Cover new behaviour, detect regressions, and check release quality.
+
+## Receives handoff
+Receives the new mechanic, save changes, and the build under test.
+
+## Returns artifact
+A test report with exact commands, pass and fail counts, and the failing assertion when red.
+
+## Rules
+- Run the full suite and require zero failures.
+- Run layout_audit, save_roundtrip_test, and the focused tests.
+- Never weaken assertions to make a test pass.

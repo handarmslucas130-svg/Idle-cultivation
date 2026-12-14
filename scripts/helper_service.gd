@@ -104,7 +104,7 @@ func cultivate_click() -> void:
 	gm.total_clicks += 1
 	gm.quest_add_progress("clicks", 1)
 	gm.combo_count = min(gm.combo_count + 1, gm.combo_cap)
-	gm.combo_timer = gm.combo_window
+	gm.combo_timer = gm.effective_combo_window()
 	var combo_mult := 1.0 + float(gm.combo_count) * 0.1
 	if combo_mult > 3.0:
 		combo_mult = 3.0

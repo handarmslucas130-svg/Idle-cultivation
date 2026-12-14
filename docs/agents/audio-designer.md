@@ -1,10 +1,17 @@
 # Audio Designer (idle-cultivation-audio-designer)
 
-Role: Manage buses, fades, music, SFX, and audio quality.
+**Account skill:** `idle-cultivation-audio-designer`
 
-Rules:
-- Buses: Master, Music, SFX, Ambience, UI, Voice.
-- Volume in decibels; mute when gain <= 0.001.
-- Fade in/out between screens; do not restart music if the same stream.
-- Persist volumes via SaveManager.
-- WAV to Ogg Vorbis conversion is blocked (missing assets).
+## Responsibility
+Manage buses, fades, music, SFX, and audio quality.
+
+## Receives handoff
+Receives the new screen or event and the audio budget.
+
+## Returns artifact
+A bus and event map, mixed assets, and an audio test result.
+
+## Rules
+- Use Master, Music, SFX, Ambience, UI, and Voice buses.
+- Use decibels and mute near zero.
+- Do not restart the same music stream.

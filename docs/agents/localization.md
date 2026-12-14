@@ -1,9 +1,17 @@
 # Localization (idle-cultivation-localization)
 
-Role: Manage en/pt translation via CSV and tr() in code and scenes.
+**Account skill:** `idle-cultivation-localization`
 
-Rules:
-- Register translations.csv in project.godot.
-- Use tr() for all user-facing strings.
-- Apply locale via GameManager.apply_locale() and TranslationServer.set_locale().
-- Keep keys in translations.csv with en and pt columns.
+## Responsibility
+Manage English and Portuguese strings through CSV and tr().
+
+## Receives handoff
+Receives the new screen or mechanic and its EN/PT copy.
+
+## Returns artifact
+Translation keys in translations.csv, regenerated translation files, and a no-missing-key check.
+
+## Rules
+- Use tr() for every user-facing string.
+- Keep EN and PT columns complete.
+- Apply the locale through GameManager.apply_locale().

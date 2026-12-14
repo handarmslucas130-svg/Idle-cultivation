@@ -91,6 +91,10 @@ func capture_state() -> Dictionary:
 		"dao_harmony_level": gm.dao_harmony_level,
 		"helmet_refinement_level": gm.helmet_refinement_level,
 		"herb_garden_level": gm.herb_garden_level,
+		"serenity_bell_level": gm.serenity_bell_level,
+		"moon_chalice_level": gm.moon_chalice_level,
+		"reliquary_stored": gm.reliquary_stored,
+		"reliquary_ready_at": gm.reliquary_ready_at,
 		"high_contrast": gm.high_contrast,
 		"text_scale": gm.text_scale,
 		"colorblind_mode": gm.colorblind_mode,
@@ -230,6 +234,10 @@ func apply_state(data: Dictionary) -> void:
 	gm.dao_harmony_level = int(data.get("dao_harmony_level", 0))
 	gm.helmet_refinement_level = int(data.get("helmet_refinement_level", 0))
 	gm.herb_garden_level = int(data.get("herb_garden_level", 0))
+	gm.serenity_bell_level = int(data.get("serenity_bell_level", 0))
+	gm.moon_chalice_level = int(data.get("moon_chalice_level", 0))
+	gm.reliquary_stored = float(data.get("reliquary_stored", 0.0))
+	gm.reliquary_ready_at = float(data.get("reliquary_ready_at", 0.0))
 	gm.memory_multiplier = 1.0 + 0.1 * float(gm.memory_level)
 	gm.high_contrast = bool(data.get("high_contrast", false))
 	gm.text_scale = float(data.get("text_scale", 1.0))

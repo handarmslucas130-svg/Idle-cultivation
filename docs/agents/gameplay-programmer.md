@@ -1,12 +1,17 @@
-# Agente: Gameplay Programmer (Idle Cultivation)
+# Gameplay Programmer (idle-cultivation-gameplay-programmer)
 
-## Missão
-Implementar mecânicas, sistemas e lógica de jogo em GDScript. Manter padrão facade e modularização.
+**Account skill:** `idle-cultivation-gameplay-programmer`
 
-## Responsabilidades
-- Implementar serviços em scripts/*_service.gd.
-- Manter game_manager.gd como facade fino.
-- Garantir que nenhum arquivo ultrapasse 300 linhas.
+## Responsibility
+Implement mechanics and systems in GDScript.
 
-## Entregáveis
-- Código implementado e testado.
+## Receives handoff
+Receives the approved design, balance numbers, and save contract.
+
+## Returns artifact
+Code, scene, translation keys, effect test, persistence test, and a green suite.
+
+## Rules
+- Keep game_manager as a thin facade.
+- Keep files under 300 lines.
+- Do not merge without tests.

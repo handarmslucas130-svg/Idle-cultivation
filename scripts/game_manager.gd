@@ -120,6 +120,10 @@ var realm_ascension_level: int = 0
 var dao_harmony_level: int = 0
 var helmet_refinement_level: int = 0
 var herb_garden_level: int = 0
+var serenity_bell_level: int = 0
+var moon_chalice_level: int = 0
+var reliquary_stored: float = 0.0
+var reliquary_ready_at: float = 0.0
 var onboarding_step: int = 0
 var onboarding_done: bool = false
 var qi_history: Array = []
@@ -1273,6 +1277,71 @@ func plant_herb_garden() -> bool:
 	materials["herb"] = int(materials.get("herb", 0)) + herb_garden_yield()
 	_check_achievements()
 	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
+
+func can_toll_serenity_bell() -> bool:
+	return qi >= 220.0
+
+func serenity_bell_discount() -> float:
+	return min(0.2, 0.01 * float(serenity_bell_level))
+
+func toll_serenity_bell() -> bool:
+	if not can_toll_serenity_bell():
+		return false
+	qi -= 220.0
+	serenity_bell_level += 1
+	_check_achievements()
+	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
+
+func can_fill_moon_chalice() -> bool:
+	return spiritual_stones >= 5
+
+func moon_chalice_bonus() -> float:
+	return 0.5 * float(moon_chalice_level)
+
+func effective_combo_window() -> float:
+	return combo_window + moon_chalice_bonus()
+
+func fill_moon_chalice() -> bool:
+	if not can_fill_moon_chalice():
+		return false
+	spend_spiritual_stones(5)
+	moon_chalice_level += 1
+	_check_achievements()
+	mastery_changed.emit()
+	return true
+
+func can_store_reliquary_qi() -> bool:
+	return qi >= 160.0 and reliquary_stored <= 0.0
+
+func store_reliquary_qi() -> bool:
+	if not can_store_reliquary_qi():
+		return false
+	var amount := qi * 0.1
+	qi -= 160.0
+	reliquary_stored = amount
+	reliquary_ready_at = Time.get_unix_time_from_system() + 60.0
+	_check_achievements()
+	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
+
+func reliquary_seconds_left() -> int:
+	return maxi(0, int(ceil(reliquary_ready_at - Time.get_unix_time_from_system())))
+
+func can_withdraw_reliquary() -> bool:
+	return reliquary_stored > 0.0 and reliquary_ready_at <= Time.get_unix_time_from_system()
+
+func withdraw_reliquary() -> bool:
+	if not can_withdraw_reliquary():
+		return false
+	var payout := reliquary_stored * 1.05
+	reliquary_stored = 0.0
+	reliquary_ready_at = 0.0
+	add_qi(payout)
 	mastery_changed.emit()
 	return true
 

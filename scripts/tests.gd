@@ -123,6 +123,10 @@ func _limpar_estado() -> void:
 	GameManager.dao_harmony_level = 0
 	GameManager.helmet_refinement_level = 0
 	GameManager.herb_garden_level = 0
+	GameManager.serenity_bell_level = 0
+	GameManager.moon_chalice_level = 0
+	GameManager.reliquary_stored = 0.0
+	GameManager.reliquary_ready_at = 0.0
 	GameManager.onboarding_step = 0
 	GameManager.onboarding_done = false
 	GameManager._event_cooldown = 100000.0
@@ -334,6 +338,9 @@ func _ready() -> void:
 	ok = _teste_dao_harmony() and ok
 	ok = _teste_helmet_refinement() and ok
 	ok = _teste_herb_garden() and ok
+	ok = _teste_serenity_bell() and ok
+	ok = _teste_moon_chalice() and ok
+	ok = _teste_qi_reliquary() and ok
 	ok = _teste_regressao_economia() and ok
 	ok = _teste_recompensa_diaria() and ok
 	ok = _teste_acerto_critico() and ok
@@ -1397,6 +1404,105 @@ func _teste_herb_garden() -> bool:
 	var migrado := SaveManager.load_save(SaveManager.SAVE_PATH)
 	GameManager.apply_state(migrado)
 	ok = checar("migracao jardim padrao", GameManager.herb_garden_level == 0) and ok
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH + ".bak"))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH + ".tmp"))
+	_limpar_estado()
+	return ok
+
+func _teste_serenity_bell() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao tocar sino sem qi", not GameManager.can_toll_serenity_bell()) and ok
+	GameManager.qi = 220.0
+	var base := GameManager.upgrade_cost("click_power")
+	ok = checar("tocar sino", GameManager.toll_serenity_bell()) and ok
+	ok = checar("sino gasta 220 qi", is_equal_approx(GameManager.qi, 0.0)) and ok
+	ok = checar("sino nivel 1", GameManager.serenity_bell_level == 1) and ok
+	ok = checar("sino desconto 1 por cento", is_equal_approx(GameManager.serenity_bell_discount(), 0.01)) and ok
+	ok = checar("sino barateia upgrade", is_equal_approx(GameManager.upgrade_cost("click_power"), base * 0.99)) and ok
+	GameManager.serenity_bell_level = 25
+	ok = checar("sino desconto maximo 20 por cento", is_equal_approx(GameManager.serenity_bell_discount(), 0.2)) and ok
+	GameManager.serenity_bell_level = 4
+	GameManager.qi = 100.0
+	SaveManager.save_atomic(SaveManager.SAVE_PATH, GameManager.capture_state())
+	var loaded := SaveManager.load_save(SaveManager.SAVE_PATH)
+	GameManager.serenity_bell_level = 0
+	GameManager.apply_state(loaded)
+	ok = checar("persistencia sino", GameManager.serenity_bell_level == 4) and ok
+	var velho := loaded.duplicate(true)
+	velho.erase("serenity_bell_level")
+	SaveManager.save_atomic(SaveManager.SAVE_PATH, velho)
+	var migrado := SaveManager.load_save(SaveManager.SAVE_PATH)
+	GameManager.apply_state(migrado)
+	ok = checar("migracao sino padrao", GameManager.serenity_bell_level == 0) and ok
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH + ".bak"))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH + ".tmp"))
+	_limpar_estado()
+	return ok
+
+func _teste_moon_chalice() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao encher calice sem pedras", not GameManager.can_fill_moon_chalice()) and ok
+	GameManager.spiritual_stones = 10
+	ok = checar("pode encher calice", GameManager.can_fill_moon_chalice()) and ok
+	ok = checar("calice nivel 0", is_equal_approx(GameManager.effective_combo_window(), 2.0)) and ok
+	ok = checar("encher calice", GameManager.fill_moon_chalice()) and ok
+	ok = checar("calice gasta 5 pedras", GameManager.spiritual_stones == 5) and ok
+	ok = checar("calice nivel 1", GameManager.moon_chalice_level == 1) and ok
+	ok = checar("calice combo 2.5", is_equal_approx(GameManager.effective_combo_window(), 2.5)) and ok
+	GameManager.cultivate_click()
+	ok = checar("calice aplica combo", is_equal_approx(GameManager.combo_timer, 2.5)) and ok
+	GameManager.moon_chalice_level = 6
+	SaveManager.save_atomic(SaveManager.SAVE_PATH, GameManager.capture_state())
+	var loaded := SaveManager.load_save(SaveManager.SAVE_PATH)
+	GameManager.moon_chalice_level = 0
+	GameManager.apply_state(loaded)
+	ok = checar("persistencia calice", GameManager.moon_chalice_level == 6) and ok
+	var velho := loaded.duplicate(true)
+	velho.erase("moon_chalice_level")
+	SaveManager.save_atomic(SaveManager.SAVE_PATH, velho)
+	var migrado := SaveManager.load_save(SaveManager.SAVE_PATH)
+	GameManager.apply_state(migrado)
+	ok = checar("migracao calice padrao", GameManager.moon_chalice_level == 0) and ok
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH + ".bak"))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH + ".tmp"))
+	_limpar_estado()
+	return ok
+
+func _teste_qi_reliquary() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao guardar relicario sem qi", not GameManager.can_store_reliquary_qi()) and ok
+	GameManager.qi = 1000.0
+	ok = checar("guardar relicario", GameManager.store_reliquary_qi()) and ok
+	ok = checar("relicario gasta 160 qi", is_equal_approx(GameManager.qi, 840.0)) and ok
+	ok = checar("relicario guarda 10 por cento", is_equal_approx(GameManager.reliquary_stored, 100.0)) and ok
+	ok = checar("relicario espera 60s", GameManager.reliquary_seconds_left() > 0) and ok
+	ok = checar("relicario nao saca cedo", not GameManager.can_withdraw_reliquary()) and ok
+	GameManager.reliquary_ready_at = 0.0
+	ok = checar("relicario saca", GameManager.withdraw_reliquary()) and ok
+	ok = checar("relicario devolve 5 por cento", is_equal_approx(GameManager.qi, 945.0)) and ok
+	ok = checar("relicario esvazia", is_equal_approx(GameManager.reliquary_stored, 0.0)) and ok
+	GameManager.qi = 1000.0
+	GameManager.store_reliquary_qi()
+	SaveManager.save_atomic(SaveManager.SAVE_PATH, GameManager.capture_state())
+	var loaded := SaveManager.load_save(SaveManager.SAVE_PATH)
+	GameManager.reliquary_stored = 0.0
+	GameManager.reliquary_ready_at = 0.0
+	GameManager.apply_state(loaded)
+	ok = checar("persistencia relicario", is_equal_approx(GameManager.reliquary_stored, 100.0)) and ok
+	ok = checar("persistencia relogio relicario", GameManager.reliquary_ready_at > 0.0) and ok
+	var velho := loaded.duplicate(true)
+	velho.erase("reliquary_stored")
+	velho.erase("reliquary_ready_at")
+	SaveManager.save_atomic(SaveManager.SAVE_PATH, velho)
+	var migrado := SaveManager.load_save(SaveManager.SAVE_PATH)
+	GameManager.apply_state(migrado)
+	ok = checar("migracao relicario padrao", is_equal_approx(GameManager.reliquary_stored, 0.0) and is_equal_approx(GameManager.reliquary_ready_at, 0.0)) and ok
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH + ".bak"))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH + ".tmp"))

@@ -34,6 +34,7 @@ def main() -> int:
     args = parser.parse_args()
 
     steps = [
+        [str(HERE / "sync_agents.py")],
         [str(HERE / "mechanics_agent.py")],
         [str(HERE / "image_agent.py"), "briefs"],
         [str(HERE / "image_agent.py"), "audit", *RECENT_ICONS, "--strict"],

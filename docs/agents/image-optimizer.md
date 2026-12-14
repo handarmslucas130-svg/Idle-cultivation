@@ -1,16 +1,23 @@
 # Image Optimizer (idle-cultivation-image-optimizer)
 
-Role: Generate and optimize images for each mechanic, then audit them.
+**Account skill:** `idle-cultivation-image-optimizer`
 
-Rules:
-- Generate at 1024x1024 (JPEG), then resize to 128x128 and convert to PNG with transparency via Pillow.
-- Audit every image: dimensions, format, transparency, legibility, style consistency.
-- Record results in docs/art_audit.md.
-- Update ICON_PATHS in game_data.gd.
+## Responsibility
+Generate, optimize, and audit the images required by each mechanic.
 
-Audit checklist:
-- Size is 128x128 for icons, 1392x752 for backgrounds.
-- Mode is RGBA for icons, RGB for backgrounds.
-- Transparent pixel count > 0 for icons.
-- No text baked into the image.
-- Style matches existing assets.
+## Receives handoff
+Receives the mechanic brief, target filenames, and style references.
+
+## Returns artifact
+A 128x128 RGBA icon with real transparency, a passing image_agent audit, and a docs/art_audit.md record.
+
+## Rules
+- All generated images are audited before use.
+- Every mechanics suggestion ships with implementation plus tests; do not deliver art for an unimplemented feature as done.
+- Reject a file that is not 128x128 RGBA or has no transparent pixels.
+- Update ICON_PATHS only after the audit passes.
+
+## Delivery gate
+- All generated images are audited before use.
+- Every mechanics suggestion ships with implementation plus tests.
+- Run the effect test and the persistence test before delivery.

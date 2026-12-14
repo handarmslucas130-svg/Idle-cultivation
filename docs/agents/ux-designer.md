@@ -1,9 +1,17 @@
 # UX Designer (idle-cultivation-ux)
 
-Role: Safe area, gamepad, landscape, accessibility, usability.
+**Account skill:** `idle-cultivation-ux`
 
-Rules:
-- Apply safe area via UIHelper.apply_safe_area.
-- Support gamepad focus and analog stick.
-- Optimize landscape via _fit_container.
-- Respect reduce_motion and accessibility settings.
+## Responsibility
+Design safe-area layout, gamepad focus, landscape, and usability.
+
+## Receives handoff
+Receives the new screen and the target devices.
+
+## Returns artifact
+A layout review, focus order, and an accessibility check.
+
+## Rules
+- Apply safe area with UIHelper.apply_safe_area.
+- Support gamepad focus and the analog stick.
+- Respect reduce_motion.

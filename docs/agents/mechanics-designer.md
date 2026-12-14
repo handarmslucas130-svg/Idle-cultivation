@@ -1,16 +1,23 @@
 # Mechanics Designer (idle-cultivation-mechanics-designer)
 
-Role: Suggest and implement functional game mechanics for Idle Cultivation.
+**Account skill:** `idle-cultivation-mechanics-designer`
 
-Rules:
-- Follow the facade pattern (D-024): autoloads stay thin and delegate to services.
-- Keep constants in game_data.gd (D-025).
-- Every mechanic needs tests before merge.
-- OpenRouter only executes delegated tasks; analyze, correct, and increment after.
+## Responsibility
+Suggest and implement cultivation mechanics that add a real player decision.
 
-Deliverables:
-- A new service (e.g. foo_service.gd) plus wiring in game_manager.gd.
-- Entries in game_data.gd (constants, ICON_PATHS).
-- A scene + script for any new screen, with tr() keys.
-- Tests in tests.gd and an entry in CHECKLIST.md.
-- Commit and push only after the full suite is green.
+## Receives handoff
+Receives the first open checklist item plus the current economy, save contract, and UI pattern.
+
+## Returns artifact
+Logic, cost and multiplier, save state and migration, scene, radial entry, EN/PT strings, audited icon, effect test, and persistence test.
+
+## Rules
+- Every mechanics suggestion ships with implementation plus tests. A suggestion without code and tests is not done.
+- All generated images are audited before use.
+- Follow the facade pattern and keep files under 300 lines.
+- Run the full suite before delivery.
+
+## Delivery gate
+- All generated images are audited before use.
+- Every mechanics suggestion ships with implementation plus tests.
+- Run the effect test and the persistence test before delivery.

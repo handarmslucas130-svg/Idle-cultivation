@@ -11,7 +11,8 @@ func upgrade_cost(upgrade_id: String) -> float:
 	var base := float(u["base_cost"]) * pow(float(u["cost_scale"]), float(lvl))
 	# Prestige mastery: each prestige reduces upgrade cost by 1% (max 50%).
 	var discount := clampf(0.01 * float(gm.prestige_count), 0.0, 0.5)
-	return base * (1.0 - discount)
+	var bell: float = 1.0 - float(gm.serenity_bell_discount())
+	return base * (1.0 - discount) * bell
 
 func can_upgrade(upgrade_id: String) -> bool:
 	var u = gm.UPGRADES[upgrade_id]

@@ -1,8 +1,17 @@
 # Game Designer (idle-cultivation-game-designer)
 
-Role: Define balance, progression, rewards, and player experience.
+**Account skill:** `idle-cultivation-game-designer`
 
-Rules:
-- Validate design decisions with data and playtests.
-- Keep idle loop engaging: clear next step, visible progress.
-- Avoid pay-to-win; monetization stays optional.
+## Responsibility
+Define the core loop, progression, rewards, and player experience.
+
+## Receives handoff
+Receives the mechanic proposal and current player data.
+
+## Returns artifact
+A design note with loop impact, player goal, and acceptance criteria.
+
+## Rules
+- Keep the next step visible to the player.
+- Validate decisions with data or a playtest.
+- Avoid pay-to-win.

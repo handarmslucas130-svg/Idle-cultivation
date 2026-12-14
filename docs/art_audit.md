@@ -118,3 +118,24 @@ Data: 2026-12-13.
 - Auditoria: image_agent.py audit --strict aprovou.
 - Brief: jardim de ervas com três brotos luminosos e uma folha ao centro, sem texto.
 - Status: APROVADA.
+
+## Sino da Serenidade — icon_serenity_bell.png
+- Arquivo: assets/images/icon_serenity_bell.png
+- Formato: PNG, RGBA, 128x128.
+- Transparência: 13133 pixels transparentes.
+- Auditoria: image_agent.py audit --strict aprovou.
+- Status: APROVADA.
+
+## Cálice da Lua — icon_moon_chalice.png
+- Arquivo: assets/images/icon_moon_chalice.png
+- Formato: PNG, RGBA, 128x128.
+- Transparência: 14429 pixels transparentes.
+- Auditoria: image_agent.py audit --strict aprovou.
+- Status: APROVADA.
+
+## Relicário de Qi — icon_qi_reliquary.png
+- Arquivo: assets/images/icon_qi_reliquary.png
+- Formato: PNG, RGBA, 128x128.
+- Transparência: 13134 pixels transparentes.
+- Auditoria: image_agent.py audit --strict aprovou.
+- Status: APROVADA.

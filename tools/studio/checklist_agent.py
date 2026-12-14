@@ -15,6 +15,7 @@ import re
 from datetime import datetime, timezone
 
 from mechanics_agent import ROOT, proposals
+from sync_agents import sync_checklist_roles
 
 SECTION = "## Ideias / revisão — Studio"
 RUN_PREFIX = "Última execução:"
@@ -60,6 +61,7 @@ def main() -> int:
     args = parser.parse_args()
 
     path = ROOT / "CHECKLIST.md"
+    roles_changed = sync_checklist_roles(path, dry_run=args.dry_run)
     text = path.read_text(encoding="utf-8")
     accepted, rejected = proposals()
     accepted = accepted[: args.limit]
@@ -75,7 +77,8 @@ def main() -> int:
 
     print(
         f"CHECKLIST_AGENT secao={'criada' if created else 'atualizada'} "
-        f"novos={len(accepted)} duplicadas={len(rejected)} dry_run={args.dry_run}"
+        f"novos={len(accepted)} duplicadas={len(rejected)} "
+        f"roles={'atualizados' if roles_changed else 'ok'} dry_run={args.dry_run}"
     )
     for i, item in enumerate(accepted, 1):
         print(f"+ S{start + i - 1}: {item['name']} (imagem: {item['image']})")

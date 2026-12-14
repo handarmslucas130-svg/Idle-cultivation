@@ -160,6 +160,9 @@ const ICON_PATHS := {
 	"dao_harmony": "res://assets/images/icon_dao_harmony.png",
 	"helmet_refinement": "res://assets/images/icon_helmet_refinement.png",
 	"herb_garden": "res://assets/images/icon_herb_garden.png",
+	"serenity_bell": "res://assets/images/icon_serenity_bell.png",
+	"moon_chalice": "res://assets/images/icon_moon_chalice.png",
+	"qi_reliquary": "res://assets/images/icon_qi_reliquary.png",
 }
 
 const PRESTIGE_TIERS := {
