@@ -173,6 +173,7 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] E19: Suíte completa re-executada (430 passou, 0 falhou) após novas mecânicas
 - [x] E20: Suíte completa re-executada (447 passou, 0 falhou) após novas mecânicas
 - [x] E21: Suíte completa re-executada (455 passou, 0 falhou) após novas mecânicas
+- [x] E22: Refino de Arma e Meditação Suprema comprovados end-to-end (persistência + migração + ícone auditado); suíte 459 passou, 0 falhou
 
 ## Documentação
 - [x] F1: Atualizar docs/menu_options.md

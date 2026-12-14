@@ -323,6 +323,7 @@ func _ready() -> void:
 	ok = _teste_armor_refinement() and ok
 	ok = _teste_weapon_refinement() and ok
 	ok = _teste_supreme_meditation() and ok
+	ok = _teste_persistencia_weapon_supreme() and ok
 	ok = _teste_rune_forge() and ok
 	ok = _teste_spirit_ascension() and ok
 	ok = _teste_essence_absorption() and ok
@@ -2033,6 +2034,32 @@ func _teste_supreme_meditation() -> bool:
 	var before := GameManager.supreme_meditation_level
 	ok = checar("supreme meditation ok", GameManager.supreme_meditate()) and ok
 	ok = checar("supreme meditation incrementa", GameManager.supreme_meditation_level == before + 1) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_persistencia_weapon_supreme() -> bool:
+	var ok := true
+	_limpar_estado()
+	GameManager.weapon_refinement_level = 2
+	GameManager.supreme_meditation_level = 3
+	SaveManager.save_atomic(SaveManager.SAVE_PATH, GameManager.capture_state())
+	var loaded := SaveManager.load_save(SaveManager.SAVE_PATH)
+	GameManager.weapon_refinement_level = 0
+	GameManager.supreme_meditation_level = 0
+	GameManager.apply_state(loaded)
+	ok = checar("persistencia weapon refinement", GameManager.weapon_refinement_level == 2) and ok
+	ok = checar("persistencia supreme meditation", GameManager.supreme_meditation_level == 3) and ok
+	var velho := loaded.duplicate(true)
+	velho.erase("weapon_refinement_level")
+	velho.erase("supreme_meditation_level")
+	SaveManager.save_atomic(SaveManager.SAVE_PATH, velho)
+	var migrado := SaveManager.load_save(SaveManager.SAVE_PATH)
+	GameManager.apply_state(migrado)
+	ok = checar("migracao weapon refinement padrao", GameManager.weapon_refinement_level == 0) and ok
+	ok = checar("migracao supreme meditation padrao", GameManager.supreme_meditation_level == 0) and ok
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH + ".bak"))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH + ".tmp"))
 	_limpar_estado()
 	return ok
 
