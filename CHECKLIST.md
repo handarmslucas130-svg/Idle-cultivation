@@ -140,6 +140,9 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] C94: Forja de Escudo (gasto de Qi para multiplicador)
 - [x] C95: Ascensão do Reino (gasto de pedras para multiplicador)
 - [x] C96: Cenas jogáveis (essence_absorption, jewel_refinement, shield_forge, realm_ascension) + entradas no menu radial
+- [x] C97: Harmonia do Dao (gasto de Qi para multiplicador)
+- [x] C98: Refino de Elmo (gasto de Qi para bônus de armadura)
+- [x] C99: Cenas jogáveis (dao_harmony, helmet_refinement) + entradas no menu radial
 
 ## Imagens (gerar + auditar)
 - [x] D1: Gerar ícones para mecânicas novas
@@ -169,6 +172,7 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] E18: Suíte completa re-executada (413 passou, 0 falhou) após novas mecânicas
 - [x] E19: Suíte completa re-executada (430 passou, 0 falhou) após novas mecânicas
 - [x] E20: Suíte completa re-executada (447 passou, 0 falhou) após novas mecânicas
+- [x] E21: Suíte completa re-executada (455 passou, 0 falhou) após novas mecânicas
 
 ## Documentação
 - [x] F1: Atualizar docs/menu_options.md
@@ -197,5 +201,5 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] Refino de Joia (gasto de Qi para bônus de anel)
 - [x] Forja de Escudo (gasto de Qi para multiplicador)
 - [x] Ascensão do Reino (gasto de pedras para multiplicador)
-- [ ] Harmonia do Dao (gasto de Qi para multiplicador)
-- [ ] Refino de Elmo (gasto de Qi para bônus de armadura)
+- [x] Harmonia do Dao (gasto de Qi para multiplicador)
+- [x] Refino de Elmo (gasto de Qi para bônus de armadura)

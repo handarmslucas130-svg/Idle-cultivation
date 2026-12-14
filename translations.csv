@@ -302,3 +302,9 @@ BTN_SHIELD_FORGE,Forge Shield,Forjar Escudo
 SCREEN_REALM_ASCENSION,Realm Ascension,Ascensão do Reino
 LABEL_REALM_ASCENSION,Realm Ascension Level: %d (mult x%.2f),Nível de Ascensão do Reino: %d (mult x%.2f)
 BTN_REALM_ASCENSION,Ascend Realm,Ascender Reino
+SCREEN_DAO_HARMONY,Dao Harmony,Harmonia do Dao
+LABEL_DAO_HARMONY,Dao Harmony Level: %d (mult x%.2f),Nível de Harmonia do Dao: %d (mult x%.2f)
+BTN_DAO_HARMONY,Harmonize Dao,Harmonizar Dao
+SCREEN_HELMET_REFINEMENT,Helmet Refinement,Refino de Elmo
+LABEL_HELMET_REFINEMENT,Helmet Refinement Level: %d (mult x%.2f),Nível de Refino de Elmo: %d (mult x%.2f)
+BTN_HELMET_REFINEMENT,Refine Helmet,Refinar Elmo

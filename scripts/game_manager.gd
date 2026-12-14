@@ -117,6 +117,8 @@ var essence_absorption_level: int = 0
 var jewel_refinement_level: int = 0
 var shield_forge_level: int = 0
 var realm_ascension_level: int = 0
+var dao_harmony_level: int = 0
+var helmet_refinement_level: int = 0
 var onboarding_step: int = 0
 var onboarding_done: bool = false
 var qi_history: Array = []
@@ -1224,6 +1226,32 @@ func ascend_realm() -> bool:
 	spend_spiritual_stones(4)
 	realm_ascension_level += 1
 	_check_achievements()
+	mastery_changed.emit()
+	return true
+
+func can_harmonize_dao() -> bool:
+	return qi >= 260.0
+
+func harmonize_dao() -> bool:
+	if not can_harmonize_dao():
+		return false
+	qi -= 260.0
+	dao_harmony_level += 1
+	_check_achievements()
+	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
+
+func can_refine_helmet() -> bool:
+	return qi >= 210.0
+
+func refine_helmet() -> bool:
+	if not can_refine_helmet():
+		return false
+	qi -= 210.0
+	helmet_refinement_level += 1
+	_check_achievements()
+	qi_changed.emit(qi)
 	mastery_changed.emit()
 	return true
 

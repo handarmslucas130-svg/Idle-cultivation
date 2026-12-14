@@ -157,6 +157,8 @@ const ICON_PATHS := {
 	"jewel_refinement": "res://assets/images/icon_jewel_refinement.png",
 	"shield_forge": "res://assets/images/icon_shield_forge.png",
 	"realm_ascension": "res://assets/images/icon_realm_ascension.png",
+	"dao_harmony": "res://assets/images/icon_dao_harmony.png",
+	"helmet_refinement": "res://assets/images/icon_helmet_refinement.png",
 }
 
 const PRESTIGE_TIERS := {

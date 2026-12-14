@@ -120,6 +120,8 @@ func _limpar_estado() -> void:
 	GameManager.jewel_refinement_level = 0
 	GameManager.shield_forge_level = 0
 	GameManager.realm_ascension_level = 0
+	GameManager.dao_harmony_level = 0
+	GameManager.helmet_refinement_level = 0
 	GameManager.onboarding_step = 0
 	GameManager.onboarding_done = false
 	GameManager._event_cooldown = 100000.0
@@ -327,6 +329,8 @@ func _ready() -> void:
 	ok = _teste_jewel_refinement() and ok
 	ok = _teste_shield_forge() and ok
 	ok = _teste_realm_ascension() and ok
+	ok = _teste_dao_harmony() and ok
+	ok = _teste_helmet_refinement() and ok
 	ok = _teste_regressao_economia() and ok
 	ok = _teste_recompensa_diaria() and ok
 	ok = _teste_acerto_critico() and ok
@@ -2106,5 +2110,30 @@ func _teste_realm_ascension() -> bool:
 	ok = checar("realm ascension ok", GameManager.ascend_realm()) and ok
 	ok = checar("realm ascension incrementa", GameManager.realm_ascension_level == before + 1) and ok
 	ok = checar("realm ascension gasta pedras", GameManager.spiritual_stones == stones_before - 4) and ok
+	_limpar_estado()
+	return ok
+
+
+func _teste_dao_harmony() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao dao harmony sem qi", not GameManager.can_harmonize_dao()) and ok
+	GameManager.qi = 300.0
+	ok = checar("pode dao harmony", GameManager.can_harmonize_dao()) and ok
+	var before := GameManager.dao_harmony_level
+	ok = checar("dao harmony ok", GameManager.harmonize_dao()) and ok
+	ok = checar("dao harmony incrementa", GameManager.dao_harmony_level == before + 1) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_helmet_refinement() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao helmet refinement sem qi", not GameManager.can_refine_helmet()) and ok
+	GameManager.qi = 300.0
+	ok = checar("pode helmet refinement", GameManager.can_refine_helmet()) and ok
+	var before := GameManager.helmet_refinement_level
+	ok = checar("helmet refinement ok", GameManager.refine_helmet()) and ok
+	ok = checar("helmet refinement incrementa", GameManager.helmet_refinement_level == before + 1) and ok
 	_limpar_estado()
 	return ok
