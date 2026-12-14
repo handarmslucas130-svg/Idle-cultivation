@@ -135,6 +135,11 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] C89: Forja de Runa (gasto de pedras para multiplicador)
 - [x] C90: Ascensão do Espírito (gasto de Qi para multiplicador)
 - [x] C91: Cenas jogáveis (weapon_refinement, supreme_meditation, rune_forge, spirit_ascension) + entradas no menu radial
+- [x] C92: Absorção de Essência (gasto de Qi para multiplicador)
+- [x] C93: Refino de Joia (gasto de Qi para bônus de anel)
+- [x] C94: Forja de Escudo (gasto de Qi para multiplicador)
+- [x] C95: Ascensão do Reino (gasto de pedras para multiplicador)
+- [x] C96: Cenas jogáveis (essence_absorption, jewel_refinement, shield_forge, realm_ascension) + entradas no menu radial
 
 ## Imagens (gerar + auditar)
 - [x] D1: Gerar ícones para mecânicas novas
@@ -163,6 +168,7 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] E17: Suíte completa re-executada (405 passou, 0 falhou) após novas mecânicas
 - [x] E18: Suíte completa re-executada (413 passou, 0 falhou) após novas mecânicas
 - [x] E19: Suíte completa re-executada (430 passou, 0 falhou) após novas mecânicas
+- [x] E20: Suíte completa re-executada (447 passou, 0 falhou) após novas mecânicas
 
 ## Documentação
 - [x] F1: Atualizar docs/menu_options.md
@@ -187,5 +193,9 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] Meditação Suprema (gasto de Qi para multiplicador)
 - [x] Forja de Runa (gasto de pedras para multiplicador)
 - [x] Ascensão do Espírito (gasto de Qi para multiplicador)
-- [ ] Absorção de Essência (gasto de Qi para multiplicador)
-- [ ] Refino de Joia (gasto de Qi para bônus de anel)
+- [x] Absorção de Essência (gasto de Qi para multiplicador)
+- [x] Refino de Joia (gasto de Qi para bônus de anel)
+- [x] Forja de Escudo (gasto de Qi para multiplicador)
+- [x] Ascensão do Reino (gasto de pedras para multiplicador)
+- [ ] Harmonia do Dao (gasto de Qi para multiplicador)
+- [ ] Refino de Elmo (gasto de Qi para bônus de armadura)

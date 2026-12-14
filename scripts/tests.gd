@@ -116,6 +116,10 @@ func _limpar_estado() -> void:
 	GameManager.supreme_meditation_level = 0
 	GameManager.rune_forge_level = 0
 	GameManager.spirit_ascension_level = 0
+	GameManager.essence_absorption_level = 0
+	GameManager.jewel_refinement_level = 0
+	GameManager.shield_forge_level = 0
+	GameManager.realm_ascension_level = 0
 	GameManager.onboarding_step = 0
 	GameManager.onboarding_done = false
 	GameManager._event_cooldown = 100000.0
@@ -319,6 +323,10 @@ func _ready() -> void:
 	ok = _teste_supreme_meditation() and ok
 	ok = _teste_rune_forge() and ok
 	ok = _teste_spirit_ascension() and ok
+	ok = _teste_essence_absorption() and ok
+	ok = _teste_jewel_refinement() and ok
+	ok = _teste_shield_forge() and ok
+	ok = _teste_realm_ascension() and ok
 	ok = _teste_regressao_economia() and ok
 	ok = _teste_recompensa_diaria() and ok
 	ok = _teste_acerto_critico() and ok
@@ -2047,5 +2055,56 @@ func _teste_spirit_ascension() -> bool:
 	var before := GameManager.spirit_ascension_level
 	ok = checar("spirit ascension ok", GameManager.ascend_spirit()) and ok
 	ok = checar("spirit ascension incrementa", GameManager.spirit_ascension_level == before + 1) and ok
+	_limpar_estado()
+	return ok
+
+
+func _teste_essence_absorption() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao essence absorption sem qi", not GameManager.can_absorb_essence()) and ok
+	GameManager.qi = 300.0
+	ok = checar("pode essence absorption", GameManager.can_absorb_essence()) and ok
+	var before := GameManager.essence_absorption_level
+	ok = checar("essence absorption ok", GameManager.absorb_essence()) and ok
+	ok = checar("essence absorption incrementa", GameManager.essence_absorption_level == before + 1) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_jewel_refinement() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao jewel refinement sem qi", not GameManager.can_refine_jewel()) and ok
+	GameManager.qi = 300.0
+	ok = checar("pode jewel refinement", GameManager.can_refine_jewel()) and ok
+	var before := GameManager.jewel_refinement_level
+	ok = checar("jewel refinement ok", GameManager.refine_jewel()) and ok
+	ok = checar("jewel refinement incrementa", GameManager.jewel_refinement_level == before + 1) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_shield_forge() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao shield forge sem qi", not GameManager.can_forge_shield()) and ok
+	GameManager.qi = 300.0
+	ok = checar("pode shield forge", GameManager.can_forge_shield()) and ok
+	var before := GameManager.shield_forge_level
+	ok = checar("shield forge ok", GameManager.forge_shield()) and ok
+	ok = checar("shield forge incrementa", GameManager.shield_forge_level == before + 1) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_realm_ascension() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao realm ascension sem pedras", not GameManager.can_ascend_realm()) and ok
+	GameManager.spiritual_stones = 4
+	ok = checar("pode realm ascension", GameManager.can_ascend_realm()) and ok
+	var before := GameManager.realm_ascension_level
+	var stones_before := GameManager.spiritual_stones
+	ok = checar("realm ascension ok", GameManager.ascend_realm()) and ok
+	ok = checar("realm ascension incrementa", GameManager.realm_ascension_level == before + 1) and ok
+	ok = checar("realm ascension gasta pedras", GameManager.spiritual_stones == stones_before - 4) and ok
 	_limpar_estado()
 	return ok

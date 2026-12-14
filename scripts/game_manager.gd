@@ -113,6 +113,10 @@ var weapon_refinement_level: int = 0
 var supreme_meditation_level: int = 0
 var rune_forge_level: int = 0
 var spirit_ascension_level: int = 0
+var essence_absorption_level: int = 0
+var jewel_refinement_level: int = 0
+var shield_forge_level: int = 0
+var realm_ascension_level: int = 0
 var onboarding_step: int = 0
 var onboarding_done: bool = false
 var qi_history: Array = []
@@ -1169,6 +1173,57 @@ func ascend_spirit() -> bool:
 	spirit_ascension_level += 1
 	_check_achievements()
 	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
+
+func can_absorb_essence() -> bool:
+	return qi >= 240.0
+
+func absorb_essence() -> bool:
+	if not can_absorb_essence():
+		return false
+	qi -= 240.0
+	essence_absorption_level += 1
+	_check_achievements()
+	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
+
+func can_refine_jewel() -> bool:
+	return qi >= 200.0
+
+func refine_jewel() -> bool:
+	if not can_refine_jewel():
+		return false
+	qi -= 200.0
+	jewel_refinement_level += 1
+	_check_achievements()
+	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
+
+func can_forge_shield() -> bool:
+	return qi >= 220.0
+
+func forge_shield() -> bool:
+	if not can_forge_shield():
+		return false
+	qi -= 220.0
+	shield_forge_level += 1
+	_check_achievements()
+	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
+
+func can_ascend_realm() -> bool:
+	return spiritual_stones >= 4
+
+func ascend_realm() -> bool:
+	if not can_ascend_realm():
+		return false
+	spend_spiritual_stones(4)
+	realm_ascension_level += 1
+	_check_achievements()
 	mastery_changed.emit()
 	return true
 

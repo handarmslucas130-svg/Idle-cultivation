@@ -153,6 +153,10 @@ const ICON_PATHS := {
 	"supreme_meditation": "res://assets/images/icon_supreme_meditation.png",
 	"rune_forge": "res://assets/images/icon_rune_forge.png",
 	"spirit_ascension": "res://assets/images/icon_spirit_ascension.png",
+	"essence_absorption": "res://assets/images/icon_essence_absorption.png",
+	"jewel_refinement": "res://assets/images/icon_jewel_refinement.png",
+	"shield_forge": "res://assets/images/icon_shield_forge.png",
+	"realm_ascension": "res://assets/images/icon_realm_ascension.png",
 }
 
 const PRESTIGE_TIERS := {

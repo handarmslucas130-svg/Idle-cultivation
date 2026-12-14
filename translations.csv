@@ -290,3 +290,15 @@ BTN_RUNE_FORGE,Forge Rune,Forjar Runa
 SCREEN_SPIRIT_ASCENSION,Spirit Ascension,Ascensão do Espírito
 LABEL_SPIRIT_ASCENSION,Spirit Ascension Level: %d (mult x%.2f),Nível de Ascensão do Espírito: %d (mult x%.2f)
 BTN_SPIRIT_ASCENSION,Ascend Spirit,Ascender Espírito
+SCREEN_ESSENCE_ABSORPTION,Essence Absorption,Absorção de Essência
+LABEL_ESSENCE_ABSORPTION,Essence Absorption Level: %d (mult x%.2f),Nível de Absorção de Essência: %d (mult x%.2f)
+BTN_ESSENCE_ABSORPTION,Absorb Essence,Absorver Essência
+SCREEN_JEWEL_REFINEMENT,Jewel Refinement,Refino de Joia
+LABEL_JEWEL_REFINEMENT,Jewel Refinement Level: %d (mult x%.2f),Nível de Refino de Joia: %d (mult x%.2f)
+BTN_JEWEL_REFINEMENT,Refine Jewel,Refinar Joia
+SCREEN_SHIELD_FORGE,Shield Forge,Forja de Escudo
+LABEL_SHIELD_FORGE,Shield Forge Level: %d (mult x%.2f),Nível de Forja de Escudo: %d (mult x%.2f)
+BTN_SHIELD_FORGE,Forge Shield,Forjar Escudo
+SCREEN_REALM_ASCENSION,Realm Ascension,Ascensão do Reino
+LABEL_REALM_ASCENSION,Realm Ascension Level: %d (mult x%.2f),Nível de Ascensão do Reino: %d (mult x%.2f)
+BTN_REALM_ASCENSION,Ascend Realm,Ascender Reino
