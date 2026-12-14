@@ -101,6 +101,10 @@ func _limpar_estado() -> void:
 	GameManager.soul_ascension_level = 0
 	GameManager.sect_fund_level = 0
 	GameManager.beast_bond_level = 0
+	GameManager.karma_purification_level = 0
+	GameManager.destiny_reading_level = 0
+	GameManager.meditation_deepening_level = 0
+	GameManager.tribulation_endurance_level = 0
 	GameManager.onboarding_step = 0
 	GameManager.onboarding_done = false
 	GameManager._event_cooldown = 100000.0
@@ -289,6 +293,10 @@ func _ready() -> void:
 	ok = _teste_soul_ascension() and ok
 	ok = _teste_sect_fund() and ok
 	ok = _teste_beast_bond() and ok
+	ok = _teste_karma_purification() and ok
+	ok = _teste_destiny_reading() and ok
+	ok = _teste_meditation_deepening() and ok
+	ok = _teste_tribulation_endurance() and ok
 	ok = _teste_regressao_economia() and ok
 	ok = _teste_recompensa_diaria() and ok
 	ok = _teste_acerto_critico() and ok
@@ -1821,5 +1829,56 @@ func _teste_beast_bond() -> bool:
 	var before := GameManager.beast_bond_level
 	ok = checar("beast bond ok", GameManager.bond_beast()) and ok
 	ok = checar("beast bond incrementa", GameManager.beast_bond_level == before + 1) and ok
+	_limpar_estado()
+	return ok
+
+
+func _teste_karma_purification() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao karma purification sem qi", not GameManager.can_purify_karma()) and ok
+	GameManager.qi = 200.0
+	ok = checar("pode karma purification", GameManager.can_purify_karma()) and ok
+	var before := GameManager.karma_purification_level
+	ok = checar("karma purification ok", GameManager.purify_karma()) and ok
+	ok = checar("karma purification incrementa", GameManager.karma_purification_level == before + 1) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_destiny_reading() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao destiny reading sem pedras", not GameManager.can_read_destiny()) and ok
+	GameManager.spiritual_stones = 4
+	ok = checar("pode destiny reading", GameManager.can_read_destiny()) and ok
+	var before := GameManager.destiny_reading_level
+	var stones_before := GameManager.spiritual_stones
+	ok = checar("destiny reading ok", GameManager.read_destiny()) and ok
+	ok = checar("destiny reading incrementa", GameManager.destiny_reading_level == before + 1) and ok
+	ok = checar("destiny reading gasta pedras", GameManager.spiritual_stones == stones_before - 4) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_meditation_deepening() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao meditation deepening sem qi", not GameManager.can_deepen_meditation()) and ok
+	GameManager.qi = 300.0
+	ok = checar("pode meditation deepening", GameManager.can_deepen_meditation()) and ok
+	var before := GameManager.meditation_deepening_level
+	ok = checar("meditation deepening ok", GameManager.deepen_meditation()) and ok
+	ok = checar("meditation deepening incrementa", GameManager.meditation_deepening_level == before + 1) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_tribulation_endurance() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao tribulation endurance sem qi", not GameManager.can_endure_tribulation()) and ok
+	GameManager.qi = 300.0
+	ok = checar("pode tribulation endurance", GameManager.can_endure_tribulation()) and ok
+	var before := GameManager.tribulation_endurance_level
+	ok = checar("tribulation endurance ok", GameManager.endure_tribulation()) and ok
+	ok = checar("tribulation endurance incrementa", GameManager.tribulation_endurance_level == before + 1) and ok
 	_limpar_estado()
 	return ok

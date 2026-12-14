@@ -115,6 +115,11 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] C69: Fundo de Seita (gasto de Qi para multiplicador)
 - [x] C70: Vínculo de Fera (gasto de Qi para multiplicador)
 - [x] C71: Cenas jogáveis (heavenly_dao, soul_ascension, sect_fund, beast_bond) + entradas no menu radial
+- [x] C72: Purificação do Karma (gasto de Qi para multiplicador)
+- [x] C73: Leitura do Destino (gasto de pedras para multiplicador)
+- [x] C74: Aprofundamento da Meditação (gasto de Qi para multiplicador)
+- [x] C75: Resistência à Tribulação (gasto de Qi para multiplicador)
+- [x] C76: Cenas jogáveis (karma_purification, destiny_reading, meditation_deepening, tribulation_endurance) + entradas no menu radial
 
 ## Imagens (gerar + auditar)
 - [x] D1: Gerar ícones para mecânicas novas
@@ -138,6 +143,7 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] E12: Suíte completa re-executada (330 passou, 0 falhou) após novas mecânicas
 - [x] E13: Suíte completa re-executada (348 passou, 0 falhou) após novas mecânicas
 - [x] E14: Suíte completa re-executada (365 passou, 0 falhou) após novas mecânicas
+- [x] E15: Suíte completa re-executada (382 passou, 0 falhou) após novas mecânicas
 
 ## Documentação
 - [x] F1: Atualizar docs/menu_options.md
@@ -150,3 +156,7 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] G1: Commit com escopo separado
 - [x] G2: Push via cloud_git
 - [x] G3: Verificar push
+## Ideas
+- [ ] Compreensão Celestial (gasto de Qi para multiplicador)
+- [ ] Refino da Veia Espiritual (gasto de pedras para multiplicador)
+- [ ] Forja de Elixir (gasto de Qi para bônus de poção)

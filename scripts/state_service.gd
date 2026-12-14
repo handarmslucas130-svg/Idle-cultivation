@@ -69,6 +69,10 @@ func capture_state() -> Dictionary:
 		"soul_ascension_level": gm.soul_ascension_level,
 		"sect_fund_level": gm.sect_fund_level,
 		"beast_bond_level": gm.beast_bond_level,
+		"karma_purification_level": gm.karma_purification_level,
+		"destiny_reading_level": gm.destiny_reading_level,
+		"meditation_deepening_level": gm.meditation_deepening_level,
+		"tribulation_endurance_level": gm.tribulation_endurance_level,
 		"high_contrast": gm.high_contrast,
 		"text_scale": gm.text_scale,
 		"colorblind_mode": gm.colorblind_mode,
@@ -186,6 +190,10 @@ func apply_state(data: Dictionary) -> void:
 	gm.soul_ascension_level = int(data.get("soul_ascension_level", 0))
 	gm.sect_fund_level = int(data.get("sect_fund_level", 0))
 	gm.beast_bond_level = int(data.get("beast_bond_level", 0))
+	gm.karma_purification_level = int(data.get("karma_purification_level", 0))
+	gm.destiny_reading_level = int(data.get("destiny_reading_level", 0))
+	gm.meditation_deepening_level = int(data.get("meditation_deepening_level", 0))
+	gm.tribulation_endurance_level = int(data.get("tribulation_endurance_level", 0))
 	gm.memory_multiplier = 1.0 + 0.1 * float(gm.memory_level)
 	gm.high_contrast = bool(data.get("high_contrast", false))
 	gm.text_scale = float(data.get("text_scale", 1.0))

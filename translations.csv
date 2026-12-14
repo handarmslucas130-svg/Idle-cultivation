@@ -245,3 +245,15 @@ BTN_SECT_FUND,Invest Sect Fund,Investir no Fundo de Seita
 SCREEN_BEAST_BOND,Beast Bond,Vínculo de Fera
 LABEL_BEAST_BOND,Beast Bond Level: %d (mult x%.2f),Nível de Vínculo de Fera: %d (mult x%.2f)
 BTN_BEAST_BOND,Bond Beast,Vincular Fera
+SCREEN_KARMA_PURIFICATION,Karma Purification,Purificação do Karma
+LABEL_KARMA_PURIFICATION,Karma Purification Level: %d (mult x%.2f),Nível de Purificação do Karma: %d (mult x%.2f)
+BTN_KARMA_PURIFICATION,Purify Karma,Purificar Karma
+SCREEN_DESTINY_READING,Destiny Reading,Leitura do Destino
+LABEL_DESTINY_READING,Destiny Reading Level: %d (mult x%.2f),Nível de Leitura do Destino: %d (mult x%.2f)
+BTN_DESTINY_READING,Read Destiny,Ler Destino
+SCREEN_MEDITATION_DEEPENING,Meditation Deepening,Aprofundamento da Meditação
+LABEL_MEDITATION_DEEPENING,Meditation Deepening Level: %d (mult x%.2f),Nível de Aprofundamento da Meditação: %d (mult x%.2f)
+BTN_MEDITATION_DEEPENING,Deepen Meditation,Aprofundar Meditação
+SCREEN_TRIBULATION_ENDURANCE,Tribulation Endurance,Resistência à Tribulação
+LABEL_TRIBULATION_ENDURANCE,Tribulation Endurance Level: %d (mult x%.2f),Nível de Resistência à Tribulação: %d (mult x%.2f)
+BTN_TRIBULATION_ENDURANCE,Endure Tribulation,Suportar Tribulação

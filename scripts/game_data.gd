@@ -138,6 +138,10 @@ const ICON_PATHS := {
 	"soul_ascension": "res://assets/images/icon_soul_ascension.png",
 	"sect_fund": "res://assets/images/icon_sect_fund.png",
 	"beast_bond": "res://assets/images/icon_beast_bond.png",
+	"karma_purification": "res://assets/images/icon_karma_purification.png",
+	"destiny_reading": "res://assets/images/icon_destiny_reading.png",
+	"meditation_deepening": "res://assets/images/icon_meditation_deepening.png",
+	"tribulation_endurance": "res://assets/images/icon_tribulation_endurance.png",
 }
 
 const PRESTIGE_TIERS := {

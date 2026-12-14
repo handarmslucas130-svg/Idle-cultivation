@@ -98,6 +98,10 @@ var heavenly_dao_level: int = 0
 var soul_ascension_level: int = 0
 var sect_fund_level: int = 0
 var beast_bond_level: int = 0
+var karma_purification_level: int = 0
+var destiny_reading_level: int = 0
+var meditation_deepening_level: int = 0
+var tribulation_endurance_level: int = 0
 var onboarding_step: int = 0
 var onboarding_done: bool = false
 var qi_history: Array = []
@@ -960,6 +964,57 @@ func bond_beast() -> bool:
 		return false
 	qi -= 220.0
 	beast_bond_level += 1
+	_check_achievements()
+	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
+
+func can_purify_karma() -> bool:
+	return qi >= 180.0
+
+func purify_karma() -> bool:
+	if not can_purify_karma():
+		return false
+	qi -= 180.0
+	karma_purification_level += 1
+	_check_achievements()
+	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
+
+func can_read_destiny() -> bool:
+	return spiritual_stones >= 4
+
+func read_destiny() -> bool:
+	if not can_read_destiny():
+		return false
+	spend_spiritual_stones(4)
+	destiny_reading_level += 1
+	_check_achievements()
+	mastery_changed.emit()
+	return true
+
+func can_deepen_meditation() -> bool:
+	return qi >= 200.0
+
+func deepen_meditation() -> bool:
+	if not can_deepen_meditation():
+		return false
+	qi -= 200.0
+	meditation_deepening_level += 1
+	_check_achievements()
+	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
+
+func can_endure_tribulation() -> bool:
+	return qi >= 220.0
+
+func endure_tribulation() -> bool:
+	if not can_endure_tribulation():
+		return false
+	qi -= 220.0
+	tribulation_endurance_level += 1
 	_check_achievements()
 	qi_changed.emit(qi)
 	mastery_changed.emit()
