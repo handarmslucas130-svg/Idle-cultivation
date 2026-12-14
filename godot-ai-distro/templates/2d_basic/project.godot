@@ -1,0 +1,27 @@
+; Engine configuration file.
+
+config_version=5
+
+[application]
+
+config/name="Meu Jogo 2D"
+config/description="Template 2D basico com IA integrada"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[autoload]
+
+GameManager="*res://scripts/game_manager.gd"
+AIHelper="*res://addons/ai_assistant/ai_helper.gd"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
