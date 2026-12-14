@@ -109,6 +109,10 @@ var meditation_transcendente_level: int = 0
 var talisman_forge_level: int = 0
 var dao_ascension_level: int = 0
 var armor_refinement_level: int = 0
+var weapon_refinement_level: int = 0
+var supreme_meditation_level: int = 0
+var rune_forge_level: int = 0
+var spirit_ascension_level: int = 0
 var onboarding_step: int = 0
 var onboarding_done: bool = false
 var qi_history: Array = []
@@ -1112,6 +1116,57 @@ func refine_armor() -> bool:
 		return false
 	qi -= 200.0
 	armor_refinement_level += 1
+	_check_achievements()
+	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
+
+func can_refine_weapon() -> bool:
+	return qi >= 200.0
+
+func refine_weapon() -> bool:
+	if not can_refine_weapon():
+		return false
+	qi -= 200.0
+	weapon_refinement_level += 1
+	_check_achievements()
+	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
+
+func can_supreme_meditate() -> bool:
+	return qi >= 240.0
+
+func supreme_meditate() -> bool:
+	if not can_supreme_meditate():
+		return false
+	qi -= 240.0
+	supreme_meditation_level += 1
+	_check_achievements()
+	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
+
+func can_forge_rune() -> bool:
+	return spiritual_stones >= 4
+
+func forge_rune() -> bool:
+	if not can_forge_rune():
+		return false
+	spend_spiritual_stones(4)
+	rune_forge_level += 1
+	_check_achievements()
+	mastery_changed.emit()
+	return true
+
+func can_ascend_spirit() -> bool:
+	return qi >= 240.0
+
+func ascend_spirit() -> bool:
+	if not can_ascend_spirit():
+		return false
+	qi -= 240.0
+	spirit_ascension_level += 1
 	_check_achievements()
 	qi_changed.emit(qi)
 	mastery_changed.emit()

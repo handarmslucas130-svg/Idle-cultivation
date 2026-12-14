@@ -149,6 +149,10 @@ const ICON_PATHS := {
 	"talisman_forge": "res://assets/images/icon_talisman_forge.png",
 	"dao_ascension": "res://assets/images/icon_dao_ascension.png",
 	"armor_refinement": "res://assets/images/icon_armor_refinement.png",
+	"weapon_refinement": "res://assets/images/icon_weapon_refinement.png",
+	"supreme_meditation": "res://assets/images/icon_supreme_meditation.png",
+	"rune_forge": "res://assets/images/icon_rune_forge.png",
+	"spirit_ascension": "res://assets/images/icon_spirit_ascension.png",
 }
 
 const PRESTIGE_TIERS := {

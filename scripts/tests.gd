@@ -112,6 +112,10 @@ func _limpar_estado() -> void:
 	GameManager.talisman_forge_level = 0
 	GameManager.dao_ascension_level = 0
 	GameManager.armor_refinement_level = 0
+	GameManager.weapon_refinement_level = 0
+	GameManager.supreme_meditation_level = 0
+	GameManager.rune_forge_level = 0
+	GameManager.spirit_ascension_level = 0
 	GameManager.onboarding_step = 0
 	GameManager.onboarding_done = false
 	GameManager._event_cooldown = 100000.0
@@ -311,6 +315,10 @@ func _ready() -> void:
 	ok = _teste_talisman_forge() and ok
 	ok = _teste_dao_ascension() and ok
 	ok = _teste_armor_refinement() and ok
+	ok = _teste_weapon_refinement() and ok
+	ok = _teste_supreme_meditation() and ok
+	ok = _teste_rune_forge() and ok
+	ok = _teste_spirit_ascension() and ok
 	ok = _teste_regressao_economia() and ok
 	ok = _teste_recompensa_diaria() and ok
 	ok = _teste_acerto_critico() and ok
@@ -1988,5 +1996,56 @@ func _teste_armor_refinement() -> bool:
 	var before := GameManager.armor_refinement_level
 	ok = checar("armor refinement ok", GameManager.refine_armor()) and ok
 	ok = checar("armor refinement incrementa", GameManager.armor_refinement_level == before + 1) and ok
+	_limpar_estado()
+	return ok
+
+
+func _teste_weapon_refinement() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao weapon refinement sem qi", not GameManager.can_refine_weapon()) and ok
+	GameManager.qi = 300.0
+	ok = checar("pode weapon refinement", GameManager.can_refine_weapon()) and ok
+	var before := GameManager.weapon_refinement_level
+	ok = checar("weapon refinement ok", GameManager.refine_weapon()) and ok
+	ok = checar("weapon refinement incrementa", GameManager.weapon_refinement_level == before + 1) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_supreme_meditation() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao supreme meditation sem qi", not GameManager.can_supreme_meditate()) and ok
+	GameManager.qi = 300.0
+	ok = checar("pode supreme meditation", GameManager.can_supreme_meditate()) and ok
+	var before := GameManager.supreme_meditation_level
+	ok = checar("supreme meditation ok", GameManager.supreme_meditate()) and ok
+	ok = checar("supreme meditation incrementa", GameManager.supreme_meditation_level == before + 1) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_rune_forge() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao rune forge sem pedras", not GameManager.can_forge_rune()) and ok
+	GameManager.spiritual_stones = 4
+	ok = checar("pode rune forge", GameManager.can_forge_rune()) and ok
+	var before := GameManager.rune_forge_level
+	var stones_before := GameManager.spiritual_stones
+	ok = checar("rune forge ok", GameManager.forge_rune()) and ok
+	ok = checar("rune forge incrementa", GameManager.rune_forge_level == before + 1) and ok
+	ok = checar("rune forge gasta pedras", GameManager.spiritual_stones == stones_before - 4) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_spirit_ascension() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao spirit ascension sem qi", not GameManager.can_ascend_spirit()) and ok
+	GameManager.qi = 300.0
+	ok = checar("pode spirit ascension", GameManager.can_ascend_spirit()) and ok
+	var before := GameManager.spirit_ascension_level
+	ok = checar("spirit ascension ok", GameManager.ascend_spirit()) and ok
+	ok = checar("spirit ascension incrementa", GameManager.spirit_ascension_level == before + 1) and ok
 	_limpar_estado()
 	return ok

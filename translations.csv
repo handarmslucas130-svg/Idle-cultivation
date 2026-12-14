@@ -278,3 +278,15 @@ BTN_DAO_ASCENSION,Ascend Dao,Ascender Dao
 SCREEN_ARMOR_REFINEMENT,Armor Refinement,Refino de Armadura
 LABEL_ARMOR_REFINEMENT,Armor Refinement Level: %d (mult x%.2f),Nível de Refino de Armadura: %d (mult x%.2f)
 BTN_ARMOR_REFINEMENT,Refine Armor,Refinar Armadura
+SCREEN_WEAPON_REFINEMENT,Weapon Refinement,Refino de Arma
+LABEL_WEAPON_REFINEMENT,Weapon Refinement Level: %d (mult x%.2f),Nível de Refino de Arma: %d (mult x%.2f)
+BTN_WEAPON_REFINEMENT,Refine Weapon,Refinar Arma
+SCREEN_SUPREME_MEDITATION,Supreme Meditation,Meditação Suprema
+LABEL_SUPREME_MEDITATION,Supreme Meditation Level: %d (mult x%.2f),Nível de Meditação Suprema: %d (mult x%.2f)
+BTN_SUPREME_MEDITATION,Supreme Meditate,Meditar Supremamente
+SCREEN_RUNE_FORGE,Rune Forge,Forja de Runa
+LABEL_RUNE_FORGE,Rune Forge Level: %d (mult x%.2f),Nível de Forja de Runa: %d (mult x%.2f)
+BTN_RUNE_FORGE,Forge Rune,Forjar Runa
+SCREEN_SPIRIT_ASCENSION,Spirit Ascension,Ascensão do Espírito
+LABEL_SPIRIT_ASCENSION,Spirit Ascension Level: %d (mult x%.2f),Nível de Ascensão do Espírito: %d (mult x%.2f)
+BTN_SPIRIT_ASCENSION,Ascend Spirit,Ascender Espírito
