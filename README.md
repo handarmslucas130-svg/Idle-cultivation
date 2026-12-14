@@ -29,6 +29,7 @@ e gratuitos — Groq, Gemini, OpenRouter, Freebuff, Kilo, LLM7 e outros.
 - `plugins/ai_assistant/` — plugin de editor com chat de IA e teste de chave
 - `tools/` — scripts Python (geracao de audio, descricoes de icones, teste de chave, build)
 - `templates/2d_basic/` — template de projeto 2D com IA integrada
+- `templates/3d_basic/` — template de projeto 3D com IA integrada
 - `presets/export_presets.cfg` — presets de exportacao (Windows, Linux, Web, Android)
 - `docs/` — documentacao de configuracao e provedores
 
@@ -39,8 +40,10 @@ e gratuitos — Groq, Gemini, OpenRouter, Freebuff, Kilo, LLM7 e outros.
 
 1. Baixe/clonde o repositorio e execute `godot-ai-distro/Godot_v4.8-stable_win64.exe`.
 2. Crie um projeto novo ou abra um template em `godot-ai-distro/templates/`.
-3. Para IA no editor: copie `plugins/ai_assistant/` para a pasta `addons/` do projeto
-   e ative em **Projeto -> Plugins**.
+3. Para IA no editor em qualquer projeto 2D ou 3D:
+   - Use um dos templates em `templates/` (plugin ja ativado), ou
+   - Rode `python3 tools/install_ai_plugin.py --project /caminho/do/projeto`
+     (ou `--global` para instalar em todos os projetos).
 4. Configure as variaveis de ambiente (veja `docs/SETUP_AI.md`).
 5. O painel de IA aparece no lado direito do editor.
 
@@ -59,7 +62,8 @@ godot-ai-distro/
 │   ├── test_ai_key.py                     # testa chave de API
 │   └── build_distro.py                    # empacota a distro em ZIP
 ├── templates/
-│   └── 2d_basic/                          # template 2D com IA integrada
+│   ├── 2d_basic/                          # template 2D com IA integrada
+│   └── 3d_basic/                          # template 3D com IA integrada
 ├── presets/
 │   └── export_presets.cfg                 # presets Windows/Linux/Web/Android
 └── docs/
@@ -120,7 +124,7 @@ Lista completa em `docs/PROVIDERS.md`.
 
 ## Template 2D
 
-O template `templates/2d_basic/` inclui:
+Os templates `templates/2d_basic/` e `templates/3d_basic/` incluem:
 
 - `project.godot` configurado
 - Cena principal e script de exemplo
