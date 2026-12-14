@@ -266,3 +266,9 @@ BTN_SPIRIT_VEIN_REFINEMENT,Refine Spirit Vein,Refinar Veia Espiritual
 SCREEN_ELIXIR_FORGE,Elixir Forge,Forja de Elixir
 LABEL_ELIXIR_FORGE,Elixir Forge Level: %d (yield %d),Nível de Forja de Elixir: %d (rendimento %d)
 BTN_ELIXIR_FORGE,Forge Elixir,Forjar Elixir
+SCREEN_MEDITATION_TRANSCENDENTE,Meditation Transcendente,Meditação Transcendente
+LABEL_MEDITATION_TRANSCENDENTE,Meditation Transcendente Level: %d (mult x%.2f),Nível de Meditação Transcendente: %d (mult x%.2f)
+BTN_MEDITATION_TRANSCENDENTE,Transcend Meditation,Transcender Meditação
+SCREEN_TALISMAN_FORGE,Talisman Forge,Forja de Talismã
+LABEL_TALISMAN_FORGE,Talisman Forge Level: %d (bonus +%.2f),Nível de Forja de Talismã: %d (bônus +%.2f)
+BTN_TALISMAN_FORGE,Forge Talisman,Forjar Talismã

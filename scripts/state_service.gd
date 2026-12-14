@@ -76,6 +76,8 @@ func capture_state() -> Dictionary:
 		"celestial_comprehension_level": gm.celestial_comprehension_level,
 		"spirit_vein_refinement_level": gm.spirit_vein_refinement_level,
 		"elixir_forge_level": gm.elixir_forge_level,
+		"meditation_transcendente_level": gm.meditation_transcendente_level,
+		"talisman_forge_level": gm.talisman_forge_level,
 		"high_contrast": gm.high_contrast,
 		"text_scale": gm.text_scale,
 		"colorblind_mode": gm.colorblind_mode,
@@ -200,6 +202,8 @@ func apply_state(data: Dictionary) -> void:
 	gm.celestial_comprehension_level = int(data.get("celestial_comprehension_level", 0))
 	gm.spirit_vein_refinement_level = int(data.get("spirit_vein_refinement_level", 0))
 	gm.elixir_forge_level = int(data.get("elixir_forge_level", 0))
+	gm.meditation_transcendente_level = int(data.get("meditation_transcendente_level", 0))
+	gm.talisman_forge_level = int(data.get("talisman_forge_level", 0))
 	gm.memory_multiplier = 1.0 + 0.1 * float(gm.memory_level)
 	gm.high_contrast = bool(data.get("high_contrast", false))
 	gm.text_scale = float(data.get("text_scale", 1.0))

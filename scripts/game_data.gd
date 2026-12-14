@@ -145,6 +145,8 @@ const ICON_PATHS := {
 	"celestial_comprehension": "res://assets/images/icon_celestial_comprehension.png",
 	"spirit_vein_refinement": "res://assets/images/icon_spirit_vein_refinement.png",
 	"elixir_forge": "res://assets/images/icon_elixir_forge.png",
+	"meditation_transcendente": "res://assets/images/icon_meditation_transcendente.png",
+	"talisman_forge": "res://assets/images/icon_talisman_forge.png",
 }
 
 const PRESTIGE_TIERS := {

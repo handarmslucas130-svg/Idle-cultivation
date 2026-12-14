@@ -105,6 +105,8 @@ var tribulation_endurance_level: int = 0
 var celestial_comprehension_level: int = 0
 var spirit_vein_refinement_level: int = 0
 var elixir_forge_level: int = 0
+var meditation_transcendente_level: int = 0
+var talisman_forge_level: int = 0
 var onboarding_step: int = 0
 var onboarding_done: bool = false
 var qi_history: Array = []
@@ -677,7 +679,7 @@ func craft_talisman() -> bool:
 	if not can_craft_talisman():
 		return false
 	qi -= 120.0
-	talisman_power += 0.1
+	talisman_power += 0.1 + 0.05 * float(talisman_forge_level)
 	_check_achievements()
 	qi_changed.emit(qi)
 	mastery_changed.emit()
@@ -1056,6 +1058,32 @@ func forge_elixir() -> bool:
 		return false
 	qi -= 200.0
 	elixir_forge_level += 1
+	_check_achievements()
+	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
+
+func can_transcend_meditation() -> bool:
+	return qi >= 220.0
+
+func transcend_meditation() -> bool:
+	if not can_transcend_meditation():
+		return false
+	qi -= 220.0
+	meditation_transcendente_level += 1
+	_check_achievements()
+	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
+
+func can_forge_talisman() -> bool:
+	return qi >= 200.0
+
+func forge_talisman() -> bool:
+	if not can_forge_talisman():
+		return false
+	qi -= 200.0
+	talisman_forge_level += 1
 	_check_achievements()
 	qi_changed.emit(qi)
 	mastery_changed.emit()

@@ -108,6 +108,8 @@ func _limpar_estado() -> void:
 	GameManager.celestial_comprehension_level = 0
 	GameManager.spirit_vein_refinement_level = 0
 	GameManager.elixir_forge_level = 0
+	GameManager.meditation_transcendente_level = 0
+	GameManager.talisman_forge_level = 0
 	GameManager.onboarding_step = 0
 	GameManager.onboarding_done = false
 	GameManager._event_cooldown = 100000.0
@@ -303,6 +305,8 @@ func _ready() -> void:
 	ok = _teste_celestial_comprehension() and ok
 	ok = _teste_spirit_vein_refinement() and ok
 	ok = _teste_elixir_forge() and ok
+	ok = _teste_meditation_transcendente() and ok
+	ok = _teste_talisman_forge() and ok
 	ok = _teste_regressao_economia() and ok
 	ok = _teste_recompensa_diaria() and ok
 	ok = _teste_acerto_critico() and ok
@@ -1930,5 +1934,30 @@ func _teste_elixir_forge() -> bool:
 	GameManager.elixir_forge_level = 1
 	ok = checar("elixir forge craft yield", GameManager.craft_pill("qi_pill")) and ok
 	ok = checar("elixir forge concede 2 pilulas", GameManager.pills.get("qi_pill", 0) == 2) and ok
+	_limpar_estado()
+	return ok
+
+
+func _teste_meditation_transcendente() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao meditation transcendente sem qi", not GameManager.can_transcend_meditation()) and ok
+	GameManager.qi = 300.0
+	ok = checar("pode meditation transcendente", GameManager.can_transcend_meditation()) and ok
+	var before := GameManager.meditation_transcendente_level
+	ok = checar("meditation transcendente ok", GameManager.transcend_meditation()) and ok
+	ok = checar("meditation transcendente incrementa", GameManager.meditation_transcendente_level == before + 1) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_talisman_forge() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao talisman forge sem qi", not GameManager.can_forge_talisman()) and ok
+	GameManager.qi = 300.0
+	ok = checar("pode talisman forge", GameManager.can_forge_talisman()) and ok
+	var before := GameManager.talisman_forge_level
+	ok = checar("talisman forge ok", GameManager.forge_talisman()) and ok
+	ok = checar("talisman forge incrementa", GameManager.talisman_forge_level == before + 1) and ok
 	_limpar_estado()
 	return ok

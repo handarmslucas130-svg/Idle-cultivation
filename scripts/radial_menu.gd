@@ -138,6 +138,8 @@ func setup_main_menu(background: Texture2D = null, character: Texture2D = null) 
 		{"id": "celestial_comprehension", "label": "CelestialComprehension", "icon": _icon("celestial_comprehension"), "callback": func(): ScreenStack.push("res://scenes/celestial_comprehension.tscn")},
 		{"id": "spirit_vein_refinement", "label": "SpiritVeinRefinement", "icon": _icon("spirit_vein_refinement"), "callback": func(): ScreenStack.push("res://scenes/spirit_vein_refinement.tscn")},
 		{"id": "elixir_forge", "label": "ElixirForge", "icon": _icon("elixir_forge"), "callback": func(): ScreenStack.push("res://scenes/elixir_forge.tscn")},
+		{"id": "meditation_transcendente", "label": "MeditationTranscendente", "icon": _icon("meditation_transcendente"), "callback": func(): ScreenStack.push("res://scenes/meditation_transcendente.tscn")},
+		{"id": "talisman_forge", "label": "TalismanForge", "icon": _icon("talisman_forge"), "callback": func(): ScreenStack.push("res://scenes/talisman_forge.tscn")},
 		{"id": "pill_craft", "label": tr("MENU_PILL"), "icon": _icon("pill"), "callback": func(): ScreenStack.push("res://scenes/pill_craft.tscn")},
 		{"id": "library", "label": tr("MENU_LIBRARY"), "icon": _icon("library"), "callback": func(): ScreenStack.push("res://scenes/library.tscn")},
 		{"id": "dungeon", "label": tr("MENU_DUNGEON"), "icon": _icon("dungeon"), "callback": func(): ScreenStack.push("res://scenes/dungeon.tscn")},
