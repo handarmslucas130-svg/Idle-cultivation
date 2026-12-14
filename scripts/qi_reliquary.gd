@@ -48,10 +48,10 @@ func _refresh() -> void:
 	var stored := GameManager.reliquary_stored
 	if stored <= 0.0:
 		info_lbl.text = tr("LABEL_QI_RELIQUARY_EMPTY")
-		action_button.text = tr("BTN_QI_RELIQUARY_STORE") + " (160 Qi)"
+		action_button.text = tr("BTN_QI_RELIQUARY_STORE")
 		action_button.disabled = not GameManager.can_store_reliquary_qi()
 	elif GameManager.can_withdraw_reliquary():
-		info_lbl.text = tr("LABEL_QI_RELIQUARY_READY") % [stored, stored * 1.05]
+		info_lbl.text = tr("LABEL_QI_RELIQUARY_READY") % [stored, GameManager.reliquary_payout()]
 		action_button.text = tr("BTN_QI_RELIQUARY_WITHDRAW")
 		action_button.disabled = false
 	else:

@@ -1317,12 +1317,15 @@ func fill_moon_chalice() -> bool:
 func can_store_reliquary_qi() -> bool:
 	return qi >= 160.0 and reliquary_stored <= 0.0
 
+func reliquary_payout() -> float:
+	return reliquary_stored * 1.05
+
 func store_reliquary_qi() -> bool:
 	if not can_store_reliquary_qi():
 		return false
-	var amount := qi * 0.1
+	# Deposito fixo: o saldo nao muda o valor guardado nem o lucro.
 	qi -= 160.0
-	reliquary_stored = amount
+	reliquary_stored = 160.0
 	reliquary_ready_at = Time.get_unix_time_from_system() + 60.0
 	_check_achievements()
 	qi_changed.emit(qi)
@@ -1338,7 +1341,7 @@ func can_withdraw_reliquary() -> bool:
 func withdraw_reliquary() -> bool:
 	if not can_withdraw_reliquary():
 		return false
-	var payout := reliquary_stored * 1.05
+	var payout := reliquary_payout()
 	reliquary_stored = 0.0
 	reliquary_ready_at = 0.0
 	add_qi(payout)

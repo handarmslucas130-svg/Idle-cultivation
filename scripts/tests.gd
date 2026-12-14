@@ -273,6 +273,7 @@ func _ready() -> void:
 	ok = await _teste_biblioteca_rola() and ok
 	ok = await _teste_telas_tem_voltar() and ok
 	ok = await _teste_reino_cabe_sem_rolagem() and ok
+	ok = await _teste_cenas_mecanicas() and ok
 	ok = _teste_performance() and ok
 	ok = _teste_balanceamento() and ok
 	ok = _teste_save_versao_futura() and ok
@@ -1477,16 +1478,22 @@ func _teste_qi_reliquary() -> bool:
 	var ok := true
 	_limpar_estado()
 	ok = checar("nao guardar relicario sem qi", not GameManager.can_store_reliquary_qi()) and ok
-	GameManager.qi = 1000.0
-	ok = checar("guardar relicario", GameManager.store_reliquary_qi()) and ok
-	ok = checar("relicario gasta 160 qi", is_equal_approx(GameManager.qi, 840.0)) and ok
-	ok = checar("relicario guarda 10 por cento", is_equal_approx(GameManager.reliquary_stored, 100.0)) and ok
+	GameManager.qi = 160.0
+	ok = checar("guardar relicario no saldo minimo", GameManager.store_reliquary_qi()) and ok
+	ok = checar("relicario gasta 160 qi", is_equal_approx(GameManager.qi, 0.0)) and ok
+	ok = checar("relicario guarda 160 qi fixos", is_equal_approx(GameManager.reliquary_stored, 160.0)) and ok
 	ok = checar("relicario espera 60s", GameManager.reliquary_seconds_left() > 0) and ok
 	ok = checar("relicario nao saca cedo", not GameManager.can_withdraw_reliquary()) and ok
 	GameManager.reliquary_ready_at = 0.0
 	ok = checar("relicario saca", GameManager.withdraw_reliquary()) and ok
-	ok = checar("relicario devolve 5 por cento", is_equal_approx(GameManager.qi, 945.0)) and ok
+	ok = checar("relicario nao perde qi no saldo baixo", is_equal_approx(GameManager.qi, 168.0)) and ok
 	ok = checar("relicario esvazia", is_equal_approx(GameManager.reliquary_stored, 0.0)) and ok
+	GameManager.qi = 1000000.0
+	ok = checar("guardar relicario no saldo alto", GameManager.store_reliquary_qi()) and ok
+	ok = checar("relicario nao escala com o saldo alto", is_equal_approx(GameManager.reliquary_stored, 160.0)) and ok
+	GameManager.reliquary_ready_at = 0.0
+	ok = checar("sacar relicario no saldo alto", GameManager.withdraw_reliquary()) and ok
+	ok = checar("lucro do relicario fica limitado a 8 qi", is_equal_approx(GameManager.qi, 1000008.0)) and ok
 	GameManager.qi = 1000.0
 	GameManager.store_reliquary_qi()
 	SaveManager.save_atomic(SaveManager.SAVE_PATH, GameManager.capture_state())
@@ -1494,7 +1501,7 @@ func _teste_qi_reliquary() -> bool:
 	GameManager.reliquary_stored = 0.0
 	GameManager.reliquary_ready_at = 0.0
 	GameManager.apply_state(loaded)
-	ok = checar("persistencia relicario", is_equal_approx(GameManager.reliquary_stored, 100.0)) and ok
+	ok = checar("persistencia relicario", is_equal_approx(GameManager.reliquary_stored, 160.0)) and ok
 	ok = checar("persistencia relogio relicario", GameManager.reliquary_ready_at > 0.0) and ok
 	var velho := loaded.duplicate(true)
 	velho.erase("reliquary_stored")
@@ -1507,6 +1514,33 @@ func _teste_qi_reliquary() -> bool:
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH + ".bak"))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveManager.SAVE_PATH + ".tmp"))
 	_limpar_estado()
+	return ok
+
+## As tres telas novas carregam, montam os controles e ligam os botoes.
+func _teste_cenas_mecanicas() -> bool:
+	var ok := true
+	var telas := {
+		"serenity_bell": "res://scenes/serenity_bell.tscn",
+		"moon_chalice": "res://scenes/moon_chalice.tscn",
+		"qi_reliquary": "res://scenes/qi_reliquary.tscn",
+	}
+	for nome in telas:
+		var cena := load(telas[nome]) as PackedScene
+		ok = checar("cena %s carrega" % nome, cena != null) and ok
+		if cena == null:
+			continue
+		var tela := cena.instantiate() as Control
+		ok = checar("cena %s instancia" % nome, tela != null) and ok
+		if tela == null:
+			continue
+		add_child(tela)
+		await get_tree().process_frame
+		var acao := tela.find_child("ActionButton", true, false) as Button
+		var voltar := tela.find_child("BackButton", true, false) as Button
+		ok = checar("cena %s monta controles" % nome, acao != null and voltar != null) and ok
+		ok = checar("cena %s liga os botoes" % nome, acao != null and not acao.pressed.get_connections().is_empty() and voltar != null and not voltar.pressed.get_connections().is_empty()) and ok
+		tela.queue_free()
+		await get_tree().process_frame
 	return ok
 
 func _teste_regressao_economia() -> bool:

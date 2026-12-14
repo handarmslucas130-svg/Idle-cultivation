@@ -251,6 +251,6 @@ Cada item novo inclui brief de imagem e requisito de auditoria.
 - [x] S3: Cálice da Lua — gasta pedras para manter o combo ativo por mais tempo; custo 5 pedras espirituais; +0,5 s na janela de combo por nível.
   - Imagem: `assets/images/icon_moon_chalice.png`. Brief: Ícone de um cálice prateado com uma lua crescente flutuando acima; fundo branco; sem texto.
   - Auditoria: 128x128 RGBA, transparência real, sem texto; registrar em docs/art_audit.md.
-- [x] S4: Relicário de Qi — gasta Qi para guardar uma parte e sacar depois com bônus; custo 160 Qi; guarda 10% do Qi por 60 s e devolve com +5%.
+- [x] S4: Relicário de Qi — deposita Qi fixo e saca depois com bônus; custo 160 Qi; guarda 160 Qi por 60 s e devolve 168 Qi.
   - Imagem: `assets/images/icon_qi_reliquary.png`. Brief: Ícone de um relicário de jade com Qi azul girando dentro; fundo branco; sem texto.
   - Auditoria: 128x128 RGBA, transparência real, sem texto; registrar em docs/art_audit.md.

@@ -318,9 +318,9 @@ SCREEN_MOON_CHALICE,Moon Chalice,Cálice da Lua
 LABEL_MOON_CHALICE,Moon Chalice Level: %d | Combo window: %.1fs | Stones: %d,Nível do Cálice da Lua: %d | Janela de combo: %.1fs | Pedras: %d
 BTN_MOON_CHALICE,Fill Chalice,Encher Cálice
 SCREEN_QI_RELIQUARY,Qi Reliquary,Relicário de Qi
-LABEL_QI_RELIQUARY_EMPTY,The reliquary is empty. Store 10% of your Qi for 60s.,O relicário está vazio. Guarde 10% do seu Qi por 60s.
+LABEL_QI_RELIQUARY_EMPTY,The reliquary is empty. Deposit 160 Qi and withdraw 168 Qi after 60s.,O relicário está vazio. Deposita 160 Qi e saca 168 Qi após 60s.
 LABEL_QI_RELIQUARY_READY,Stored: %.0f Qi | Withdraw: %.0f Qi,Guardado: %.0f Qi | Sacar: %.0f Qi
 LABEL_QI_RELIQUARY_WAIT,Stored: %.0f Qi | Ready in %ds,Guardado: %.0f Qi | Pronto em %ds
-BTN_QI_RELIQUARY_STORE,Store 10% (160 Qi),Guardar 10% (160 Qi)
+BTN_QI_RELIQUARY_STORE,Deposit 160 Qi,Depositar 160 Qi
 BTN_QI_RELIQUARY_WITHDRAW,Withdraw Qi,Sacar Qi
 BTN_QI_RELIQUARY_WAIT,Waiting,Aguardando
