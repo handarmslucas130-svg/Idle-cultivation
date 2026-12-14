@@ -204,3 +204,23 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] Ascensão do Reino (gasto de pedras para multiplicador)
 - [x] Harmonia do Dao (gasto de Qi para multiplicador)
 - [x] Refino de Elmo (gasto de Qi para bônus de armadura)
+
+## Ideias / revisão — Studio
+
+Backlog do próximo passo. Itens com caixa vazia não foram implementados.
+
+Última execução: 2026-12-14 03:18 UTC
+Como atualizar: `python3 tools/studio/run_studio.py --update-checklist`
+Cada item novo inclui brief de imagem e requisito de auditoria.
+- [ ] S1: Jardim de Ervas — gasta Qi para plantar ervas e colher recursos com o tempo; custo 180 Qi; +2% de ervas por nível.
+  - Imagem: `assets/images/icon_herb_garden.png`. Brief: Ícone de um pequeno jardim de ervas com três brotos luminosos e uma folha ao centro; fundo branco; sem texto.
+  - Auditoria: 128x128 RGBA, transparência real, sem texto; registrar em docs/art_audit.md.
+- [ ] S2: Sino da Serenidade — gasta Qi para tocar o sino e baratear a próxima compra; custo 220 Qi; -1% no custo de upgrades por nível (limite de 20%).
+  - Imagem: `assets/images/icon_serenity_bell.png`. Brief: Ícone de um sino de bronze com ondas de som suaves e um brilho azul; fundo branco; sem texto.
+  - Auditoria: 128x128 RGBA, transparência real, sem texto; registrar em docs/art_audit.md.
+- [ ] S3: Cálice da Lua — gasta pedras para manter o combo ativo por mais tempo; custo 5 pedras espirituais; +0,5 s na janela de combo por nível.
+  - Imagem: `assets/images/icon_moon_chalice.png`. Brief: Ícone de um cálice prateado com uma lua crescente flutuando acima; fundo branco; sem texto.
+  - Auditoria: 128x128 RGBA, transparência real, sem texto; registrar em docs/art_audit.md.
+- [ ] S4: Relicário de Qi — gasta Qi para guardar uma parte e sacar depois com bônus; custo 160 Qi; guarda 10% do Qi por 60 s e devolve com +5%.
+  - Imagem: `assets/images/icon_qi_reliquary.png`. Brief: Ícone de um relicário de jade com Qi azul girando dentro; fundo branco; sem texto.
+  - Auditoria: 128x128 RGBA, transparência real, sem texto; registrar em docs/art_audit.md.
