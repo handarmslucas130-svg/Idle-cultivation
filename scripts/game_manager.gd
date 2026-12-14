@@ -107,6 +107,8 @@ var spirit_vein_refinement_level: int = 0
 var elixir_forge_level: int = 0
 var meditation_transcendente_level: int = 0
 var talisman_forge_level: int = 0
+var dao_ascension_level: int = 0
+var armor_refinement_level: int = 0
 var onboarding_step: int = 0
 var onboarding_done: bool = false
 var qi_history: Array = []
@@ -1084,6 +1086,32 @@ func forge_talisman() -> bool:
 		return false
 	qi -= 200.0
 	talisman_forge_level += 1
+	_check_achievements()
+	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
+
+func can_ascend_dao() -> bool:
+	return qi >= 240.0
+
+func ascend_dao() -> bool:
+	if not can_ascend_dao():
+		return false
+	qi -= 240.0
+	dao_ascension_level += 1
+	_check_achievements()
+	qi_changed.emit(qi)
+	mastery_changed.emit()
+	return true
+
+func can_refine_armor() -> bool:
+	return qi >= 200.0
+
+func refine_armor() -> bool:
+	if not can_refine_armor():
+		return false
+	qi -= 200.0
+	armor_refinement_level += 1
 	_check_achievements()
 	qi_changed.emit(qi)
 	mastery_changed.emit()

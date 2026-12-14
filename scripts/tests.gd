@@ -110,6 +110,8 @@ func _limpar_estado() -> void:
 	GameManager.elixir_forge_level = 0
 	GameManager.meditation_transcendente_level = 0
 	GameManager.talisman_forge_level = 0
+	GameManager.dao_ascension_level = 0
+	GameManager.armor_refinement_level = 0
 	GameManager.onboarding_step = 0
 	GameManager.onboarding_done = false
 	GameManager._event_cooldown = 100000.0
@@ -307,6 +309,8 @@ func _ready() -> void:
 	ok = _teste_elixir_forge() and ok
 	ok = _teste_meditation_transcendente() and ok
 	ok = _teste_talisman_forge() and ok
+	ok = _teste_dao_ascension() and ok
+	ok = _teste_armor_refinement() and ok
 	ok = _teste_regressao_economia() and ok
 	ok = _teste_recompensa_diaria() and ok
 	ok = _teste_acerto_critico() and ok
@@ -1959,5 +1963,30 @@ func _teste_talisman_forge() -> bool:
 	var before := GameManager.talisman_forge_level
 	ok = checar("talisman forge ok", GameManager.forge_talisman()) and ok
 	ok = checar("talisman forge incrementa", GameManager.talisman_forge_level == before + 1) and ok
+	_limpar_estado()
+	return ok
+
+
+func _teste_dao_ascension() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao dao ascension sem qi", not GameManager.can_ascend_dao()) and ok
+	GameManager.qi = 300.0
+	ok = checar("pode dao ascension", GameManager.can_ascend_dao()) and ok
+	var before := GameManager.dao_ascension_level
+	ok = checar("dao ascension ok", GameManager.ascend_dao()) and ok
+	ok = checar("dao ascension incrementa", GameManager.dao_ascension_level == before + 1) and ok
+	_limpar_estado()
+	return ok
+
+func _teste_armor_refinement() -> bool:
+	var ok := true
+	_limpar_estado()
+	ok = checar("nao armor refinement sem qi", not GameManager.can_refine_armor()) and ok
+	GameManager.qi = 300.0
+	ok = checar("pode armor refinement", GameManager.can_refine_armor()) and ok
+	var before := GameManager.armor_refinement_level
+	ok = checar("armor refinement ok", GameManager.refine_armor()) and ok
+	ok = checar("armor refinement incrementa", GameManager.armor_refinement_level == before + 1) and ok
 	_limpar_estado()
 	return ok

@@ -272,3 +272,9 @@ BTN_MEDITATION_TRANSCENDENTE,Transcend Meditation,Transcender Meditação
 SCREEN_TALISMAN_FORGE,Talisman Forge,Forja de Talismã
 LABEL_TALISMAN_FORGE,Talisman Forge Level: %d (bonus +%.2f),Nível de Forja de Talismã: %d (bônus +%.2f)
 BTN_TALISMAN_FORGE,Forge Talisman,Forjar Talismã
+SCREEN_DAO_ASCENSION,Dao Ascension,Ascensão do Dao
+LABEL_DAO_ASCENSION,Dao Ascension Level: %d (mult x%.2f),Nível de Ascensão do Dao: %d (mult x%.2f)
+BTN_DAO_ASCENSION,Ascend Dao,Ascender Dao
+SCREEN_ARMOR_REFINEMENT,Armor Refinement,Refino de Armadura
+LABEL_ARMOR_REFINEMENT,Armor Refinement Level: %d (mult x%.2f),Nível de Refino de Armadura: %d (mult x%.2f)
+BTN_ARMOR_REFINEMENT,Refine Armor,Refinar Armadura

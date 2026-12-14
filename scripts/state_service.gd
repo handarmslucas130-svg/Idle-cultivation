@@ -78,6 +78,8 @@ func capture_state() -> Dictionary:
 		"elixir_forge_level": gm.elixir_forge_level,
 		"meditation_transcendente_level": gm.meditation_transcendente_level,
 		"talisman_forge_level": gm.talisman_forge_level,
+		"dao_ascension_level": gm.dao_ascension_level,
+		"armor_refinement_level": gm.armor_refinement_level,
 		"high_contrast": gm.high_contrast,
 		"text_scale": gm.text_scale,
 		"colorblind_mode": gm.colorblind_mode,
@@ -204,6 +206,8 @@ func apply_state(data: Dictionary) -> void:
 	gm.elixir_forge_level = int(data.get("elixir_forge_level", 0))
 	gm.meditation_transcendente_level = int(data.get("meditation_transcendente_level", 0))
 	gm.talisman_forge_level = int(data.get("talisman_forge_level", 0))
+	gm.dao_ascension_level = int(data.get("dao_ascension_level", 0))
+	gm.armor_refinement_level = int(data.get("armor_refinement_level", 0))
 	gm.memory_multiplier = 1.0 + 0.1 * float(gm.memory_level)
 	gm.high_contrast = bool(data.get("high_contrast", false))
 	gm.text_scale = float(data.get("text_scale", 1.0))

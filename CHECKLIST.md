@@ -127,6 +127,9 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] C81: Meditação Transcendente (gasto de Qi para multiplicador)
 - [x] C82: Forja de Talismã (gasto de Qi para bônus de talismã)
 - [x] C83: Cenas jogáveis (meditation_transcendente, talisman_forge) + entradas no menu radial
+- [x] C84: Ascensão do Dao (gasto de Qi para multiplicador)
+- [x] C85: Refino de Armadura (gasto de Qi para bônus de armadura)
+- [x] C86: Cenas jogáveis (dao_ascension, armor_refinement) + entradas no menu radial
 
 ## Imagens (gerar + auditar)
 - [x] D1: Gerar ícones para mecânicas novas
@@ -153,6 +156,7 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] E15: Suíte completa re-executada (382 passou, 0 falhou) após novas mecânicas
 - [x] E16: Suíte completa re-executada (397 passou, 0 falhou) após novas mecânicas
 - [x] E17: Suíte completa re-executada (405 passou, 0 falhou) após novas mecânicas
+- [x] E18: Suíte completa re-executada (413 passou, 0 falhou) após novas mecânicas
 
 ## Documentação
 - [x] F1: Atualizar docs/menu_options.md
@@ -171,5 +175,7 @@ Marcar [x] a cada etapa concluída. Revisar sempre que houver novas ideias. Test
 - [x] Forja de Elixir (gasto de Qi para bônus de poção)
 - [x] Meditação Transcendente (gasto de Qi para multiplicador)
 - [x] Forja de Talismã (gasto de Qi para bônus de talismã)
-- [ ] Ascensão do Dao (gasto de Qi para multiplicador)
-- [ ] Refino de Armadura (gasto de Qi para bônus de armadura)
+- [x] Ascensão do Dao (gasto de Qi para multiplicador)
+- [x] Refino de Armadura (gasto de Qi para bônus de armadura)
+- [ ] Refino de Arma (gasto de Qi para bônus de arma)
+- [ ] Meditação Suprema (gasto de Qi para multiplicador)
