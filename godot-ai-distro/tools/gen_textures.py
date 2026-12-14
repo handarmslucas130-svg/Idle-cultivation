@@ -22,15 +22,17 @@ PROVIDERS = {
     "openrouter": {"url": "https://openrouter.ai/api/v1", "model": "meta-llama/llama-3.3-70b-instruct:free", "env": "OPENROUTER_API_KEY"},
     "kilo": {"url": "https://api.kilocode.ai/v1", "model": "gpt-4o-mini", "env": None},
     "llm7": {"url": "https://api.llm7.io/v1", "model": "gpt-4o-mini", "env": None},
-    "freebuff": {"url": "https://api.freebuff.page/v1", "model": "deepseek/deepseek-v4-flash", "env": "FREEBUFF_API_KEY"},
+    "freebuff": {"url": "https://api.freebuff.page/v1", "model": "deepseek/deepseek-v4-flash", "env": "FREEBUFF_API_KEY", "default_key": "fb-free-0000000000000000"},
 }
 
 def chat(provider, prompt, max_tokens=512):
     info = PROVIDERS[provider]
     key = ""
-    if info["env"]:
+    if info.get("env"):
         key = os.environ.get(info["env"], "")
-        if not key:
+        if not key and info.get("default_key"):
+            key = info["default_key"]
+        if not key and info["env"]:
             raise RuntimeError(f"Variável {info['env']} não definida")
     url = info["url"].rstrip("/") + "/chat/completions"
     body = json.dumps({
@@ -41,6 +43,7 @@ def chat(provider, prompt, max_tokens=512):
     }).encode()
     req = urllib.request.Request(url, data=body, headers={
         "Content-Type": "application/json",
+        "User-Agent": "godot-ai-distro/0.1",
         "Authorization": "Bearer " + (key if key else "none")
     })
     with urllib.request.urlopen(req, timeout=60) as resp:

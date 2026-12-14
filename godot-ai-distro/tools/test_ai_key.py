@@ -32,6 +32,7 @@ def test(url, model, key):
     }).encode()
     req = urllib.request.Request(url.rstrip("/") + "/chat/completions", data=body, headers={
         "Content-Type": "application/json",
+        "User-Agent": "godot-ai-distro/0.1",
         "Authorization": "Bearer " + (key if key else "none")
     })
     try:

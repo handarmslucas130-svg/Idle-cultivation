@@ -7,7 +7,7 @@ const PROVIDERS = {
 	"OpenRouter": {"url": "https://openrouter.ai/api/v1", "model": "meta-llama/llama-3.3-70b-instruct:free", "key_env": "OPENROUTER_API_KEY"},
 	"Kilo (sem chave)": {"url": "https://api.kilocode.ai/v1", "model": "gpt-4o-mini", "key_env": ""},
 	"LLM7 (sem chave)": {"url": "https://api.llm7.io/v1", "model": "gpt-4o-mini", "key_env": ""},
-	"Freebuff": {"url": "https://api.freebuff.page/v1", "model": "deepseek/deepseek-v4-flash", "key_env": "FREEBUFF_API_KEY"},
+	"Freebuff": {"url": "https://api.freebuff.page/v1", "model": "deepseek/deepseek-v4-flash", "key_env": "FREEBUFF_API_KEY", "default_key": "fb-free-0000000000000000"},
 }
 
 var http: HTTPRequest
@@ -107,6 +107,8 @@ func _on_provider_changed(idx: int) -> void:
 	var env_key = info["key_env"]
 	if env_key != "" and OS.has_environment(env_key):
 		key_input.text = OS.get_environment(env_key)
+	elif info.has("default_key"):
+		key_input.text = info["default_key"]
 	else:
 		key_input.text = ""
 
@@ -125,7 +127,7 @@ func _send() -> void:
 		"max_tokens": 1024,
 		"temperature": 0.7
 	}
-	var headers = ["Content-Type: application/json"]
+	var headers = ["Content-Type: application/json", "User-Agent: godot-ai-distro/0.1"]
 	if key_input.text != "":
 		headers.append("Authorization: Bearer " + key_input.text)
 	var err = http.request(url_input.text.rstrip("/") + "/chat/completions", headers, HTTPClient.METHOD_POST, JSON.stringify(body))
@@ -149,7 +151,7 @@ func _on_response(result: int, code: int, headers: PackedStringArray, body: Pack
 func _test_key() -> void:
 	_append_msg("Sistema", "Testando chave...", Color(0.8, 0.8, 0.8))
 	var body = {"model": model_input.text, "messages": [{"role": "user", "content": "Diga olá em uma frase."}], "max_tokens": 30}
-	var headers = ["Content-Type: application/json"]
+	var headers = ["Content-Type: application/json", "User-Agent: godot-ai-distro/0.1"]
 	if key_input.text != "":
 		headers.append("Authorization: Bearer " + key_input.text)
 	http.request(url_input.text.rstrip("/") + "/chat/completions", headers, HTTPClient.METHOD_POST, JSON.stringify(body))
