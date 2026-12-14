@@ -10,8 +10,6 @@ var _tools_menu_added: bool = false
 var _top_menu_added: bool = false
 
 func _enter_tree() -> void:
-	# Carrega a cena do dock em tempo de execucao para nao quebrar silenciosamente
-	# se o arquivo estiver ausente.
 	DOCK_SCENE = load("res://addons/ai_assistant/ai_dock.tscn")
 	if DOCK_SCENE == null:
 		push_error("AI Assistant: nao foi possivel carregar res://addons/ai_assistant/ai_dock.tscn. Verifique se a pasta addons/ai_assistant existe.")
@@ -25,19 +23,19 @@ func _enter_tree() -> void:
 	add_control_to_dock(DOCK_SLOT_RIGHT_UL, dock)
 	print("AI Assistant plugin loaded")
 
-	# Botao na barra de ferramentas principal
+	# Botao na barra de ferramentas principal (sempre visivel)
 	ai_button = Button.new()
-	ai_button.text = "AI"
-	ai_button.tooltip_text = "Abrir assistente de IA"
+	ai_button.text = "  AI  "
+	ai_button.tooltip_text = "Abrir assistente de IA (Groq, Gemini, OpenRouter, Kilo, LLM7, Freebuff)"
 	ai_button.pressed.connect(_show_dock)
 	add_control_to_container(CONTAINER_TOOLBAR, ai_button)
 	_toolbar_added = true
 	print("AI Assistant: toolbar button ADDED")
 
-	# Item no menu Ferramentas
+	# Item no menu Ferramentas (Projeto > Ferramentas)
 	add_tool_menu_item("AI Assistant", _show_dock)
 	_tools_menu_added = true
-	print("AI Assistant: Tools menu item ADDED")
+	print("AI Assistant: Tools menu item ADDED (Projeto > Ferramentas > AI Assistant)")
 
 	# Menu de topo ao lado de Ajuda (melhor esforco)
 	_add_top_menu()
@@ -77,7 +75,7 @@ func _add_top_menu() -> void:
 	var base = get_editor_interface().get_base_control()
 	var mb = _find_menu_bar(base)
 	if mb == null:
-		print("AI Assistant: top menu NOT added (MenuBar not found)")
+		print("AI Assistant: top menu NOT added (MenuBar not found). Use o botao 'AI' na barra de ferramentas ou Projeto > Ferramentas > AI Assistant.")
 		_top_menu_added = false
 		return
 	ai_menu = PopupMenu.new()
@@ -85,16 +83,25 @@ func _add_top_menu() -> void:
 	ai_menu.add_item("Abrir Assistente de IA", 0)
 	ai_menu.id_pressed.connect(_on_menu_pressed)
 	var help_idx = -1
+	var popup_count = 0
 	for i in range(mb.get_child_count()):
 		var c = mb.get_child(i)
-		if c is PopupMenu and String(c.name).to_lower() == "help":
-			help_idx = i
-			break
+		if c is PopupMenu:
+			popup_count += 1
+			var nm = String(c.name).to_lower()
+			if nm == "help" or nm == "ajuda" or nm.contains("help") or nm.contains("ajuda"):
+				help_idx = i
+	# Fallback: Ajuda e o ultimo menu da barra
+	if help_idx < 0 and mb.get_child_count() > 0:
+		for i in range(mb.get_child_count() - 1, -1, -1):
+			if mb.get_child(i) is PopupMenu:
+				help_idx = i
+				break
 	mb.add_child(ai_menu)
 	if help_idx >= 0:
-		mb.move_child(ai_menu, help_idx)
+		mb.move_child(ai_menu, help_idx + 1)
 	_top_menu_added = true
-	print("AI Assistant: top menu ADDED (next to Help=" + str(help_idx >= 0) + ")")
+	print("AI Assistant: top menu ADDED (PopupMenus=" + str(popup_count) + ", next to Help idx=" + str(help_idx) + ")")
 
 func _remove_top_menu() -> void:
 	if ai_menu and is_instance_valid(ai_menu):
