@@ -4,15 +4,78 @@ extends EditorPlugin
 const DOCK_SCENE = preload("res://addons/ai_assistant/ai_dock.tscn")
 
 var dock: Control
+var ai_button: Button
+var ai_menu: PopupMenu
 
 func _enter_tree() -> void:
-	var base = get_editor_interface().get_base_control()
 	dock = DOCK_SCENE.instantiate()
 	add_control_to_dock(DOCK_SLOT_RIGHT_UL, dock)
 	print("AI Assistant plugin loaded")
+
+	# Botao na barra de ferramentas principal
+	ai_button = Button.new()
+	ai_button.text = "AI"
+	ai_button.tooltip_text = "Abrir assistente de IA"
+	ai_button.pressed.connect(_show_dock)
+	add_control_to_container(CONTAINER_TOOLBAR, ai_button)
+
+	# Item no menu Ferramentas
+	add_tool_menu_item("AI Assistant", _show_dock)
+
+	# Menu de topo ao lado de Ajuda (melhor esforco)
+	_add_top_menu()
 
 func _exit_tree() -> void:
 	if dock:
 		remove_control_from_docks(dock)
 		dock.queue_free()
 		dock = null
+	if ai_button:
+		remove_control_from_container(CONTAINER_TOOLBAR, ai_button)
+		ai_button.queue_free()
+		ai_button = null
+	remove_tool_menu_item("AI Assistant")
+	_remove_top_menu()
+
+func _show_dock() -> void:
+	if dock:
+		dock.show()
+
+func _on_menu_pressed(id: int) -> void:
+	if id == 0:
+		_show_dock()
+
+func _find_menu_bar(node: Node) -> MenuBar:
+	if node is MenuBar:
+		return node
+	for c in node.get_children():
+		var r = _find_menu_bar(c)
+		if r:
+			return r
+	return null
+
+func _add_top_menu() -> void:
+	var base = get_editor_interface().get_base_control()
+	var mb = _find_menu_bar(base)
+	if mb == null:
+		return
+	ai_menu = PopupMenu.new()
+	ai_menu.name = "AI"
+	ai_menu.add_item("Abrir Assistente de IA", 0)
+	ai_menu.id_pressed.connect(_on_menu_pressed)
+	var help_idx = -1
+	for i in range(mb.get_child_count()):
+		var c = mb.get_child(i)
+		if c is PopupMenu and String(c.name).to_lower() == "help":
+			help_idx = i
+			break
+	mb.add_child(ai_menu)
+	if help_idx >= 0:
+		mb.move_child(ai_menu, help_idx)
+
+func _remove_top_menu() -> void:
+	if ai_menu and is_instance_valid(ai_menu):
+		if ai_menu.get_parent():
+			ai_menu.get_parent().remove_child(ai_menu)
+		ai_menu.queue_free()
+		ai_menu = null
