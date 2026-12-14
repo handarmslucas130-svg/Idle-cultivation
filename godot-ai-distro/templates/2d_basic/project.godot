@@ -22,6 +22,10 @@ window/stretch/aspect="expand"
 GameManager="*res://scripts/game_manager.gd"
 AIHelper="*res://addons/ai_assistant/ai_helper.gd"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/ai_assistant/plugin.cfg")
+
 [rendering]
 
 renderer/rendering_method="gl_compatibility"
