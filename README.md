@@ -1,11 +1,11 @@
 # Godot AI Distro
 
-Distribuicao personalizada do **Godot 4.7.2** (Windows x86_64) empacotando o editor
+Distribuicao personalizada do **Godot 4.8** (Windows x86_64) empacotando o editor
 com ferramentas de **IA gratuita** (plugin de editor, geradores de assets, templates,
 presets de exportacao e documentacao). Tudo roda com provedores OpenAI-compatíveis
 e gratuitos — Groq, Gemini, OpenRouter, Freebuff, Kilo, LLM7 e outros.
 
-[![Godot](https://img.shields.io/badge/Godot-4.7.2-478cbf?logo=godotengine&logoColor=white)](https://godotengine.org)
+[![Godot](https://img.shields.io/badge/Godot-4.8-478cbf?logo=godotengine&logoColor=white)](https://godotengine.org)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20x86__64-0078D6?logo=windows)](https://github.com/handarmslucas130-svg/Idle-cultivation)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
@@ -24,8 +24,8 @@ e gratuitos — Groq, Gemini, OpenRouter, Freebuff, Kilo, LLM7 e outros.
 
 ## O que esta incluso
 
-- `Godot_v4.7.2-stable_win64.exe` — editor Godot 4.7.2 (Windows x86_64)
-- `Godot_v4.7.2-stable_win64_console.exe` — versao console (logs)
+- `Godot_v4.8-stable_win64.exe` — editor Godot 4.8 (Windows x86_64)
+- `Godot_v4.8-stable_win64_console.exe` — versao console (logs)
 - `plugins/ai_assistant/` — plugin de editor com chat de IA e teste de chave
 - `tools/` — scripts Python (geracao de audio, descricoes de icones, teste de chave, build)
 - `templates/2d_basic/` — template de projeto 2D com IA integrada
@@ -37,7 +37,7 @@ e gratuitos — Groq, Gemini, OpenRouter, Freebuff, Kilo, LLM7 e outros.
 
 ## Inicio rapido
 
-1. Baixe/clonde o repositorio e execute `godot-ai-distro/Godot_v4.7.2-stable_win64.exe`.
+1. Baixe/clonde o repositorio e execute `godot-ai-distro/Godot_v4.8-stable_win64.exe`.
 2. Crie um projeto novo ou abra um template em `godot-ai-distro/templates/`.
 3. Para IA no editor: copie `plugins/ai_assistant/` para a pasta `addons/` do projeto
    e ative em **Projeto -> Plugins**.
@@ -48,8 +48,8 @@ e gratuitos — Groq, Gemini, OpenRouter, Freebuff, Kilo, LLM7 e outros.
 
 ```
 godot-ai-distro/
-├── Godot_v4.7.2-stable_win64.exe          # editor
-├── Godot_v4.7.2-stable_win64_console.exe  # console
+├── Godot_v4.8-stable_win64.exe          # editor
+├── Godot_v4.8-stable_win64_console.exe  # console
 ├── README.md
 ├── plugins/
 │   └── ai_assistant/                      # plugin de IA para o editor
@@ -150,16 +150,16 @@ Saida padrao: `godot-ai-distro-v0.1-windows.zip` ao lado da pasta da distro.
 
 ## Verificacao do binario
 
-SHA-256 do `Godot_v4.7.2-stable_win64.exe`:
+SHA-256 do `Godot_v4.8-stable_win64.exe`:
 
 ```
-731980f9608d61333e5baf54a2ef17210acc7a538446c0cb9969f002aca1e953
+8c7728414c31641c0ce9411dc0e00f2f06915890d7fbf94e63b6592379ee491c
 ```
 
 Confira com:
 
 ```bash
-sha256sum Godot_v4.7.2-stable_win64.exe
+sha256sum Godot_v4.8-stable_win64.exe
 ```
 
 ## Licenca

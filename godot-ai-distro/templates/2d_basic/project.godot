@@ -7,7 +7,7 @@ config_version=5
 config/name="Meu Jogo 2D"
 config/description="Template 2D basico com IA integrada"
 run/main_scene="res://scenes/main.tscn"
-config/features=PackedStringArray("4.7", "GL Compatibility")
+config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [display]

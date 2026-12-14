@@ -26,7 +26,7 @@ RequestExecutionLevel admin
 Section "Install"
   SetOutPath "$INSTDIR"
   File /r "..\*.*"
-  Delete "$INSTDIR\Godot_v4.7.2-stable_win64.exe.zip"
+  Delete "$INSTDIR\Godot_v4.8-stable_win64.exe.zip"
   Delete "$INSTDIR\godot-ai-distro-v0.1-windows.zip"
 
   WriteUninstaller "$INSTDIR\Uninstall.exe"
@@ -38,7 +38,7 @@ Section "Install"
   WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\${APPNAME}" "Publisher" "${PUBLISHER}"
 
   CreateDirectory "$SMPROGRAMS\${APPNAME}"
-  CreateShortCut "$SMPROGRAMS\${APPNAME}\Godot Editor.lnk" "$INSTDIR\Godot_v4.7.2-stable_win64.exe"
+  CreateShortCut "$SMPROGRAMS\${APPNAME}\Godot Editor.lnk" "$INSTDIR\Godot_v4.8-stable_win64.exe"
   CreateShortCut "$SMPROGRAMS\${APPNAME}\Uninstall.lnk" "$INSTDIR\Uninstall.exe"
 SectionEnd
 

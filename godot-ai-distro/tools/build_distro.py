@@ -6,7 +6,7 @@ Uso:
     python3 tools/build_distro.py --version 0.2
     python3 tools/build_distro.py --output meu-nome.zip
 
-Exclui o zip de origem (Godot_v4.7.2-stable_win64.exe.zip) e arquivos temporários.
+Exclui o zip de origem (Godot_v4.8-stable_win64.exe.zip) e arquivos temporários.
 """
 import argparse
 import os
@@ -16,7 +16,7 @@ DISTRO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUTPUT_DIR = os.path.dirname(DISTRO_ROOT)
 
 EXCLUDE_NAMES = {
-    "Godot_v4.7.2-stable_win64.exe.zip",
+    "Godot_v4.8-stable_win64.exe.zip",
 }
 EXCLUDE_SUFFIXES = (".pyc",)
 EXCLUDE_DIRS = {"__pycache__", ".git", ".idea"}
