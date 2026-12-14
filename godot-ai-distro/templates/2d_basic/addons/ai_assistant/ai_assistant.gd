@@ -5,6 +5,7 @@ var DOCK_SCENE: PackedScene
 var dock: Control
 var ai_button: Button
 var ai_menu: PopupMenu
+var _window: Window
 var _toolbar_added: bool = false
 var _tools_menu_added: bool = false
 var _top_menu_added: bool = false
@@ -50,13 +51,39 @@ func _exit_tree() -> void:
 		ai_button.queue_free()
 		ai_button = null
 		_toolbar_added = false
+	if _window and is_instance_valid(_window):
+		if _window.get_parent():
+			_window.get_parent().remove_child(_window)
+		_window.queue_free()
+		_window = null
 	remove_tool_menu_item("AI Assistant")
 	_tools_menu_added = false
 	_remove_top_menu()
 
 func _show_dock() -> void:
+	print("AI Assistant: _show_dock called")
 	if dock:
 		dock.show()
+		if dock.has_method("grab_focus"):
+			dock.grab_focus()
+	_open_window()
+
+func _open_window() -> void:
+	if _window != null and is_instance_valid(_window):
+		_window.popup_centered()
+		return
+	_window = Window.new()
+	_window.title = "AI Assistant (Free LLMs)"
+	_window.size = Vector2i(460, 620)
+	_window.wrap_controls = true
+	var content = DOCK_SCENE.instantiate()
+	if content == null:
+		push_error("AI Assistant: falha ao instanciar dock para janela")
+		return
+	_window.add_child(content)
+	_window.close_requested.connect(func(): _window.hide())
+	get_editor_interface().get_base_control().add_child(_window)
+	_window.popup_centered()
 
 func _on_menu_pressed(id: int) -> void:
 	if id == 0:
@@ -80,6 +107,7 @@ func _add_top_menu() -> void:
 		return
 	ai_menu = PopupMenu.new()
 	ai_menu.name = "AI"
+	ai_menu.title = "AI"
 	ai_menu.add_item("Abrir Assistente de IA", 0)
 	ai_menu.id_pressed.connect(_on_menu_pressed)
 	var help_idx = -1
